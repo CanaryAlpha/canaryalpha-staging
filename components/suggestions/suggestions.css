@@ -1,0 +1,134 @@
+/*
+ * Member suggestions: /suggestions/ (suggestions.js) and the admin page
+ * /admin/suggestions/ (admin-suggestions.js). Builds on reviews.css (page,
+ * buttons, cards, replies, admin queue) and the Canary panel in styles.css
+ * (.auth-panel), which holds the form on #FFEF00 in both themes. Theme
+ * tokens only outside the panel, so Light and Dark both work; 360px up.
+ */
+
+/* ---- The form, on the Canary panel ---- */
+.sg-panel.auth-panel { max-width: 46rem; margin: 0 0 2.5rem; }
+.sg-panel__title { margin: 0 0 0.25rem; font-weight: 500; font-size: 1.375rem; }
+.sg-panel__sub { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.9375rem; }
+.sg-form { display: grid; gap: 1.125rem; }
+.sg-form .rv-form__label { margin-bottom: 0.375rem; }
+.sg-field input,
+.sg-field select,
+.sg-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #0A0A0A;
+  background: #ffffff;
+  border: 1px solid #0A0A0A;
+  border-radius: 4px;
+}
+.sg-field textarea { min-height: 8rem; resize: vertical; }
+.sg-field select { appearance: auto; }
+.sg-form__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 1.125rem; }
+.sg-form .rv-btn { background: #0A0A0A; border-color: #0A0A0A; color: #FFEF00; justify-self: start; }
+.sg-form .rv-btn:hover:not(:disabled) { background: #333333; border-color: #333333; }
+.sg-form .rv-form__error { color: #A30000; }
+.sg-form .rv-form__ok { color: #0A5C2A; }
+@media (max-width: 599px) {
+  .sg-form__row { grid-template-columns: minmax(0, 1fr); }
+  .sg-form .rv-btn { justify-self: stretch; }
+}
+
+/* ---- Sort and filters ---- */
+.sg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 1.25rem;
+  max-width: 46rem;
+}
+.sg-tools label { display: grid; gap: 0.25rem; font-weight: 500; font-size: 0.9375rem; flex: 1 1 9rem; min-width: 0; }
+.sg-tools select {
+  min-height: 44px;
+  width: 100%;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--ground);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+}
+.sg-count { margin: 0 0 1rem; color: var(--muted); font-size: 0.9375rem; }
+
+/* ---- One suggestion: the vote button beside the text ---- */
+.sg-list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; max-width: 46rem; }
+.sg-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.sg-card__body { display: grid; gap: 0.625rem; min-width: 0; }
+.sg-card__title { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.sg-card__details { margin: 0; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.sg-card__meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.625rem; color: var(--muted); font-size: 0.875rem; }
+.sg-card__name { color: var(--ink); font-weight: 500; }
+
+.sg-vote {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  width: 3.5rem;
+  min-height: 3.75rem;
+  padding: 0.375rem 0;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+  align-self: start;
+}
+.sg-vote svg { width: 1.125rem; height: 1.125rem; }
+.sg-vote__n { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sg-vote[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.sg-vote:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sg-vote[disabled] { cursor: default; opacity: 0.55; }
+
+/* Status badges: an outline for most, filled for Done. */
+.sg-status { font-weight: 500; }
+.sg-status--done { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.sg-status--not_planned, .sg-status--pending { color: var(--muted); }
+.sg-msg { margin: 0; color: var(--danger); font-size: 0.875rem; }
+.sg-msg:empty { display: none; }
+
+@media (max-width: 479px) {
+  .sg-card { gap: 0.75rem; padding: 1rem; }
+  .sg-vote { width: 3rem; }
+}
+
+/* ---- Admin ---- */
+.sg-admin__nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0 0 0.5rem; font-size: 0.875rem; }
+.sg-admin__nav a { color: var(--ink); text-underline-offset: 0.15em; }
+.sg-admin__nav a[aria-current="page"] { font-weight: 600; text-decoration: none; color: var(--ink); }
+.sg-admin__grid { display: grid; gap: 0.5rem; }
+.sg-admin__inline { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.sg-admin__inline select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--ground);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+}
+.sg-admin__state { font-weight: 600; color: var(--ink); }
+.sg-admin__state--published { color: var(--success); }
+.sg-admin__state--hidden, .sg-admin__state--merged { color: var(--muted); }

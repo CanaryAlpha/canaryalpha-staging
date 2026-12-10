@@ -1,0 +1,1927 @@
+{
+  "_readme": "Glossary terms for glossary/. Add a term by copying any entry in \"terms\" (order doesn't matter; the page sorts A-Z). Required: term, definition, category. Optional: slug (made from the term if left out), example, also. No other key: tests/glossary.test.js refuses one, and an entry never says which report first used the term (2026-11-24). Categories: tokenomics, on-chain, market structure, security, governance, technical, general finance, regulatory. Examples are illustrations: never name a paid report's token or project, and never quote a paid report's figures (item 469; tests/glossary.test.js checks the names).",
+  "_source": {
+    "copiedFrom": "canaryalpha-research/published/_glossary.json",
+    "schema": "canaryalpha-glossary-v1",
+    "sourceUpdatedAt": "2026-09-12T07:17:45Z",
+    "sourceMd5": "650df1a5587ed976820052e0d7e650b4",
+    "copiedOn": "2026-10-21",
+    "changes": "Field names renamed for this site; Slippage's category \"market\" moved to \"market structure\". 2026-11-24: firstUsedIn and firstUsedAt left out of every term (do not copy them across), and one example no longer names the token it came from. 2026-12-12 (item 469): no term, definition, example or cross-reference names a paid report's token or project; examples that quoted paid-report figures were rewritten with generic subjects and made-up round figures, and two terms were renamed (EigenLayer Improvement Proposal to Improvement Proposal Series, Polkadot Fellowship to Technical Fellowship). Do not copy examples across from the research file."
+  },
+  "terms": [
+    {
+      "term": "2% Sell Depth",
+      "slug": "two-percent-sell-depth",
+      "definition": "The dollar value of selling a market can absorb before the price falls 2%. Measured across every venue, it is the practical size limit on an exit, and it is normally far smaller than daily volume or market capitalization.",
+      "example": "A token with $650,000 of all-venue 2% sell depth facing a $14 million unlock next month can absorb less than a twentieth of it before the price falls 2%.",
+      "also": [
+        "all-venue 2% depth",
+        "depth to -2%"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Accrued Entitlement",
+      "slug": "accrued-entitlement",
+      "definition": "A reward that has already been earned and is sitting in a contract, withdrawable whenever its owner chooses. It carries no unlock date and appears on no unlock calendar, which is what distinguishes it from a scheduled vesting release.",
+      "example": "400 million tokens of earned but unclaimed rewards in a distribution contract are an accrued entitlement, not an unlock: there is no date to hedge, and the holder can claim and sell today.",
+      "also": [
+        "claimable stock",
+        "unclaimed rewards",
+        "claimable on demand"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Actively Validated Service (AVS)",
+      "slug": "actively-validated-service",
+      "definition": "A service that pays restaking operators to do work for it and, in exchange, gains the right to slash their collateral if they fail. An AVS is the customer side of a restaking marketplace.",
+      "example": "A data-availability service built by the restaking protocol's own team can be its largest AVS, and so the payer behind most of the rewards operators receive.",
+      "also": [
+        "AVS",
+        "actively validated service"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Address Poisoning",
+      "slug": "address-poisoning",
+      "definition": "An attack that plants transactions from lookalike addresses in a target's history, so that someone copying a destination out of that history sends funds to the attacker instead. Nothing is stolen at the time it is planted, because any contract can emit any transfer event it likes; the loss happens later, when a signer copies the wrong line.",
+      "example": "Over six weeks a project's admin multisig received 17 zero-value transfers from lookalike addresses, one mimicking a real destination that had been sent 725,000 USDC.",
+      "also": [
+        "address spoofing",
+        "lookalike address attack",
+        "homoglyph token"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Admission to Trading",
+      "slug": "admission-to-trading",
+      "definition": "Under the European Union's MiCA regime, the formal act by which a regulated venue lists a crypto-asset, accompanied by a notified filing naming the venue and the offeror. Notification is not approval, and the filings say so.",
+      "example": "A token's admission to trading is notified in January and takes effect a month later, with the filing naming the European venue that admits it.",
+      "also": [
+        "MiCA admission",
+        "admission filing"
+      ],
+      "category": "regulatory"
+    },
+    {
+      "term": "Allowlist (Transfer Endpoint)",
+      "slug": "allowlist",
+      "definition": "A list of addresses a token contract treats as permitted counterparties, so that a transfer settles only when the sender or the recipient appears on it. Adding or removing an address is an ordinary transaction by whoever holds the administrative role, which makes tradability a matter of the operator's discretion rather than of the token's design.",
+      "example": "A token's only DEX pool stops trading the moment the pool contract is removed from the allowlist, without any change to the pool itself.",
+      "also": [
+        "transfer endpoints",
+        "whitelist",
+        "transferEndpoints"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Annual Percentage Rate (APR)",
+      "slug": "annual-percentage-rate",
+      "definition": "A yield stated as a simple annual rate, with no compounding. A staking APR paid out of a fixed pre-minted pool ends when that pool empties, unlike one funded from ongoing revenue.",
+      "example": "A 23% staking APR paid from a fixed reward pool that runs out in eighteen months is a countdown, not a yield.",
+      "also": [
+        "APR",
+        "yield"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Arbitrage",
+      "slug": "arbitrage",
+      "definition": "Buying an asset on one venue and selling it on another to capture the price difference. An arbitrage program can generate very large transaction counts while holding almost none of the asset.",
+      "also": [
+        "arb",
+        "arbitrage bot"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Archive Node",
+      "slug": "archive-node",
+      "definition": "A node that retains the full historical state of a chain, so a query can be answered as of any past block rather than only the latest one. Reading a contract at a fixed past block on an archive node is what makes an on-chain measurement reproducible by a third party.",
+      "also": [
+        "archive provider",
+        "historical state"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Attestation",
+      "slug": "attestation",
+      "definition": "A signed statement from a named party asserting that something is true off-chain, such as that reserves of a stated size exist. A chain can check that the signature is valid and that the signer is authorized; it cannot check that the underlying statement is true.",
+      "example": "A bridged token's mint function checks that enough authorized signers approved the mint; whether the reserve behind it exists is outside what the chain can check.",
+      "also": [
+        "signed attestation",
+        "attestation signature"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Attestation Threshold",
+      "slug": "attestation-threshold",
+      "definition": "The number of authorized signatures a contract requires before it accepts an attestation and acts on it. A threshold of one over a signer count of one means a single key is the entire control, so compromise of that key is compromise of the mechanism.",
+      "example": "A bridge reading a threshold of 1 against a signer count of 1 is controlled by a single key, whatever its documentation calls the arrangement.",
+      "also": [
+        "attestationThreshold",
+        "signer quorum"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Automated Market Maker (AMM)",
+      "slug": "automated-market-maker",
+      "definition": "A pool of two assets that quotes a price from its own balances by formula rather than from resting orders. Anyone can trade against it at any size, but the price moves further the larger the trade.",
+      "also": [
+        "AMM",
+        "liquidity pool",
+        "DEX pool"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Backing Token",
+      "slug": "backing-token",
+      "definition": "A non-tradable token held one-for-one inside a wrapper contract against the tradable token the wrapper issues. The backing token carries the protocol machinery; the wrapped token is what trades on venues.",
+      "example": "Hundreds of millions of backing tokens sitting restaked can be wrapped one-for-one into the tradable token after a withdrawal delay, so they are supply in waiting.",
+      "also": [
+        "substrate token",
+        "wrapped pair",
+        "backing asset"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Base Fee",
+      "slug": "base-fee",
+      "definition": "The portion of an Ethereum transaction fee that is destroyed rather than paid to anyone. It rises when blocks are full and falls when they are not, so it is the price of scarce block space.",
+      "example": "Ethereum's median base fee was 0.0702 gwei, down 97.9% from 3.365 gwei two years earlier.",
+      "also": [
+        "EIP-1559 base fee"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Basis Point",
+      "slug": "basis-point",
+      "definition": "One hundredth of a percentage point. Fees, spreads and rates are quoted in basis points because the differences that matter are often smaller than a whole percent.",
+      "example": "A quoted spread of 6 bps is 0.06% of the price.",
+      "also": [
+        "bp",
+        "bps",
+        "bips"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Beneficial Holder",
+      "slug": "beneficial-holder",
+      "definition": "The party entitled to tokens held inside a vesting contract, as distinct from the contract address holding them. Counting addresses overstates dispersion when many vaults resolve to one beneficiary.",
+      "example": "200 vesting vaults that resolve to 110 beneficiaries, 17 of whom control half the vaulted tokens, are far more concentrated than the vault count suggests.",
+      "also": [
+        "beneficiary"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Bid Depth",
+      "slug": "bid-depth",
+      "definition": "The total dollar value of standing buy orders within a stated distance of the current price, summed across the venues measured. It is the money actually available to absorb a sale right now, as distinct from trading volume, which is money that already changed hands.",
+      "example": "$750,000 of global bid depth within 2% of the price cannot absorb an $8 million unlock tranche without a large move.",
+      "also": [
+        "order book depth",
+        "2% depth",
+        "market depth"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Blockspace",
+      "slug": "blockspace",
+      "definition": "The finite room in a chain's blocks that transactions compete for. Selling blockspace is how most chains earn revenue, and its price is the clearest available read on demand for the chain.",
+      "example": "A chain that sells blockspace in whole units of capacity, with half of them idle, is signalling weak demand however busy its headline numbers look.",
+      "also": [
+        "block space",
+        "execution capacity"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Boundary Review",
+      "slug": "boundary-review",
+      "definition": "A Canary Alpha control that sends a rating to human review before publication when the composite lands close to a band boundary. The label is not assigned automatically, and a reader is told that the arithmetic, not a judgment, put it in the band it is in.",
+      "example": "A composite of 3.98 sits 0.025 below the 4.00 Watch List floor, so boundary review is triggered.",
+      "also": [
+        "boundary_review",
+        "pre-publication review"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Bug Bounty",
+      "slug": "bug-bounty",
+      "definition": "A standing offer to pay outside researchers for reporting vulnerabilities. The top payout relative to the value at risk decides whether a researcher is better off reporting a flaw than selling it.",
+      "example": "A $50,000 top payout on a protocol valued at $150 million is small enough that selling a critical flaw could pay better than reporting it.",
+      "also": [
+        "bounty program"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Centralized Exchange (CEX)",
+      "slug": "centralized-exchange",
+      "definition": "A company-operated trading venue that holds customer funds and matches buyers and sellers on its own order book. Listings, custody and the accuracy of reported volume all depend on the operator.",
+      "example": "When 99% of a token's real trading happens on centralized exchanges, its on-chain pools say little about where the price is set.",
+      "also": [
+        "CEX",
+        "exchange",
+        "order book venue"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Circular Flow",
+      "slug": "circular-flow",
+      "definition": "Tokens sent between two tracked wallets in both directions inside the study window. Round-tripping can manufacture the appearance of activity, so a search returning zero rules that pattern out.",
+      "also": [
+        "round-tripping"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Circulating Supply",
+      "slug": "circulating-supply",
+      "definition": "The number of tokens currently available to trade, excluding tokens still locked, unissued, or held back by the issuer. It is the denominator most market-cap figures use.",
+      "example": "A token with 15.4 million of a 16 million hard cap circulating is 96% circulating, so dilution is no longer the main risk.",
+      "also": [
+        "float supply"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Co-Spending Heuristic",
+      "slug": "co-spending-heuristic",
+      "definition": "The assumption that every input address to a single transaction is controlled by the same entity, since one signer had to authorize all of them. It is the basis of Bitcoin wallet clustering, and it fails against transactions built to defeat it.",
+      "example": "Clustering merged 40 rich-list addresses into 35 true singletons and 5 multi-address clusters.",
+      "also": [
+        "common-input-ownership heuristic"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Coefficient of Variation (CV)",
+      "slug": "coefficient-of-variation",
+      "definition": "The spread of a set of figures expressed as a fraction of their average. A CV near zero means the figures are near-identical, which is how a scheduled program is told apart from ordinary trading.",
+      "example": "Nine payments of exactly the same amount carry a CV of 0.0000, the signature of a scheduled program rather than of trading.",
+      "also": [
+        "CV"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Collateral",
+      "slug": "collateral",
+      "definition": "An asset a borrower pledges to secure a loan. If the loan is not repaid or the collateral's value falls too far, the lender can seize and sell it to recover the debt.",
+      "example": "The April 2026 attacker pledged unbacked rsETH as collateral and borrowed roughly $195M against it.",
+      "also": [],
+      "category": "general finance"
+    },
+    {
+      "term": "Collateralized Debt Position (CDP)",
+      "slug": "collateralized-debt-position",
+      "definition": "A loan in which the borrower locks an asset in a contract and mints or draws a second asset against it, with liquidation if the collateral's value falls too far. The protocol earns from interest and liquidation penalties, so its revenue scales with how much third-party collateral it actually attracts.",
+      "example": "A lending protocol advertising $17 million of collateral, of which only $500,000 is third-party assets priced by an outside market, earns from far less than its headline.",
+      "also": [
+        "CDP",
+        "collateralized lending"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Constant-Product Pool",
+      "slug": "constant-product-amm",
+      "definition": "An automated market maker that prices trades by holding the product of its two reserves constant, so each additional unit sold costs the buyer more than the last. The design implies a hard ceiling: no matter how much of one asset is sold into the pool, the seller can never extract more than the pool's entire holding of the other.",
+      "example": "Selling an entire token supply into a pool holding 100 ETH can never extract more than those 100 ETH, and in practice extracts noticeably less.",
+      "also": [
+        "x*y=k",
+        "full-range position",
+        "constant product pool"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Continuous Clearing Auction",
+      "slug": "continuous-clearing-auction",
+      "definition": "A token sale in which bids arrive over a window and a single clearing price is recalculated as they do, with every filled bid settling at the final price. The price can only ratchet toward what bidders will pay, so a large move up from the floor is evidence that demand was competitive rather than arranged.",
+      "example": "A sale that takes 577 bids from 292 wallets and sees its clearing price ratchet up fourfold shows competitive demand rather than an arranged allocation.",
+      "also": [
+        "clearing auction",
+        "LBP-style sale"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Contractual Lockup",
+      "slug": "contractual-lockup",
+      "definition": "A restriction on selling that exists only in a signed agreement, with no contract enforcing it on chain. Nothing executes on the unlock date; somebody's permission changes, and an observer cannot verify the restriction or its release.",
+      "example": "Half a billion tokens unlocking over two years under signed agreements alone, with no vesting contract on chain, cannot be watched or verified by an outside holder.",
+      "also": [
+        "off-chain lockup",
+        "contractual vesting"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Conviction Voting",
+      "slug": "conviction-voting",
+      "definition": "A voting rule that lets a holder multiply the weight of their vote by agreeing to lock the tokens for longer after the vote resolves. It prices influence in time as well as in tokens, so conviction-weighted totals are larger than the token balances behind them.",
+      "example": "147 voters cast 131,534,135 conviction-weighted votes on Referendum 1926; eighteen accounts supplied 96.4% of that weight.",
+      "also": [
+        "conviction weight",
+        "vote locking"
+      ],
+      "category": "governance"
+    },
+    {
+      "term": "Coretime",
+      "slug": "coretime",
+      "definition": "The unit in which some relay-chain networks sell validated execution capacity. A buyer purchases the right to have one core validate its chain's blocks for a fixed period, either by the month (bulk) or by the block (on-demand). It replaces fixed-length slot auctions.",
+      "example": "A coretime sale that offers 89 cores and sells 35, every one a renewal and the lot for a few hundred dollars, shows how little new demand there is for capacity.",
+      "also": [
+        "blockspace-as-a-service",
+        "bulk coretime",
+        "on-demand coretime"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Cost Basis",
+      "slug": "cost-basis",
+      "definition": "The price at which a holder acquired an asset. Two holders of the same token at different cost bases face very different decisions at the same market price.",
+      "example": "Insiders who paid a fraction of a cent per token and auction buyers who paid four cents face very different decisions at the same market price.",
+      "also": [
+        "entry price"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Counterfactual",
+      "slug": "counterfactual",
+      "definition": "A figure computed under a condition that does not currently hold, published so that the size of a possible outcome is known in advance. A counterfactual is only meaningful with its condition attached, and quoting the figure without the condition converts a bounded hypothetical into a false statement about today.",
+      "example": "A pool ceiling of 92 ETH is a counterfactual if the token cannot currently be transferred: the figure holds only if transfers were switched back on.",
+      "also": [
+        "conditional estimate",
+        "what-if figure"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Critical (Audit Finding)",
+      "slug": "critical-finding",
+      "definition": "The highest severity an auditor assigns, reserved for a flaw that can cause direct loss of funds or a break in the system's core guarantees. A Critical left unresolved is an accepted live exposure, not a backlog item.",
+      "example": "Three Criticals remain unresolved, two of them on Hypercube code live on Ethereum mainnet since 2026-02-19.",
+      "also": [
+        "Critical severity",
+        "Critical advisory"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Cross-Chain Bridge",
+      "slug": "cross-chain-bridge",
+      "definition": "A system that moves value between two chains by locking or destroying an asset on one side and releasing or minting its counterpart on the other. The two sides are joined by a trusted process rather than by a shared ledger, so the bridge's controls are the holder's real counterparty.",
+      "example": "A bridge used by 90 addresses across 102 redemptions has a small user base, and each of them depends on the same signer set.",
+      "also": [
+        "bridge",
+        "token bridge"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Cross-Consensus Messaging (XCM)",
+      "slug": "cross-consensus-messaging",
+      "definition": "A message format some relay-chain networks use for one chain to move assets or call functions on another without a bridge operator holding the funds in between. Because both chains share the same validator set, the message is verified by consensus rather than trusted to a third party.",
+      "example": "An ecosystem whose largest loss came through an external bridge, not through its native cross-consensus messaging, shows where its real exposure sits.",
+      "also": [
+        "XCM",
+        "cross-consensus message format"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Cryptoeconomic Security",
+      "slug": "cryptoeconomic-security",
+      "definition": "The protection a service buys by requiring the participants who run it to post collateral that can be destroyed if they misbehave. Its value is bounded by the collateral genuinely exposed to destruction, not by the collateral merely deposited.",
+      "example": "A restaking network whose thesis is rented security, but where 94% of delegated stake can be slashed by nobody, is renting very little.",
+      "also": [
+        "economic security",
+        "rented security"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Data-Carrier Output",
+      "slug": "data-carrier-output",
+      "definition": "A transaction output that stores data rather than moving value, and therefore carries zero value. A high share of these means transaction counts are rising without economic demand rising with them.",
+      "example": "5,951 of 49,082 live mempool outputs, or 12.1%, carried zero value.",
+      "also": [
+        "OP_RETURN output",
+        "zero-value output"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Decentralized Autonomous Organization (DAO)",
+      "slug": "dao",
+      "definition": "An organization whose treasury and decisions are controlled by token-holder votes executed on-chain rather than by a company board. Proposals pass or fail by vote, and approved changes execute automatically.",
+      "also": [
+        "DAO"
+      ],
+      "category": "governance"
+    },
+    {
+      "term": "Decentralized Exchange (DEX)",
+      "slug": "decentralized-exchange",
+      "definition": "A trading venue that runs as a smart contract, where trades execute against a pool of assets deposited by third parties rather than against another trader's order. Anyone can trade without an account, and the pool's size is a hard limit on what can be sold into it.",
+      "example": "A $1,000 sell into a DEX pool holding $10,000 of liquidity returns about $560, because the pool's size is the limit on what it can pay.",
+      "also": [
+        "DEX",
+        "automated market maker",
+        "AMM"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Declared Absence",
+      "slug": "declared-absence",
+      "definition": "A statement that a check could not be run, recorded so it is not read as a clean result. It reports the limits of the instrument rather than a finding about the asset, and it is not evidence that the thing looked for is absent.",
+      "example": "A dormancy check that covered 89 of 181 intended days is recorded as a declared absence, never as \"no dormant wallets reactivated\".",
+      "also": [
+        "gap",
+        "unmeasured",
+        "had_power false"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Denial of Service (DoS)",
+      "slug": "denial-of-service",
+      "definition": "An attack that stops a system from serving its users rather than stealing from it. On a blockchain the loss is liveness — blocks stop or slow — and no funds change hands.",
+      "example": "Three high-severity audit findings against a chain's execution client can all be denial-of-service vectors rather than fund-theft vectors, and still matter if none is marked fixed.",
+      "also": [
+        "DoS",
+        "liveness attack"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Deposit Forwarder",
+      "slug": "deposit-forwarder",
+      "definition": "A small contract that receives tokens at a per-customer address and sweeps them onward to an exchange's main wallet within a few blocks. A zero holding period at a forwarder is the design, not a sign of haste.",
+      "also": [
+        "forwarder",
+        "deposit address",
+        "sweep contract"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Difficulty Adjustment",
+      "slug": "difficulty-adjustment",
+      "definition": "Bitcoin's only feedback loop. Every 2,016 blocks the target changes so blocks keep arriving roughly every ten minutes, whatever the hashrate. It stabilizes the block interval, not the security budget.",
+      "example": "A -2.90% retarget was due around 2026-08-23 after blocks averaged 618.6 seconds.",
+      "also": [
+        "retarget"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Dilution",
+      "slug": "dilution",
+      "definition": "The reduction in each existing holder's share of the supply when new tokens are created. A holder who does nothing owns a smaller fraction of the same asset, whatever the price does.",
+      "example": "Forward dilution against D3 runs at 8.2196%/yr gross and 1.1738%/yr net of the treasury's burns.",
+      "also": [
+        "inflation",
+        "share-count increase"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Disintermediation",
+      "slug": "disintermediation",
+      "definition": "The gradual loss of business to alternatives that cut out the incumbent. It is slower and harder to detect than a single failure, because the incumbent keeps its brand and integrations while losing each new cohort of users.",
+      "example": "A mature lending market's most likely failure is slow disintermediation by modular competitors, not a hack.",
+      "also": [],
+      "category": "general finance"
+    },
+    {
+      "term": "Distribution Pipeline",
+      "slug": "distribution-pipeline",
+      "definition": "A traceable route by which insiders move tokens toward exchanges, typically through fresh intermediate wallets. Its absence means holders are not pre-positioned to sell; it does not predict what they will do.",
+      "also": [
+        "insider-selling chain",
+        "relay chain"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Dollar-Cost Averaging (DCA)",
+      "slug": "dollar-cost-averaging",
+      "definition": "Building a position in fixed increments over time rather than in a single purchase. A staged DCA ties each increment to a predefined trigger, so entry is governed by evidence rather than timing.",
+      "example": "A position entered in three tranches, each tied to an objective trigger, is a staged DCA.",
+      "also": [
+        "DCA",
+        "staged DCA",
+        "tranching in"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Dormant Wallet",
+      "slug": "dormant-wallet",
+      "definition": "An address that has not sent a transaction for a defined period - twelve months in Canary Alpha reports. Dormancy is measured, not assumed, by comparing the account's transaction counter now against its counter a year ago.",
+      "example": "44 of 151 EOAs in the ETH whale file were dormant, holding 32.4% of the EOA balance.",
+      "also": [],
+      "category": "on-chain"
+    },
+    {
+      "term": "Dust Attack",
+      "slug": "dust-attack",
+      "definition": "Sending tiny amounts of a coin to many addresses, usually to advertise or to attach a common sender to unrelated wallets. It creates false links in clustering analysis and must be filtered before any conclusion is drawn.",
+      "example": "All 41 candidate hub addresses were dust-spam artifacts; the top one held 0.00006732 BTC and paid 546-satoshi outputs.",
+      "also": [
+        "dust spam",
+        "dusting"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Dynamic Allocation Pool (DAP)",
+      "slug": "dynamic-allocation-pool",
+      "definition": "A governance-controlled reserve that receives a fixed share of new issuance, along with capacity-sale revenue and slashed stake, and pays out only when governance directs it to. Tokens routed to it are neither burned nor distributed to holders.",
+      "example": "A third of a chain's issuance flowing into a pool that pays out only on a governance vote is dilution held in reserve, not a burn.",
+      "also": [
+        "DAP"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Improvement Proposal Series",
+      "slug": "improvement-proposal-series",
+      "definition": "A numbered, publicly authored series of proposals to change a protocol. The series is the record of what the protocol has decided, so the absence of a proposal on a subject is evidence that no process on it is in flight.",
+      "example": "If none of a protocol's 19 improvement proposals mentions a fee switch, a buyback or a revenue share, no such change is under way.",
+      "also": [
+        "improvement proposal",
+        "EIP-style proposal"
+      ],
+      "category": "governance"
+    },
+    {
+      "term": "EIP-7702 Delegated EOA",
+      "slug": "eip-7702-delegated-eoa",
+      "definition": "An ordinary Ethereum account, controlled by one private key, that has been pointed at contract code so it can run contract logic. It remains a single key: it is not a multisignature wallet and not a timelock.",
+      "example": "A registry holding hundreds of millions of undated tokens, owned by an EIP-7702 delegated EOA, is controlled by one private key.",
+      "also": [
+        "7702 delegation",
+        "delegated EOA"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Emissions",
+      "slug": "emissions",
+      "definition": "New tokens a protocol pays out to the operators who secure it. Emissions are funded by diluting existing holders, so a protocol whose emissions far exceed its fee income is being paid for by its holders.",
+      "example": "A network paying out 177 times its user fees in emissions over a month is being paid for by its holders.",
+      "also": [
+        "token emissions",
+        "rewards"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Entity-Level Concentration",
+      "slug": "entity-level-concentration",
+      "definition": "Ownership measured by who can sign for a holding rather than by how many addresses hold it. Several addresses under one identical signer set count as one holder, and the figure is not comparable with an address-level figure from anywhere else.",
+      "example": "Seven multisig contracts sharing one identical owner list count as one holder: an address-level top holder of 25% can be an entity-level top holder of over 50%.",
+      "also": [
+        "entity-level top-1",
+        "beneficial concentration"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Era",
+      "slug": "era",
+      "definition": "The accounting period a Substrate staking system runs on. Validator elections, reward payouts, and unbonding delays are all counted in eras rather than in blocks or days, so an era's length in seconds has to be measured rather than assumed.",
+      "example": "An era measured at exactly 86,400 seconds makes a two-era unbonding delay 48 hours flat.",
+      "also": [
+        "staking era"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "ERC-1967 Proxy",
+      "slug": "erc-1967-proxy",
+      "definition": "A standard layout for an upgradeable proxy that stores the address of its current implementation contract at one fixed, published storage slot. Because the slot is fixed, anyone can read that slot directly and confirm which code a proxy is actually running, without trusting a block explorer's label.",
+      "example": "Reading a token's ERC-1967 implementation slot directly, and finding it matches the explorer's label, confirms which code the proxy is running.",
+      "also": [
+        "ERC1967",
+        "implementation slot",
+        "proxy slot"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "ERC-20",
+      "slug": "erc-20",
+      "definition": "The Ethereum standard that defines how a fungible token records balances and moves between addresses. Meeting the standard says nothing about who controls the token or what it entitles a holder to.",
+      "example": "An audit finding no High or Critical issues in a token's ERC-20 contract says nothing about who controls the token.",
+      "also": [
+        "ERC20 token standard"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Escape Hatch",
+      "slug": "escape-hatch",
+      "definition": "A contract path that lets a user withdraw funds from a rollup directly on Ethereum without the rollup's operators. It is what makes those operators optional rather than trusted.",
+      "also": [
+        "forced exit",
+        "walkaway property"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Escrow",
+      "slug": "escrow",
+      "definition": "A contract or account that holds an asset on behalf of someone else until a condition is met, without acquiring the right to spend it. Tokens sitting in escrow appear in a holder table as a single large balance, which overstates concentration if the escrow's beneficiaries are many and the escrow's operator cannot reach the balance.",
+      "example": "60% of a token's supply sitting in an auction escrow, sold and owed to 82 buyers and beyond the issuer's reach, is not issuer concentration.",
+      "also": [
+        "escrow contract",
+        "unclaimed balance"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Ethereum Virtual Machine (EVM)",
+      "slug": "ethereum-virtual-machine",
+      "definition": "The execution environment Ethereum and most chains compatible with it use to run smart contracts. Naming it as a requirement is a statement about which contract code a chain can run without modification.",
+      "also": [
+        "EVM",
+        "EVM-compatible"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Event Log",
+      "slug": "event-log",
+      "definition": "The record a contract emits when something happens, indexed by topic so that every occurrence across a range of blocks can be retrieved. Sweeping the whole range answers whether an event has ever occurred, which is a stronger claim than reading current state at one block.",
+      "example": "Sweeping every log a token has ever emitted and finding no TransfersEnabled event proves the flag has never once been switched on.",
+      "also": [
+        "log",
+        "eth_getLogs",
+        "emitted event"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Existential Deposit",
+      "slug": "existential-deposit",
+      "definition": "The minimum balance a Substrate account must keep to continue existing. An account that falls below it is deleted, or reaped, and its remaining dust is destroyed. It exists to stop the chain's state being filled with empty accounts.",
+      "example": "Thousands of accounts created by a small airdrop can be reaped within a day if each received less than the existential deposit.",
+      "also": [
+        "ED",
+        "account reaping",
+        "reaped"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Exit Window",
+      "slug": "exit-window",
+      "definition": "A mandatory delay between a contract upgrade being announced and it taking effect, during which users can withdraw under the old rules. An exit window of none means an upgrade can change the rules with no opportunity to leave first.",
+      "example": "A rollup whose contracts are instantly upgradable has an exit window of none: users cannot leave before a change takes effect.",
+      "also": [
+        "upgrade delay",
+        "withdrawal window"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "External Data Availability",
+      "slug": "external-data-availability",
+      "definition": "An arrangement in which a chain publishes its transaction data to a separate network rather than to its settlement layer. It is cheaper, and it makes the ability to reconstruct the chain depend on that separate network rather than on the settlement layer's own guarantees.",
+      "example": "A rollup that posts its data to a separate DA network, without checking the data roots on its settlement layer, depends on that network to be reconstructable.",
+      "also": [
+        "external DA",
+        "off-chain data availability",
+        "DA layer"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Externally Owned Account (EOA)",
+      "slug": "externally-owned-account",
+      "definition": "An Ethereum address controlled by a private key rather than by code. An EOA can represent a person or a desk making decisions; a smart-contract address cannot.",
+      "example": "Only 151 of the 410 addresses in the WETH holder file were EOAs, and they held 8.36% of the balance.",
+      "also": [
+        "EOA"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Extrinsic",
+      "slug": "extrinsic",
+      "definition": "A piece of data submitted to a Substrate chain from outside it — the closest equivalent to a transaction. A signed extrinsic is one a user authorized with a key; an unsigned or inherent extrinsic is produced by the block author.",
+      "example": "Signed extrinsics falling by a sixth over a month, while headline active addresses stay flat, is a sign the activity count is padded.",
+      "also": [
+        "signed extrinsic",
+        "inherent"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Fee Switch",
+      "slug": "fee-switch",
+      "definition": "A governance-controlled setting that redirects part of a protocol's revenue to token holders. Until it is turned on, the protocol can earn while the token captures nothing.",
+      "also": [
+        "revenue switch"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Float",
+      "slug": "float",
+      "definition": "The portion of circulating supply actually available to trade on the open market, after subtracting holdings that are staked, bridged, or otherwise immobile. Thin float means large orders move the price sharply.",
+      "example": "A token worth $1.4 billion with $20 million of DEX liquidity loses about 30% on a $1 million on-chain sell.",
+      "also": [
+        "tradable float",
+        "on-chain float"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Force Inclusion",
+      "slug": "force-inclusion",
+      "definition": "A fallback that lets a user submit a transaction through the settlement layer when the chain's own operator will not process it. The delay before the transaction must be accepted sets how long a single operator can censor a user.",
+      "example": "A rollup with a 12-hour force-inclusion delay lets its operator censor a user for up to 12 hours.",
+      "also": [
+        "forced inclusion",
+        "L1 force inclusion"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Formal Verification",
+      "slug": "formal-verification",
+      "definition": "A mathematical proof that a piece of software behaves exactly as its specification says, covering every possible input rather than a sample of test cases. It is far stronger evidence than testing, and far narrower, because it only covers what was specified.",
+      "example": "A zkVM with 62 of its opcodes proved against the RISC-V specification still has its memory consistency unproved: the proof covers only what was specified.",
+      "also": [],
+      "category": "security"
+    },
+    {
+      "term": "Free Float",
+      "slug": "free-float",
+      "definition": "The portion of a token's supply that is actually available to trade — total supply less whatever is bonded, vesting, conviction-locked, or otherwise immobilized. It is the denominator that matters when comparing supply against order-book depth.",
+      "example": "Two live free-float readings ten hours apart, 47% and 44%, are both carried rather than one picked.",
+      "also": [
+        "tradeable float",
+        "floating supply"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Fully Diluted Valuation (FDV)",
+      "slug": "fully-diluted-valuation",
+      "definition": "The market capitalization a token would carry if every token that can exist were in circulation at today's price. It is a snapshot rather than a ceiling wherever the supply cap can still be raised.",
+      "also": [
+        "FDV"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Function Selector",
+      "slug": "function-selector",
+      "definition": "The first four bytes of the hash of a function's signature, which is how a contract identifies which function a transaction is calling. Errors carry selectors too, so a failed call names its own cause, and the name can be confirmed by recomputing the hash rather than by trusting a decoder.",
+      "example": "A swap that reverts with 0x8574adcf, recomputed as the hash of TransfersDisabled(), names its own cause.",
+      "also": [
+        "selector",
+        "4-byte selector"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Gas",
+      "slug": "gas",
+      "definition": "The unit that measures how much computation a transaction uses on Ethereum. Users pay for gas in ETH, so gas is how the network charges for the work it does.",
+      "example": "Ethereum's gas limit is 60,000,000 per block, and blocks were running 52.5% full at report date.",
+      "also": [
+        "gas fee"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Gnosis Safe",
+      "slug": "gnosis-safe",
+      "definition": "The most widely deployed smart-contract wallet for shared control, in which a named set of externally owned accounts holds ownership and a stated number of them must sign before the wallet acts. A 2-of-3 Safe means any two of three private keys can execute any transaction the Safe is permitted to make, immediately and without notice.",
+      "example": "One 2-of-3 Safe holding the admin, upgrader and transfer-admin roles on all of a bridge's tokens means any two keys can change all of them at once.",
+      "also": [
+        "Safe",
+        "multisig wallet",
+        "Safe{Wallet}"
+      ],
+      "category": "governance"
+    },
+    {
+      "term": "Governance Token",
+      "slug": "governance-token",
+      "definition": "A token whose primary right is voting on a protocol's decisions and treasury. It typically carries no dividend and no legal claim on revenue, which is why its regulatory classification differs from equity.",
+      "example": "A governance token with no dividend and no revenue-share claim is a vote, not a share.",
+      "also": [],
+      "category": "governance"
+    },
+    {
+      "term": "Gwei",
+      "slug": "gwei",
+      "definition": "A unit of ETH equal to one billionth of one ETH. Gas prices are quoted in gwei because a single transaction costs a tiny fraction of one ETH.",
+      "example": "A base fee of 0.0702 gwei is roughly $0.02 per median transaction at $1,918.08 per ETH.",
+      "also": [],
+      "category": "on-chain"
+    },
+    {
+      "term": "Halving",
+      "slug": "halving",
+      "definition": "The scheduled event, every 210,000 blocks, at which Bitcoin's block subsidy is cut in half. It is written into the software rather than set by anyone, and it is what makes total supply finite.",
+      "example": "The 2028 halving cuts the subsidy from 3.125 to 1.5625 BTC per block, removing 82,125 BTC of annual issuance.",
+      "also": [
+        "halvening"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Hard Fork",
+      "slug": "hard-fork",
+      "definition": "A rule change that older software will reject, so every node operator must install the new version for the network to stay on one chain. Chains that carry their rules on chain can change them by vote instead, and avoid the coordination.",
+      "also": [
+        "breaking upgrade"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Hashrate",
+      "slug": "hashrate",
+      "definition": "The total computing power competing to add the next block to a proof-of-work chain, measured in hashes per second. Higher hashrate means a more expensive chain to attack.",
+      "example": "Bitcoin's hashrate was 941.7 EH/s, down 27.9% from its 2025-10-25 peak of 1,305.7 EH/s.",
+      "also": [
+        "hash rate",
+        "EH/s"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Hub Address",
+      "slug": "hub-address",
+      "definition": "An address that connects three or more wallets in a studied set. A hub can be an insider routing funds or an ordinary public contract everyone uses, so identifying which matters more than counting them.",
+      "example": "All eight hubs in the ETH whale graph were public protocol contracts, not private distributors.",
+      "also": [],
+      "category": "on-chain"
+    },
+    {
+      "term": "Intersubjective Fault",
+      "slug": "intersubjective-fault",
+      "definition": "A failure no contract can prove on its own, but which participants can observe and agree on off chain - for example, a service publishing data it later hides. The proposed remedy is a social fork of the token that penalizes whoever is judged at fault.",
+      "example": "The string 'intersubjective' appears zero times in Layr-Labs/eigenlayer-contracts on an authenticated code search.",
+      "also": [
+        "intersubjective forking",
+        "intersubjective slashing",
+        "social fork"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Issuance",
+      "slug": "issuance",
+      "definition": "New units of a token created by the protocol and paid to whoever secures the network. Issuance dilutes existing holders unless an equal amount is removed from supply.",
+      "example": "Ethereum issues 1,065,138 ETH a year and burns 6,200, so net supply grows 0.868% a year.",
+      "also": [
+        "emissions"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Join-Accumulate Machine (JAM)",
+      "slug": "jam",
+      "definition": "A successor protocol specified for a relay-chain network, intended to replace the relay chain with a general-purpose trustless compute layer. It is a specification with a tagged draft, not a shipped system, and it contemplates a second resource token alongside the network's existing one.",
+      "also": [
+        "JAM",
+        "Gray Paper"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "KPI Tranche",
+      "slug": "kpi-tranche",
+      "definition": "A block of tokens released when a project hits a named performance milestone rather than on a calendar date. Because the release is gated on achievement, hitting the milestone and increasing the circulating supply are the same event.",
+      "example": "A staking contract holding 39 milestone tranches, with 400 million tokens already earned and claimable and over a billion more awaiting milestones, has two overhangs, not one.",
+      "also": [
+        "milestone tranche",
+        "KPI-gated tranche",
+        "achievement tranche"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Layer 0",
+      "slug": "layer-0",
+      "definition": "A protocol whose product is security and interoperability sold to other blockchains, rather than blockspace sold to end users. A layer 1 asks applications to run on it; a layer 0 asks whole chains to attach to it.",
+      "also": [
+        "L0",
+        "shared-security layer"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Linear Unlock Stream",
+      "slug": "linear-unlock-stream",
+      "definition": "A release schedule that hands over tokens continuously across a fixed period rather than in dated lumps. Where the cliff duration is set to zero, nothing is released at the instant the stream starts and the daily rate is constant thereafter.",
+      "example": "720 vaults starting a two-year linear stream on the same day with no cliff release about 6.6 million tokens every day from the first.",
+      "also": [
+        "linear vesting",
+        "streaming unlock"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Liquid Restaking Token (LRT)",
+      "slug": "liquid-restaking-token",
+      "definition": "A tradable receipt issued against restaked collateral, so a holder can sell the position without waiting out the withdrawal delay. The issuer of the receipt chooses which restaking protocol sits behind it and can change that choice.",
+      "example": "ether.fi converted weETH into a plain liquid-staking token and moved restaking to a separate token built on Symbiotic.",
+      "also": [
+        "LRT",
+        "liquid restaking"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Liquidation",
+      "slug": "liquidation",
+      "definition": "The forced sale of a borrower's collateral when its value falls below the level required to back the loan. In DeFi, third parties compete to execute liquidations in exchange for a fee.",
+      "also": [
+        "forced sale",
+        "margin call"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "LP Position",
+      "slug": "lp-position",
+      "definition": "A claim on the assets deposited into an automated market maker pool, usually held as a token or an NFT. Whoever holds it can withdraw the pool's liquidity, so its custody decides who can remove a market.",
+      "example": "If 99.5% of a token's on-chain liquidity sits in one pool whose LP NFT the treasury holds, the treasury can remove the market.",
+      "also": [
+        "liquidity provider position",
+        "LP NFT"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Market Capitalization",
+      "slug": "market-capitalization",
+      "definition": "The circulating supply multiplied by the current price. It is what the market would be worth if every circulating token could be sold at today's price, which is a different question from what the resting bids would actually pay.",
+      "example": "A $180 million market cap against $1.1 million of resting bids means the bids would cover about 0.6% of it.",
+      "also": [
+        "market cap",
+        "capitalization"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Markets in Crypto-Assets Regulation (MiCA)",
+      "slug": "mica",
+      "definition": "The European Union's crypto-asset regime, which requires an issuer to file a white paper carrying prescribed disclosures, including allocation and unlock tables. A filing is a disclosure obligation met; it is not an endorsement of the asset.",
+      "example": "A project's MiCA white paper is often where its insider allocation is first disclosed in full.",
+      "also": [
+        "MiCA",
+        "MiCA white paper"
+      ],
+      "category": "regulatory"
+    },
+    {
+      "term": "Mempool",
+      "slug": "mempool",
+      "definition": "The queue of transactions each node has heard about but not yet seen confirmed in a block. Its size and fee distribution show how much competition there is for block space right now.",
+      "example": "Bitcoin's mempool held 4.03 blocks of transactions in total but only 1.15 blocks at 4 satoshis per virtual byte or above.",
+      "also": [
+        "memory pool",
+        "transaction pool"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Mini-Block",
+      "slug": "mini-block",
+      "definition": "A partial batch of transactions streamed to users between full blocks, so that a result can be shown before the block containing it is complete. A mini-block interval is not a block time, and per-block figures must be read against the full block.",
+      "example": "On a chain with 10ms mini-blocks and 1s EVM blocks, any per-block figure is a 1-second figure.",
+      "also": [
+        "preconfirmation block",
+        "micro-block"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Moving Average",
+      "slug": "moving-average",
+      "definition": "The mean of a series across a rolling window, used to strip daily noise out of a trend. A 7-day moving average reports the last seven days' average, so it lags a turn by up to a week.",
+      "also": [
+        "7-day MA",
+        "rolling average"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Multisignature Wallet (Multisig)",
+      "slug": "multisig",
+      "definition": "A wallet requiring several independent private keys to approve any transaction. It removes single-key risk, but the identities behind the keys are often not visible on-chain.",
+      "example": "A token's two largest third-party holders can both be multisigs whose owners are unidentified.",
+      "also": [
+        "multisig",
+        "SafeProxy",
+        "Gnosis Safe"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Nakamoto Coefficient",
+      "slug": "nakamoto-coefficient",
+      "definition": "The smallest number of independent parties that would have to cooperate to halt or censor a network. It measures how spread out the power to stop the chain is, and says nothing about who controls the rules the chain runs.",
+      "example": "A chain can rank first among major chains at 172 while one entity supplies almost all the voting weight on its busiest referendum.",
+      "also": [
+        "decentralization coefficient"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Native Token Transfer (NTT)",
+      "slug": "native-token-transfer",
+      "definition": "A Wormhole framework for moving one token across chains. In lock-and-mint mode the original tokens are locked in a custody contract on the home chain and an equivalent representation is minted on the destination chain, so the two balances are one supply counted once and are never added together.",
+      "example": "A token's Solana mint can be an NTT representation in locking mode, so its Solana balance is already counted in the home chain's total supply and must not be added again.",
+      "also": [
+        "NTT",
+        "Wormhole NTT",
+        "lock-and-mint"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Nominated Proof-of-Stake (NPoS)",
+      "slug": "nominated-proof-of-stake",
+      "definition": "A staking design in which token holders do not run validators themselves but nominate the validators they back, and the protocol then elects a validator set and spreads the nominated stake across it. Rewards and penalties flow back to nominators in proportion to the stake they committed.",
+      "example": "600 active validators drawn from 727 candidates backed by 28,000 nominators.",
+      "also": [
+        "NPoS"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Nomination Pool",
+      "slug": "nomination-pool",
+      "definition": "A shared staking account that lets holders below the minimum nomination size stake together under one bonded position. Members receive a proportional claim on the pool's rewards and share its unbonding delay.",
+      "also": [
+        "staking pool",
+        "pooled nomination"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Nonce",
+      "slug": "nonce",
+      "definition": "A counter attached to an Ethereum account that increases by one every time the account sends a transaction. An account at nonce 0 has never signed anything, so it has no history to read.",
+      "example": "70 million tokens sitting in three addresses at nonce 0 with no ETH for fees have never moved and cannot move until funded.",
+      "also": [
+        "transaction count"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "OpenGov",
+      "slug": "opengov",
+      "definition": "An on-chain governance system used by some relay-chain networks. Anyone may submit a proposal, proposals are routed to one of several tracks according to how much power they exercise, and each track sets its own approval and support curves. There is no council and no technical-committee veto.",
+      "example": "Nearly 2,000 referenda executed at about 21 a month, with most failing, shows a governance system in constant use.",
+      "also": [
+        "OpenGov",
+        "Gov2",
+        "origin track",
+        "Root track"
+      ],
+      "category": "governance"
+    },
+    {
+      "term": "Operator Set",
+      "slug": "operator-set",
+      "definition": "A named group inside a restaking protocol that binds one service to a specific, bounded slice of an operator's collateral. Membership is what makes that collateral slashable by that service; collateral outside every operator set can be slashed by nobody.",
+      "example": "If only 3 of 350 operators holding delegated stake have ever joined an operator set, almost none of that stake can be slashed by any service.",
+      "also": [
+        "restaking operator set",
+        "operator-set membership"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Order Book",
+      "slug": "order-book",
+      "definition": "A venue's live list of resting buy and sell orders at each price. Depth is the money sitting in those orders, and a thin book moves a long way on a small trade.",
+      "also": [
+        "book",
+        "CEX book"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Over-Collateralization",
+      "slug": "over-collateralization",
+      "definition": "Holding more backing assets than are needed to redeem every claim outstanding. The surplus is the margin by which the claims stay redeemable; a wrapper below it cannot honor every holder.",
+      "example": "A wrapper over-collateralized by a few thousand tokens can still be one implementation upgrade away from being under.",
+      "also": [
+        "over-collateralized",
+        "collateralization ratio"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Over-the-Counter (OTC)",
+      "slug": "over-the-counter",
+      "definition": "A trade negotiated privately between two parties and settled directly, without passing through a public order book. Because it never touches a venue, it moves ownership without moving the quoted price.",
+      "example": "Whether a re-keying of 70 million tokens was an OTC settlement, a custody move or staging cannot be told from on-chain data.",
+      "also": [
+        "OTC",
+        "block trade"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Pallet",
+      "slug": "pallet",
+      "definition": "A module of on-chain logic in a Substrate chain — the unit that holds a feature such as balances, staking, or governance, together with the storage it reads and writes. A pallet is not a deployed contract and has no address of the kind an EVM contract has.",
+      "example": "A Substrate chain holds balances in pallet-balances and vesting schedules in pallet-vesting.",
+      "also": [
+        "FRAME pallet",
+        "runtime module"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Parachain",
+      "slug": "parachain",
+      "definition": "An independent blockchain that runs its own state transition rules, fee token, and governance while renting validation and finality from a relay chain. It is sovereign in what it executes and dependent on the relay chain for security.",
+      "example": "28 chains holding a core, down from 37 six months earlier, is a shrinking ecosystem.",
+      "also": [
+        "para",
+        "parallel chain",
+        "para ID"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Pearson Correlation",
+      "slug": "pearson-correlation",
+      "definition": "A number between -1 and +1 measuring how closely two series move together. Values near zero mean the two are unrelated on the timescale measured, and a positive value produced by two series that are both simply declining is a shared trend rather than a shared cause.",
+      "example": "Deposit activity and token transfer activity correlating at r = +0.08 over 30 days are unrelated on that timescale.",
+      "also": [
+        "correlation coefficient",
+        "r"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Perpetual Futures",
+      "slug": "perpetual-futures",
+      "definition": "A derivative contract that tracks an asset's price with no expiry date, funded by periodic payments between the long and short sides. Suspending a perpetual market can force positions to close and move the underlying price.",
+      "also": [
+        "perps",
+        "perpetual swap"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Pinned Block",
+      "slug": "pinned-block",
+      "definition": "A single block height at which every on-chain figure in a report is read, so the numbers describe one consistent moment. A figure read at a different block is labeled separately and is not comparable to a pinned one.",
+      "example": "Every figure reconciled against market or free float is read at one block height, so the numbers describe the same moment.",
+      "also": [
+        "pin",
+        "block pin"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Technical Fellowship",
+      "slug": "technical-fellowship",
+      "definition": "An on-chain body of ranked technical members that maintains a network's core code and can whitelist runtime upgrades for a faster referendum track. Ranks, promotions, and salaries are recorded on chain, and higher ranks carry more weight in the body's own votes.",
+      "example": "If 26 members at rank 3 or above decide the whitelist that gates every runtime upgrade, those 26 hold the fast path to changing the chain.",
+      "also": [
+        "Fellowship",
+        "whitelisted_caller"
+      ],
+      "category": "governance"
+    },
+    {
+      "term": "PolkaVM",
+      "slug": "polkavm",
+      "definition": "A RISC-V-based virtual machine some Substrate chains use to execute smart contracts, reached through the pallet-revive module. It is the execution layer under Solidity contracts deployed there rather than on an EVM chain.",
+      "also": [
+        "pallet-revive"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Preimage",
+      "slug": "preimage",
+      "definition": "The full text of an on-chain proposal, submitted separately from the referendum that points at it by hash. Reading the preimage is the only way to know what a referendum would actually execute, as opposed to what its title says.",
+      "example": "A referendum widely reported as a supply cap whose preimage turns out to be a remark, which writes an event and changes no state, enacted nothing.",
+      "also": [
+        "proposal preimage",
+        "call data"
+      ],
+      "category": "governance"
+    },
+    {
+      "term": "Price Impact",
+      "slug": "price-impact",
+      "definition": "The share of a trade's value lost to moving the price against yourself, driven by trade size relative to available depth. It differs from slippage, which is the gap between the quote seen and the price received, and it is undefined rather than large when no trade can execute at all.",
+      "example": "If a gated token's transfers were switched back on, its pool would move $1,000 at under 1% impact and $100,000 at nearly 30%; while the gate is shut, no trade executes at all.",
+      "also": [
+        "market impact"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Programmable Privacy",
+      "slug": "programmable-privacy",
+      "definition": "A design in which the developer chooses, contract by contract, what stays private and what is disclosed: the user, the data, the metadata, the transaction, or the code. It contrasts with a single shielded pool that is either fully private or not used at all.",
+      "also": [
+        "selective disclosure"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Proof of Reserve",
+      "slug": "proof-of-reserve",
+      "definition": "Published evidence that the assets backing a claim actually exist and are of the stated size, normally an attestation from a named third party on a stated cadence. Where the reserve sits on a chain the holder's chain cannot read, no proof of reserve is possible from the holder's side, and the claim rests on the issuer's word.",
+      "example": "A token whose most recent attestation is six months old, while its marketing still claims monthly audits, rests on the issuer's word.",
+      "also": [
+        "PoR",
+        "reserve attestation"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Proof of Work",
+      "slug": "proof-of-work",
+      "definition": "A method of agreeing on transaction order by making the right to add a block expensive to obtain. Participants spend electricity searching for a qualifying number, and the chain with the most cumulative work is the one everyone follows.",
+      "example": "Bitcoin uses proof of work; Ethereum moved away from it in 2022.",
+      "also": [
+        "PoW",
+        "mining"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Prover",
+      "slug": "prover",
+      "definition": "The party that generates the cryptographic proof a rollup submits to Ethereum. Proving is expensive to run, so provers are paid, and who is allowed to act as one determines how decentralized the system is.",
+      "also": [
+        "proving marketplace"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Proxy Account",
+      "slug": "proxy-account",
+      "definition": "An account a Substrate chain lets act on another account's behalf, within a declared and on-chain scope. Because the chain records the relationship itself, a proxy link is evidence of control rather than an inference from behavior.",
+      "example": "Shared proxy controllers can tie eighteen addresses into one entity, with the chain itself recording the link.",
+      "also": [
+        "proxy",
+        "shared proxy controller"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Q96 Fixed-Point",
+      "slug": "q96-fixed-point",
+      "definition": "A way of storing fractional numbers as whole numbers, scaled by 2 to the power of 96. Uniswap-family contracts use it because Solidity has no decimal type; the real value is the stored integer divided by that scale.",
+      "example": "An auction contract that reports its clearing price in Q96 form needs the raw integer divided by 2**96 to give the real price.",
+      "also": [
+        "X96",
+        "Q64.96"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Quorum",
+      "slug": "quorum",
+      "definition": "The minimum amount of voting power that must participate for a governance vote to count. Whoever can assemble a quorum can pass proposals, so the cost of acquiring one is the cost of controlling the system.",
+      "example": "A quorum of 3.8 million voting tokens worth about $800,000 is the price of passing any proposal.",
+      "also": [],
+      "category": "governance"
+    },
+    {
+      "term": "Rate-Limited Issuance",
+      "slug": "rate-limited-issuance",
+      "definition": "A ceiling on how fast new tokens may be created, with no ceiling on how many may exist in total. It is not a supply cap, and where the limit sits in an upgradeable contract it is a policy the owner can change rather than a rule the code enforces.",
+      "example": "A mint rate of 120 million tokens a year with no terminal cap is a policy, not a supply limit.",
+      "also": [
+        "issuance rate limit",
+        "inflation rate limit"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Real Staking Yield",
+      "slug": "real-yield-staking",
+      "definition": "The staking reward rate minus the issuance rate that funds it. It answers whether a staker's share of total supply is growing or shrinking. A positive real yield preserves or increases supply share; a negative one means staking slows dilution without stopping it.",
+      "example": "A 2.5% staking APR against 3.3% issuance is a real yield of about -0.8%: staking slows dilution without stopping it.",
+      "also": [
+        "real yield",
+        "net-of-inflation staking yield"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Redemption-to-Burn",
+      "slug": "redemption-to-burn",
+      "definition": "An exit in which the holder destroys the token being held in exchange for delivery of the underlying asset somewhere else. It removes supply without any sale, so it produces no price and transfers nothing to holders who stay: the remaining holders end up with a larger share of a smaller float and the same claim per token.",
+      "example": "A third of everything a bridge ever minted leaving by redemption-to-burn removes supply without a single sale.",
+      "also": [
+        "redeem and burn",
+        "requestRedemption",
+        "exit by destruction"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Redistributable Slashing",
+      "slug": "redistributable-slashing",
+      "definition": "Slashing that moves the seized collateral to a destination the service nominates instead of destroying it. It turns a penalty into compensation, and it also lets a service that controls both sides of the relationship move a delegator's assets to itself.",
+      "example": "Ten of the fifteen OperatorSlashed events ever emitted on mainnet came from a single operator-and-AVS pair using this mechanism at a 100% wad.",
+      "also": [
+        "ELIP-006 redistribution",
+        "restitution slashing"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Rehypothecation",
+      "slug": "rehypothecation",
+      "definition": "Pledging the same collateral to more than one obligation at once. It raises the return on that collateral and creates the possibility that two claims on it come due together.",
+      "also": [
+        "re-hypothecation",
+        "collateral reuse"
+      ],
+      "category": "general finance"
+    },
+    {
+      "term": "Relay Chain",
+      "slug": "relay-chain",
+      "definition": "The central chain in a shared-security network. It runs consensus and finality for itself and for every chain that has bought a slot of its validation capacity, and it does not run user applications of its own. Chains that attach to it inherit its validator set instead of recruiting one.",
+      "example": "A relay chain that has produced blocks without interruption for years, and has since moved balances and governance off itself, now does consensus only.",
+      "also": [
+        "relay layer"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Renounced Ownership",
+      "slug": "renounced-ownership",
+      "definition": "Permanently giving up the administrative key on a contract, so no party can change its parameters again. It removes the risk of interference and equally removes the ability to fix or postpone anything.",
+      "also": [
+        "renounced",
+        "ownership renounced"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Representation Token",
+      "slug": "representation-token",
+      "definition": "A token on one chain that stands for an asset held or recorded on another chain, minted when the underlying is locked and destroyed when it is redeemed. Its value is a claim on the issuer's reserve rather than on anything the holding chain can verify, so the holder carries the credit risk of whoever attests to that reserve.",
+      "example": "A bridge that issues five representation tokens on Ethereum for assets native to its own chain makes each holder a creditor of the bridge's attesters.",
+      "also": [
+        "wrapper",
+        "wrapped representation",
+        "bridged token"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Restaking",
+      "slug": "restaking",
+      "definition": "Depositing collateral that is already staked on one network so that it simultaneously secures a second protocol. The collateral keeps its original reward and takes on the second protocol's slashing risk as well, which is what the second protocol is paying for.",
+      "example": "A restaking protocol reporting billions of dollars of restaked value tells you what is deposited, not what can actually be slashed.",
+      "also": [
+        "restaked collateral",
+        "shared security"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Restaking Operator",
+      "slug": "restaking-operator",
+      "definition": "An address that runs the software a service requires and puts its own and its delegators' restaked collateral behind that work. Holders delegate to an operator rather than registering themselves, and they inherit whatever slashing the operator incurs.",
+      "example": "568 distinct active operators were recorded across 1,471 active operator-AVS pairs.",
+      "also": [
+        "operator",
+        "delegated operator"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Revert",
+      "slug": "revert",
+      "definition": "The outcome when a contract refuses a transaction and undoes every state change it made, usually returning a named error. A revert is a refusal rather than a failure of the network, and a contract that reverts selectively is working as written.",
+      "also": [
+        "reverted transaction",
+        "failed call"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Role-Based Access Control (RBAC)",
+      "slug": "role-based-access-control",
+      "definition": "A permission scheme in which a contract defines named roles, grants them to addresses, and gates each privileged function on holding the matching role. Concentrating several roles in one address removes the separation the scheme is designed to create, and an admin role can usually re-grant the others at any time.",
+      "example": "Fifteen hasRole reads confirm one signer set holds admin, transfer-admin, and upgrader roles across five tokens.",
+      "also": [
+        "RBAC",
+        "AccessControl",
+        "DEFAULT_ADMIN_ROLE"
+      ],
+      "category": "governance"
+    },
+    {
+      "term": "Rollup (Layer 2)",
+      "slug": "rollup",
+      "definition": "A separate chain that processes transactions cheaply and then posts compressed records back to Ethereum for final settlement. Users get lower fees; Ethereum keeps the security role and collects far less revenue.",
+      "example": "Rollups held $33.62B of value settling to Ethereum, but Arbitrum paid only $12.44M in fees over a year.",
+      "also": [
+        "L2",
+        "layer 2"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Runtime",
+      "slug": "runtime",
+      "definition": "The compiled code that defines what a Substrate chain does — its rules for consensus, balances, staking, and governance. It is stored on the chain itself and can be replaced by an on-chain vote, so a rule change needs no coordinated client upgrade.",
+      "example": "An issuance rule that lives in the runtime can be replaced by a referendum on the root track.",
+      "also": [
+        "runtime WASM",
+        "on-chain runtime",
+        "system.setCode"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Runtime Bytecode",
+      "slug": "runtime-bytecode",
+      "definition": "The compiled code a contract actually executes, as stored on-chain, which can be read and compared byte-for-byte against another contract's. Two deployments that differ only in bytes carrying their own addresses are running identical logic, whatever their source files are called.",
+      "example": "Two token contracts whose runtime bytecode differs by exactly 60 bytes, in three 20-byte runs that are each the contract's own address, run identical logic.",
+      "also": [
+        "deployed bytecode",
+        "on-chain code"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Security Budget",
+      "slug": "security-budget",
+      "definition": "The total amount a blockchain pays the parties that secure it, which for Bitcoin is the block subsidy plus transaction fees paid to miners. It sets the cost of attacking the chain, so a shrinking security budget is a security risk rather than an accounting detail.",
+      "example": "Fees supply 0.72% of Bitcoin's security budget; the block subsidy supplies the remaining 99.3%.",
+      "also": [
+        "miner revenue",
+        "security spend"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Sequencer",
+      "slug": "sequencer",
+      "definition": "The party that orders transactions on a rollup and publishes them as blocks. A single sequencer is a censorship and downtime risk; a permissionless sequencer set removes that risk.",
+      "also": [],
+      "category": "technical"
+    },
+    {
+      "term": "Slash Exemption",
+      "slug": "slash-exemption",
+      "definition": "A staking configuration in which a class of participant can lose nothing for the validator's misbehavior. It removes the at-risk capital that normally distinguishes a staking reward from an ordinary yield, and it makes the staked position economically closer to a deposit.",
+      "example": "Nominator stake reading slash-exempt on every provider checked, against a documented default of slashable, changes what a staking reward is paying for.",
+      "also": [
+        "AreNominatorsSlashable",
+        "non-slashable nomination"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Slashing",
+      "slug": "slashing",
+      "definition": "The destruction or confiscation of a portion of an operator's staked deposit as a penalty for failing to do the job the deposit secures. It is the enforcement half of a staking system, and it only constrains behavior if it can actually be triggered.",
+      "example": "A proving network where slashing has never fired, and most provers hold nothing that could be slashed, has no working penalty.",
+      "also": [],
+      "category": "security"
+    },
+    {
+      "term": "Slippage",
+      "slug": "slippage",
+      "definition": "The gap between the price shown before a trade and the price actually paid. It grows with trade size and shrinks with market depth.",
+      "example": "A $1,000 ETH trade moved the price 0.0001%; a $10M trade moved it 1.4951%.",
+      "also": [],
+      "category": "market structure"
+    },
+    {
+      "term": "Soundness",
+      "slug": "soundness",
+      "definition": "The property that a proof system cannot be made to accept a false statement. A soundness bug lets an attacker prove something that never happened, which on a rollup means moving funds that were never theirs.",
+      "example": "A live critical bug and a past multi-million-dollar exploit in the same defect class, unsound proof verification, point to one weak spot.",
+      "also": [
+        "under-constrained circuit",
+        "unsound proof verification"
+      ],
+      "category": "security"
+    },
+    {
+      "term": "Stablecoin",
+      "slug": "stablecoin",
+      "definition": "A token designed to hold a constant value, usually one US dollar, backed by reserves or by an on-chain mechanism. It functions as the settlement currency of most on-chain markets.",
+      "example": "A lending protocol that issues its own stablecoin adds a second business, with its own peg to defend.",
+      "also": [],
+      "category": "market structure"
+    },
+    {
+      "term": "Stage 0 Rollup",
+      "slug": "stage-0-rollup",
+      "definition": "The first rung of L2BEAT's decentralization ladder, met when a rollup publishes its data and runs a working proof system while its operators retain broad control. A chain that has not met it is one whose operators can still change the rules unilaterally.",
+      "example": "A rollup meeting 4 of 5 Stage 0 requirements, with one under review, is not yet Stage 0 at all.",
+      "also": [
+        "Stage 0",
+        "L2BEAT stage framework"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Stage 2 Rollup",
+      "slug": "stage-2-rollup",
+      "definition": "The highest maturity level in L2Beat's published rollup classification. It requires immutable core contracts, proofs that settle without operator discretion, and an exit path a user can take without anyone's permission.",
+      "example": "Very few rollups of any size hold Stage 2, and reaching it from an empty chain within a year is rare.",
+      "also": [
+        "Stage 2"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Staking",
+      "slug": "staking",
+      "definition": "Locking a token as a security deposit in exchange for the right to help run the network and earn rewards. The deposit can be destroyed if the operator misbehaves.",
+      "example": "Roughly 41.4M ETH - 33.98% of supply - was staked at a 2.67% annual rate.",
+      "also": [],
+      "category": "on-chain"
+    },
+    {
+      "term": "Stash and Controller Accounts",
+      "slug": "stash-and-controller",
+      "definition": "The two-account pattern Substrate staking uses. The stash holds the bonded funds and is kept offline; the controller, proxy, or multisig submits the day-to-day staking transactions. A stash can therefore show zero transactions of its own while being actively managed.",
+      "example": "In a large-holder set, 80 of 173 stash addresses showed no transactions of their own while their balances moved actively through controllers.",
+      "also": [
+        "stash account",
+        "controller account"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "State Trie",
+      "slug": "state-trie",
+      "definition": "The data structure a blockchain uses to store every account balance and contract slot, and to prove any one of them without revealing the rest. Its speed sets a hard floor on how fast the chain can execute.",
+      "example": "A chain that replaces the Merkle Patricia Trie with its own structure to reach sub-10ms latency rests that claim on the new structure.",
+      "also": [
+        "Merkle Patricia Trie",
+        "state tree",
+        "MPT"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "State-Root Proposer",
+      "slug": "state-root-proposer",
+      "definition": "The party permitted to publish a rollup's committed state to its settlement layer. Where the role is whitelisted rather than permissionless, withdrawals stop if that party fails, because no one else may propose.",
+      "example": "A rollup with one sequencer and one whitelisted proposer stops all withdrawals if that proposer fails.",
+      "also": [
+        "proposer",
+        "whitelisted proposer"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Substrate",
+      "slug": "substrate",
+      "definition": "A framework for building blockchains from modules called pallets. A Substrate chain is upgraded by replacing its compiled runtime, which is why Substrate chains can change their own rules without a hard fork.",
+      "also": [
+        "FRAME"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Supply Denominator",
+      "slug": "supply-denominator",
+      "definition": "The specific supply figure a percentage is divided by. Tokens with a wrapper, a restaking pool or a stranded balance have several defensible denominators that answer different questions, so a percentage is meaningless until the denominator is named.",
+      "example": "A wrapped token can have three defensible denominators: the backing token's supply, the wrapped supply, and the wrapped supply less a stranded balance. Each answers a different question, and holder percentages use only one.",
+      "also": [
+        "denominator",
+        "D1/D2/D3"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Time-Weighted Average Price (TWAP)",
+      "slug": "twap",
+      "definition": "An average price computed over a period of time rather than over volume, so each interval counts equally regardless of how much traded in it. On an asset with almost no trading, a TWAP mostly reports the last price that happened, repeated.",
+      "also": [
+        "TWAP",
+        "time-weighted average"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Timelock",
+      "slug": "timelock",
+      "definition": "A contract that forces a delay between a decision being made and it taking effect. The delay is what gives anyone affected time to react, so an authority with no timelock can act inside a single block.",
+      "also": [
+        "time lock",
+        "delay contract"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Token Burn",
+      "slug": "token-burn",
+      "definition": "Permanently removing tokens from supply, normally by sending them to an address nobody controls and reducing the recorded total supply. Sending tokens to a dead address without reducing total supply destroys them economically but leaves the reported supply unchanged.",
+      "example": "A named burn address holding zero, on a token contract with no burn path, means nothing has been burned.",
+      "also": [
+        "burn",
+        "burn address"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Token Generation Event (TGE)",
+      "slug": "token-generation-event",
+      "definition": "The moment a token is first created and distributed. Unlock schedules, lock-up clocks, and exchange listings are normally dated from it.",
+      "also": [
+        "TGE",
+        "token launch"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Total Value Locked (TVL)",
+      "slug": "total-value-locked",
+      "definition": "The dollar value of all assets deposited into a protocol at a given moment. It measures how much capital a protocol is trusted to hold, not how much revenue it earns.",
+      "example": "A lending protocol's TVL falling from $46 billion to $14 billion measures lost deposits, not lost revenue.",
+      "also": [
+        "TVL"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Total Value Secured (TVS)",
+      "slug": "total-value-secured",
+      "definition": "The dollar value of user assets a rollup holds on behalf of its users. It is the rollup's counterpart to total value locked, and it measures adoption of the chain rather than trading liquidity in its token.",
+      "example": "A rollup securing a few hundred dollars of user assets, far below the liquidity behind its token, has a market but little adoption.",
+      "also": [
+        "TVS",
+        "value secured"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Transfer Gate",
+      "slug": "transfer-gate",
+      "definition": "Code inside a token contract that inspects every transfer before it settles and rejects the ones it does not permit. A gate is a switch rather than a market condition: it either allows a transfer or reverts it, and it does not become easier to satisfy at smaller size.",
+      "example": "A transfer gate that reverts at 770 tokens, at 1 token and at 1 wei alike is a switch, not a size limit.",
+      "also": [
+        "transfer restriction",
+        "transfersEnabled",
+        "_update override"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Turnover",
+      "slug": "turnover",
+      "definition": "Trading volume over a period divided by market capitalization, expressed as a percentage. It shows how much of an asset's value changes hands, and it is only as reliable as the supply figure in the denominator.",
+      "example": "$5.5 million of volume against a $50 million market cap is 11% turnover, and a ceiling if the volume includes wash trades.",
+      "also": [
+        "volume to market cap"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Unbonding Period",
+      "slug": "unbonding-period",
+      "definition": "The delay between asking to withdraw staked tokens and being able to move them. It exists so that misbehavior discovered after the fact can still be penalized. A short unbonding period makes staked supply effectively liquid; a long one does not.",
+      "example": "Nominators unbonding in 48 hours while validators wait 28 days makes most staked supply effectively liquid.",
+      "also": [
+        "bonding duration",
+        "unstaking period",
+        "exit queue"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Unique Stake",
+      "slug": "unique-stake",
+      "definition": "An allocation model in which an operator assigns an explicit, bounded amount of collateral to each service it serves, rather than backing every service with its whole balance. It stops a failure at one service from reaching collateral committed to another.",
+      "also": [
+        "ELIP-002 unique stake",
+        "bounded allocation"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Unlock Cliff",
+      "slug": "unlock-cliff",
+      "definition": "A date on which a large block of previously restricted tokens becomes transferable all at once, rather than releasing gradually. A cliff concentrates potential selling pressure into a single day.",
+      "example": "If wallets holding 430 million tokens come out of dormancy within eight days of a 12-month cliff, the cliff is being acted on.",
+      "also": [
+        "cliff",
+        "unlock date",
+        "tranche unlock"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Unspent Transaction Output (UTXO)",
+      "slug": "utxo",
+      "definition": "The unit of value on Bitcoin. Rather than tracking account balances, the ledger tracks discrete unspent outputs, and a transaction consumes existing outputs to create new ones. This is why identifying a holder requires clustering rather than a lookup.",
+      "example": "Bitcoin uses a UTXO model; Ethereum uses an account model.",
+      "also": [
+        "UTXO"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Upgradeable Proxy",
+      "slug": "upgradeable-proxy",
+      "definition": "A contract design where the address users interact with can be pointed at new code. It allows bugs to be fixed after deployment, but it also means the contract's behavior can change after users commit funds.",
+      "example": "A governance token that is itself an upgradeable proxy can have its behavior changed by a governance vote.",
+      "also": [
+        "proxy contract",
+        "implementation contract"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "UUPS (Universal Upgradeable Proxy Standard)",
+      "slug": "uups",
+      "definition": "An upgrade pattern in which the upgrade function lives in the implementation contract rather than the proxy, gated by a permission check the implementation itself defines. Whoever holds that permission can replace the running code, including with code that rewrites balances, and the replacement takes effect in the transaction that authorizes it.",
+      "example": "A UUPS token whose _authorizeUpgrade is gated on a role held by a 2-of-3 Safe, with no timelock, can have its code replaced by any two keys at once.",
+      "also": [
+        "UUPS proxy",
+        "_authorizeUpgrade"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Validator",
+      "slug": "validator",
+      "definition": "A node that proposes and attests to blocks and is paid for doing so, with its own or delegated capital at stake behind the work. The set of validators is what a chain's security budget buys.",
+      "example": "A chain electing 600 active validators from 727 candidates each era.",
+      "also": [
+        "block producer",
+        "validator set"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Value Accrual",
+      "slug": "value-accrual",
+      "definition": "How a token benefits from the protocol's success. Strong value accrual means protocol revenue reaches token holders through a mechanism such as a buyback or a fee share; weak value accrual means the protocol can thrive while the token captures nothing.",
+      "example": "A protocol that routes all revenue to its DAO and funds a $50 million-a-year buyback has strong value accrual.",
+      "also": [
+        "revenue-to-token mechanism"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Vesting",
+      "slug": "vesting",
+      "definition": "The gradual release of tokens to a recipient over time, under a schedule fixed in a contract. Until tokens vest the recipient cannot sell them, so a vesting schedule is a calendar of future supply.",
+      "also": [
+        "lock-up"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Vesting Cliff",
+      "slug": "vesting-cliff",
+      "definition": "A release schedule in which nothing is handed over until a set date, and a large block is released at once when that date arrives. A cliff concentrates supply into a single moment.",
+      "also": [
+        "cliff",
+        "cliff vesting"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Vesting Overhang",
+      "slug": "vesting-overhang",
+      "definition": "Tokens promised to insiders or investors that have not yet unlocked, and which will enter the market on a known schedule. A large overhang is future selling pressure that is already contractually committed.",
+      "example": "A token with no team allocation, no founder vesting contract and no investor cliff carries zero vesting overhang.",
+      "also": [
+        "unlock overhang",
+        "token unlock schedule"
+      ],
+      "category": "tokenomics"
+    },
+    {
+      "term": "Volume-Weighted Average Price (VWAP)",
+      "slug": "vwap",
+      "definition": "The average price over a period, weighted by the size traded at each price. It describes where the volume actually transacted rather than where the last trade printed.",
+      "also": [
+        "VWAP"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Wad",
+      "slug": "wad",
+      "definition": "A fixed-point convention in which 1e18 units represent the number 1, used because smart contracts have no decimals. A slashing at a 100% wad takes the entire allocated amount.",
+      "also": [
+        "1e18",
+        "WAD"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Wash Trading",
+      "slug": "wash-trading",
+      "definition": "Trading that creates volume without transferring real risk, normally to make a venue or an asset look more liquid than it is. A quoted spread far wider than the reported volume implies is one of its signatures.",
+      "also": [
+        "wash print",
+        "fake volume"
+      ],
+      "category": "market structure"
+    },
+    {
+      "term": "Withdrawal Delay",
+      "slug": "withdrawal-delay",
+      "definition": "A waiting period between requesting collateral back and being able to move it. It exists so a participant cannot exit ahead of a penalty, and it is the only thing standing between restaked collateral and the open market.",
+      "also": [
+        "escrow period",
+        "unbonding period",
+        "withdrawal queue"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Wrapped Ether (WETH)",
+      "slug": "wrapped-ether",
+      "definition": "An ERC-20 token that represents ETH one-for-one. Native ETH is not itself a token, so applications that expect a standard token use WETH instead. Anyone can create WETH by depositing ETH, and redeem it at any time.",
+      "example": "WETH total supply was 2,236,253.59 tokens against 121,939,408 ETH - 1.83% of the asset.",
+      "also": [
+        "WETH"
+      ],
+      "category": "on-chain"
+    },
+    {
+      "term": "Zero-Knowledge Proof",
+      "slug": "zero-knowledge-proof",
+      "definition": "A cryptographic proof that a statement is true without revealing the data behind it. It lets one party show that a computation ran correctly while the inputs stay private.",
+      "example": "A privacy rollup that generates proofs on the user's own machine keeps private inputs from ever leaving it.",
+      "also": [
+        "ZK proof",
+        "SNARK",
+        "zk-SNARK"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Zero-Knowledge Rollup (ZK Rollup)",
+      "slug": "zero-knowledge-rollup",
+      "definition": "A rollup that posts a zero-knowledge proof to Ethereum showing its batch of transactions executed correctly. Ethereum verifies the proof instead of re-running the transactions.",
+      "example": "A privacy-preserving ZK rollup reaching Stage 2 within a year of launch is rare.",
+      "also": [
+        "ZK rollup",
+        "validity rollup"
+      ],
+      "category": "technical"
+    },
+    {
+      "term": "Zero-Knowledge Virtual Machine (zkVM)",
+      "slug": "zkvm",
+      "definition": "Software that runs an ordinary program and emits a zero-knowledge proof that it ran correctly. It lets developers prove arbitrary code rather than hand-building a circuit for each task.",
+      "example": "Several zkVMs compete, each proving ordinary programs written for a standard instruction set.",
+      "also": [
+        "zkVM",
+        "proving virtual machine"
+      ],
+      "category": "technical"
+    }
+  ]
+}

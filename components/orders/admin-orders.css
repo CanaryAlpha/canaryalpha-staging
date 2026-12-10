@@ -1,0 +1,36 @@
+/* Admin: bespoke-report orders (/admin/orders/; added 2026-12-09). Builds
+   on the admin styles in components/reviews/reviews.css. */
+.od-admin .rv-queue__rule, .od-admin .rv-page__sub { max-width: 46rem; }
+.od-admin .rv-admin__log { max-width: none; }
+.od-table { margin: 0 0 1rem; }
+.od-table table { min-width: 52rem; }
+.od-table td { vertical-align: top; }
+.od-table .od-member, .od-table .od-token, .od-table .od-notes { white-space: normal; overflow-wrap: anywhere; }
+.od-table .od-member, .od-table .od-token { min-width: 9rem; max-width: 14rem; }
+.od-table .od-notes { min-width: 12rem; max-width: 22rem; color: var(--muted); }
+.od-sub { display: block; color: var(--muted); font-size: 0.8125rem; }
+.od-mono { font-variant-numeric: tabular-nums; font-weight: 500; }
+.od-stage--received { font-weight: 600; color: var(--ink); }
+.od-stage--delivered { color: var(--muted); }
+/* The two buttons stack, so the table fits the page (2026-12-09). */
+.od-actions .rv-btn { display: block; min-height: 36px; padding: 0 0.875rem; font-size: 0.875rem; margin: 0 0 0.375rem; white-space: nowrap; }
+/* The second row under each order holds its panel and messages; it takes
+   no room while they are empty. */
+.od-table .od-panel-row td { padding: 0; border-bottom: 0; white-space: normal; }
+.od-table .od-panel-row .rv-admin__panel:not(:empty) { padding: 0.75rem 0 1rem; max-width: 46rem; }
+.od-table .od-panel-row .rv-queue__msg:not(:empty), .od-done:not(:empty) { padding: 0 0 0.75rem; }
+.od-done { margin: 0; color: var(--success); font-size: 0.875rem; }
+.od-done:empty { display: none; }
+.od-result { white-space: normal !important; padding: 0.875rem 0 !important; color: var(--success); font-weight: 500; }
+.od-input {
+  width: 100%;
+  max-width: 28rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+}
+.rv-admin__reasons .od-input { margin-top: 0.25rem; }
