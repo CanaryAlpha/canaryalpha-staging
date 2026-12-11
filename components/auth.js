@@ -52,8 +52,20 @@ window.CA_AUTH = (function () {
   // 6.39 or later is needed for Clerk Protect: on a challenged sign-up it
   // shows the challenge over the page (clerk-js 5 couldn't, and the
   // sign-up never finished).
-  var CLERK_JS = "@clerk/clerk-js@6/dist/clerk.browser.js";
-  var CLERK_UI = "@clerk/ui@1/dist/ui.browser.js";
+  //
+  // PINNED, with an integrity check, since SEC-012 (security review
+  // 2026-11-23, 2026-12-11). These used to be "@6" and "@1", so Clerk's host
+  // chose the code that runs on our log-in pages, and a changed file would
+  // run unnoticed. Now the browser refuses any file whose SHA-384 is not
+  // the one below. To move to a newer version: fetch the file from
+  // https://clerk.canaryalpha.co/npm/<path>, check its release notes, then
+  //   openssl dgst -sha384 -binary <file> | openssl base64 -A
+  // and change the version and the hash together (tests/csp.test.js
+  // checks both are pinned).
+  var CLERK_JS = { path: "@clerk/clerk-js@6.50.1/dist/clerk.browser.js",
+    integrity: "sha384-FOH7cdZIV6ebgeOsyb95clnUv/7kx8Ty2jumQt6nsaavVQsCE3IAt23czf/27Ota" };
+  var CLERK_UI = { path: "@clerk/ui@1.47.2/dist/ui.browser.js",
+    integrity: "sha384-cF3mpw0n1T6AccVcjKsHZSPtXmfItGBA/MRLzdHha2hPSh8aOWR/T9plDm5uSFi3" };
 
   function hint() {
     var m = document.cookie.match(/(?:^|;\s*)__client_uat=(\d+)/);
@@ -95,11 +107,12 @@ window.CA_AUTH = (function () {
     if (!clerkP) clerkP = config().then(function (cfg) {
       var host = frontendApi(cfg.clerkPublishableKey || "");
       if (!host) throw new Error("Accounts aren't set up on this address.");
-      function script(path, ready, attrs) {
+      function script(pkg, ready, attrs) {
         return new Promise(function (resolve, reject) {
           if (ready()) return resolve();
           var s = document.createElement("script");
-          s.src = "https://" + host + "/npm/" + path;
+          s.src = "https://" + host + "/npm/" + pkg.path;
+          s.integrity = pkg.integrity;
           s.async = true;
           s.crossOrigin = "anonymous";
           Object.keys(attrs || {}).forEach(function (k) { s.setAttribute(k, attrs[k]); });

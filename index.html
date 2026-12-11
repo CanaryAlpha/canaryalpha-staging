@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- STAGING build of 7c2bf9911c0be14556ec59a17f44087a0997b392 (tools/build-staging.py) -->
+  <!-- STAGING build of 8344d5e77b74eaa59f9e27ce5940f2fa22282a62 (tools/build-staging.py) -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="ca-staging-build" content="7c2bf9911c0be14556ec59a17f44087a0997b392">
+  <meta name="ca-staging-build" content="8344d5e77b74eaa59f9e27ce5940f2fa22282a62">
   <style>.ca-staging-banner{position:fixed;left:12px;bottom:12px;z-index:2147483647;display:flex;gap:.5rem;align-items:center;max-width:calc(100vw - 88px);padding:6px 12px;border-radius:999px;background:#ffcc00;color:#000;font:600 12px/1.3 system-ui,-apple-system,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ca-staging-banner a{color:#000;text-decoration:underline}@media print{.ca-staging-banner{display:none}}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,17 +49,7 @@
   <script src="components/site.config.js?v=3"></script>
   <script src="components/site-mode.js?v=2"></script>
   <!-- Applies a saved theme before first paint (no flash). -->
-  <script>
-    (function () {
-      try {
-        var r = document.documentElement;
-        var t = localStorage.getItem("ca-demo-theme");
-        // Night mode was removed: a saved "night" becomes "dark".
-        if (t === "night") { t = "dark"; localStorage.setItem("ca-demo-theme", t); }
-        if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
+  <script src="components/theme-boot.js?v=1"></script>
   <!-- Structured data for search engines: who publishes the site (Organization)
        and the site itself (WebSite). The FAQ's is next. -->
   <script type="application/ld+json">
@@ -189,10 +179,10 @@
 }
   </script>
   <!-- Accounts (Clerk), see components/auth.js. -->
-  <script src="components/auth.js?v=6"></script>
+  <script src="components/auth.js?v=7"></script>
 </head>
 <body>
-  <div class="ca-staging-banner" role="note" aria-label="Staging site">STAGING &middot; not the live site &middot; build 7c2bf99 &middot; <a href="https://canaryalpha.co/">canaryalpha.co</a></div>
+  <div class="ca-staging-banner" role="note" aria-label="Staging site">STAGING &middot; not the live site &middot; build 8344d5e &middot; <a href="https://canaryalpha.co/">canaryalpha.co</a></div>
   <header class="site-header" data-site-header data-home="#top" data-root=""></header>
   <script src="components/site-links.js?v=19"></script>
   <script src="components/site-header.js?v=49"></script>
@@ -207,11 +197,7 @@
          before the hero is drawn, so the hero buttons never show the wrong
          pair first: <html data-auth-state="in"> shows "Go to dashboard"
          instead of "Sign up" and "Log in" (styles.css, .hero__actions). -->
-    <script>
-      (function () {
-        try { if (window.CA_AUTH && window.CA_AUTH.loggedInHint()) document.documentElement.setAttribute("data-auth-state", "in"); } catch (e) {}
-      })();
-    </script>
+    <script src="components/home-auth-hint.js?v=1"></script>
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title" class="hero__title">In-depth cryptocurrency fundamental analysis, explained simply.</h1>
       <!-- The supporting text and the hero buttons. Desktop: the buttons sit
@@ -226,24 +212,7 @@
           <a class="button button--ghost hero__btn hero__btn--main" href="dashboard/" data-auth="in" data-hero-dashboard>Go to dashboard <svg class="button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
         </div>
       </div>
-      <script>
-        // Logged in: "Go to dashboard" opens the dashboard for the member's
-        // plan. The plan comes from this tab's copy, then from the server
-        // (CA_AUTH.ready); a session the server no longer accepts shows
-        // Sign up and Log in again.
-        (function () {
-          var auth = window.CA_AUTH, root = document.documentElement;
-          var link = document.querySelector("[data-hero-dashboard]");
-          if (!auth || !link) return;
-          var HOME = { free: "dashboard/", pro: "dashboard/pro/", enterprise: "dashboard/enterprise/" };
-          function apply(user) { link.href = (user && HOME[user.tier]) || "dashboard/"; }
-          apply(auth.getCurrentUser());
-          auth.ready.then(function (user) {
-            if (user) { root.setAttribute("data-auth-state", "in"); apply(user); }
-            else root.removeAttribute("data-auth-state");
-          }, function () {});
-        })();
-      </script>
+      <script src="components/home-dashboard-link.js?v=1"></script>
       <!-- The dot globe (components/dot-globe.*): its stage reserves the space,
            the script fills it after the page has loaded. -->
       <div class="hero__stage hero__stage--globe">
@@ -606,25 +575,7 @@
   <!-- The dot globe loads once the page has (it never holds up the first
        paint), and the design panels only with ?design=1 (kept for the tab's
        session; ?design=0 turns them off). Visitors never get the panels. -->
-  <script>
-    (function () {
-      function add(src) { var s = document.createElement("script"); s.src = src; s.async = false; document.body.appendChild(s); }
-      function css(href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); }
-      var design = false;
-      try {
-        var m = /[?&]design=([01])(?:&|$)/.exec(location.search);
-        if (m) sessionStorage.setItem("ca-design", m[1]);
-        design = sessionStorage.getItem("ca-design") === "1";
-      } catch (e) { design = /[?&]design=1(?:&|$)/.test(location.search); }
-      function go() {
-        add("components/dot-globe.config.js?v=10");
-        add("components/dot-globe.js?v=9");
-        if (design) { css("components/design-panels.css?v=6"); add("components/design-panels.js?v=11"); }
-      }
-      if (document.readyState === "complete") go();
-      else window.addEventListener("load", go);
-    })();
-  </script>
+  <script src="components/home-globe-loader.js?v=1"></script>
   <script src="components/reviews/reviews-list.js?v=4"></script>
   <script src="components/paid-plans.js?v=2"></script>
   <script src="script.js?v=43"></script>
@@ -681,169 +632,7 @@
     .dev-font-panel__actions { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.6rem; }
     .dev-font-panel__status { color: var(--muted); }
   </style>
-  <script>
-    /* DEV FONT PANEL: JS */
-    (function () {
-      if (!/[?&]fontpanel(?:[=&]|$)/.test(location.search)) return;
-      if (window.CA_SITE && window.CA_SITE.productionMode) return; // not on the public site
-      var title = document.querySelector(".hero__title");
-      var text = document.querySelector(".hero__text");
-      if (!title || !text) return;
-
-      var KEY = "ca-dev-font-panel";
-      function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-      function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
-      var state = load(); // only the values I've changed: titleSize, textSize, textMax, textLh, collapsed
-
-      function rootPx() { return parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; }
-      function rem(px) { return +(px / rootPx()).toFixed(4); }
-      function r1(v) { return +(+v).toFixed(1); }
-
-      // Apply overrides as inline styles (preview only). The max-width keeps
-      // the page's phone cap so the text never runs off a narrow screen.
-      function apply() {
-        title.style.fontSize = state.titleSize ? state.titleSize + "px" : "";
-        text.style.fontSize = state.textSize ? state.textSize + "px" : "";
-        text.style.maxWidth = state.textMax ? "min(" + state.textMax + "px, calc(100% - 2 * var(--pad)))" : "";
-        text.style.lineHeight = state.textLh ? String(state.textLh) : "";
-      }
-
-      function measure(el) {
-        var cs = getComputedStyle(el);
-        var size = parseFloat(cs.fontSize);
-        var lh = parseFloat(cs.lineHeight);
-        if (isNaN(lh)) lh = size * 1.2;
-        var box = el.getBoundingClientRect();
-        return { size: size, lh: lh, lines: Math.round(box.height / lh), width: box.width,
-                 maxWidth: parseFloat(cs.maxWidth) };
-      }
-
-      // ---- Build the panel ---------------------------------------------------
-      var panel = document.createElement("section");
-      panel.className = "dev-font-panel";
-      panel.setAttribute("aria-label", "Dev font panel (Section 1)");
-      panel.innerHTML =
-        '<div class="dev-font-panel__bar"><strong>Fonts · Section 1 (dev)</strong>' +
-        '<button type="button" data-act="toggle" aria-expanded="true" aria-label="Collapse panel">–</button></div>' +
-        '<div class="dev-font-panel__body">' +
-          '<fieldset><legend>Heading</legend>' +
-            row("titleSize", "Size px", 24, 160, 1) +
-            '<p class="dev-font-panel__read" data-read="title"></p></fieldset>' +
-          '<fieldset><legend>Subtitle</legend>' +
-            row("textSize", "Size px", 12, 40, 1) +
-            row("textMax", "Max-width px", 300, 1000, 4) +
-            row("textLh", "Line-height", 1, 2, 0.05) +
-            '<p class="dev-font-panel__read" data-read="text"></p></fieldset>' +
-          '<p class="dev-font-panel__read" data-read="vp"></p>' +
-          '<div class="dev-font-panel__actions"><button type="button" data-act="reset">Reset</button>' +
-          '<button type="button" data-act="copy">Copy CSS</button>' +
-          '<span class="dev-font-panel__status" aria-live="polite"></span></div>' +
-        '</div>';
-      document.body.appendChild(panel);
-
-      function row(key, label, min, max, step) {
-        var id = "dev-font-" + key;
-        return '<div class="dev-font-panel__row"><label for="' + id + '">' + label + '</label>' +
-          '<input type="range" id="' + id + '" data-key="' + key + '" min="' + min + '" max="' + max + '" step="' + step + '">' +
-          '<input type="number" data-key="' + key + '" min="' + min + '" max="' + max + '" step="' + step + '" aria-label="' + label + '"></div>';
-      }
-
-      var inputs = Array.prototype.slice.call(panel.querySelectorAll("input[data-key]"));
-      var status = panel.querySelector(".dev-font-panel__status");
-      var toggle = panel.querySelector('[data-act="toggle"]');
-
-      // Current value of each control: my override, else what the page renders.
-      function current() {
-        var t = measure(title), p = measure(text);
-        return {
-          titleSize: state.titleSize || Math.round(t.size),
-          textSize: state.textSize || Math.round(p.size),
-          // max-width is a min() expression, so read the rendered width
-          // when it isn't a plain length.
-          textMax: state.textMax || Math.round(isNaN(p.maxWidth) ? p.width : p.maxWidth),
-          textLh: state.textLh || +(p.lh / p.size).toFixed(2)
-        };
-      }
-
-      function render() {
-        var t = measure(title), p = measure(text), v = current();
-        inputs.forEach(function (i) { if (document.activeElement !== i) i.value = v[i.dataset.key]; });
-        panel.querySelector('[data-read="title"]').textContent =
-          r1(t.size) + "px (" + rem(t.size) + "rem), " + t.lines + " lines";
-        panel.querySelector('[data-read="text"]').textContent =
-          r1(p.size) + "px (" + rem(p.size) + "rem), " + p.lines + " lines\n" +
-          "width " + r1(p.width) + "px (" + rem(p.width) + "rem)";
-        panel.querySelector('[data-read="vp"]').textContent = "Viewport: " + innerWidth + " × " + innerHeight;
-      }
-
-      inputs.forEach(function (i) {
-        i.addEventListener("input", function () {
-          var n = parseFloat(i.value);
-          if (isNaN(n)) return;
-          n = Math.min(parseFloat(i.max), Math.max(parseFloat(i.min), n));
-          state[i.dataset.key] = n;
-          inputs.forEach(function (o) { if (o !== i && o.dataset.key === i.dataset.key) o.value = n; });
-          apply(); save(); render();
-        });
-      });
-
-      panel.querySelector('[data-act="reset"]').addEventListener("click", function () {
-        var collapsed = state.collapsed;
-        state = collapsed ? { collapsed: true } : {};
-        if (collapsed) save(); else clear();
-        apply(); render();
-        status.textContent = "Reset to styles.css";
-      });
-
-      panel.querySelector('[data-act="copy"]').addEventListener("click", function () {
-        var v = current();
-        var css =
-          "/* Section 1 values from the dev font panel at " + innerWidth + "x" + innerHeight + ". */\n" +
-          ".hero__title {\n" +
-          "  font-size: " + rem(v.titleSize) + "rem; /* " + v.titleSize + "px */\n" +
-          "}\n" +
-          ".hero__text {\n" +
-          "  font-size: " + rem(v.textSize) + "rem; /* " + v.textSize + "px */\n" +
-          "  max-width: min(" + rem(v.textMax) + "rem, calc(100% - 2 * var(--pad))); /* " + v.textMax + "px */\n" +
-          "  line-height: " + v.textLh + ";\n" +
-          "}\n";
-        function done(ok) { status.textContent = ok ? "Copied" : "Copy failed"; }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(css).then(function () { done(true); }, function () { done(fallback(css)); });
-        } else {
-          done(fallback(css));
-        }
-      });
-      function fallback(str) {
-        var ta = document.createElement("textarea");
-        ta.value = str; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        var ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) {}
-        ta.remove();
-        return ok;
-      }
-
-      function setCollapsed(c) {
-        panel.classList.toggle("is-collapsed", c);
-        toggle.textContent = c ? "+" : "–";
-        toggle.setAttribute("aria-expanded", String(!c));
-        toggle.setAttribute("aria-label", c ? "Expand panel" : "Collapse panel");
-      }
-      toggle.addEventListener("click", function () {
-        state.collapsed = !panel.classList.contains("is-collapsed");
-        if (!state.collapsed) delete state.collapsed;
-        setCollapsed(!!state.collapsed); save();
-      });
-
-      setCollapsed(!!state.collapsed);
-      apply();
-      render();
-      addEventListener("resize", render);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
-    })();
-  </script>
+  <script src="components/home-font-panel.js?v=1"></script>
   <!-- DEV FONT PANEL END ====================================================== -->
 </body>
 </html>
