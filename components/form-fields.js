@@ -26,6 +26,20 @@
  * CA_SITE.forms[key], then calls done() or done({ html }) as above.
  * The submit button shows its data-busy label while submitting; the
  * element [data-form-status] (aria-live) shows data-success afterwards.
+ *
+ * A trap for form-filling bots (SEC-014, security review 2026-11-23; added
+ * 2026-12-11): a form may hold a field named "_gotcha", out of sight and
+ * out of the tab order, that people leave empty. send() drops a
+ * submission that filled it: nothing is sent, and the form says it worked,
+ * as it would have, so the bot learns nothing. "_gotcha" is also the name
+ * Formspree's own trap reads, for a bot that posts the form elsewhere.
+ * Markup (contact/, waitlist/):
+ *
+ *   <div class="form__trap" aria-hidden="true" style="position:absolute;
+ *        left:-10000px;width:1px;height:1px;overflow:hidden">
+ *     <label>Leave this empty <input type="text" name="_gotcha"
+ *            tabindex="-1" autocomplete="off"></label>
+ *   </div>
  */
 window.CA_FORM = (function () {
   var EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
@@ -172,7 +186,13 @@ window.CA_FORM = (function () {
     var email = (window.CA_SITE && window.CA_SITE.email) || "hello@canaryalpha.co";
     return '<a href="mailto:' + email + (subject ? "?subject=" + encodeURIComponent(subject) : "") + '">' + email + "</a>";
   }
+  // True when the bot trap (above) was filled in.
+  function trapped(form) {
+    var trap = form.elements._gotcha;
+    return !!(trap && trap.value);
+  }
   function send(form, key, fields, done) {
+    if (trapped(form)) { done(); return; }
     var site = window.CA_SITE || {};
     var endpoint = (site.forms || {})[key];
     var subject = form.getAttribute("data-mail-subject") || "";
@@ -196,5 +216,5 @@ window.CA_FORM = (function () {
       });
   }
 
-  return { rules: rules, attach: attach, send: send };
+  return { rules: rules, attach: attach, send: send, trapped: trapped };
 })();
