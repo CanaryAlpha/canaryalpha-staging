@@ -266,9 +266,9 @@ window.CA_DASH_UI = (function () {
       container.innerHTML = m.lastUpdated ? '<span>Prices updated <time datetime="' + esc(m.lastUpdated) + '">' + dateTime(m.lastUpdated) + "</time></span>" : "";
       var main = container.closest("main");
       if (main && m.attribution.length && !main.querySelector(".dash-sources")) {
-        main.insertAdjacentHTML("beforeend", '<p class="dash-sources dash-muted">Market data: ' +
-          m.attribution.map(function (a) { return '<a href="' + esc(a.url) + '" rel="noopener" target="_blank">' + esc(a.name) + "</a>"; }).join(", ") +
-          ". Scores, verdicts and reports: Canary Alpha Research. Not investment advice.</p>");
+        main.insertAdjacentHTML("beforeend", '<p class="dash-sources dash-muted">Market data: ' +  // nosemgrep: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method (every value goes through esc(); item 431)
+          m.attribution.map(function (a) { return '<a href="' + esc(a.url) + '" rel="noopener" target="_blank">' + esc(a.name) + "</a>"; }).join(", ") +  // nosemgrep: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method (every value goes through esc(); item 431)
+          ". Scores, verdicts and reports: Canary Alpha Research. Not investment advice.</p>");  // nosemgrep: typescript.react.security.audit.react-unsanitized-method.react-unsanitized-method (every value goes through esc(); item 431)
       }
     });
   }
