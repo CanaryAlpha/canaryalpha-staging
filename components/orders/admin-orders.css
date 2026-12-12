@@ -34,3 +34,11 @@
   border-radius: 4px;
 }
 .rv-admin__reasons .od-input { margin-top: 0.25rem; }
+
+/* /admin/refunds/ (item 472, 2026-12-12) */
+.rf-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 1rem 0; }
+.rf-form input { min-width: 18rem; padding: 0.5rem 0.65rem; font: inherit; border: 1px solid var(--muted); border-radius: 6px; background: transparent; color: inherit; }
+.rf-quote { border: 1px solid var(--muted); border-radius: 8px; padding: 0.9rem 1rem; margin: 0.75rem 0; }
+.rf-quote p { margin: 0.3rem 0; }
+.rf-quote__amount { font-weight: 700; font-size: 1.1rem; }
+.rf-quote__none { font-weight: 500; }
