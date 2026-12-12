@@ -15,6 +15,9 @@
  *   CA_LEARN.summary(key, vars, caseKey)       Simple-mode line (HTML), from summaries.js
  *   CA_LEARN.url.video(id) / .article(id) / .glossary(id) / .learn / .pricing / .disclaimer
  *
+ *   CA_LEARN.ready             Promise, settled once the Pro parts are in
+ *                              (or known not to come): see "Pro content"
+ *
  * Simple mode sets <html data-learn-mode="simple">; learn.css shows the
  * summaries (.learn-summary) only then, and hides .learn-detail-only.
  * The chosen mode is the only thing saved (localStorage "ca-learn-mode").
@@ -54,6 +57,53 @@ window.CA_LEARN = (function () {
   function can(feature) { return rank(tier()) >= rank(need(feature)); }
   function videoFeature(v) { return ACC.videoCategories[v.category] || "beginnerVideos"; }
   function canVideo(v) { return can(videoFeature(v)); }
+
+  /* ---- Pro content, from the server --------------------------------------- */
+  // Added 2026-12-11 (SEC-033, security review 2026-11-23). The Pro parts
+  // (a Pro video's full summary, takeaways, transcript, terms and address,
+  // and every asset's case for and against) are not in learn/data/, which
+  // anyone can download: api/learn/pro.js sends them to a Pro or Enterprise
+  // member, and they are merged in here. A viewer whose plan allows a Pro
+  // part that did not arrive (the request failed, or a ?tier= preview on a
+  // preview deployment) sees unavailable() instead, never a pricing prompt.
+  var PRO_VIDEO_FIELDS = { summary: "string", takeaways: "object", transcript: "object", terms: "object", videoUrl: "string", captionsUrl: "string" };
+  var PRO_CASE_FIELDS = ["bull", "bear", "risks"];
+  function strings(a) { return Array.isArray(a) && a.every(function (x) { return typeof x === "string"; }); }
+  function merge(body) {
+    var vids = body && body.videos, assets = body && body.assets, ASSETS = window.CA_LEARN_ASSETS || {};
+    Object.keys(vids && typeof vids === "object" ? vids : {}).forEach(function (id) {
+      var v = video(id), from = vids[id];
+      if (!v || !from || typeof from !== "object") return;
+      Object.keys(PRO_VIDEO_FIELDS).forEach(function (k) {
+        var x = from[k];
+        if (PRO_VIDEO_FIELDS[k] === "string" ? typeof x === "string" : strings(x)) v[k] = x;
+      });
+    });
+    Object.keys(assets && typeof assets === "object" ? assets : {}).forEach(function (id) {
+      var d = Object.prototype.hasOwnProperty.call(ASSETS, id) ? ASSETS[id] : null, from = assets[id];
+      if (!d || !from) return;
+      PRO_CASE_FIELDS.forEach(function (k) { if (strings(from[k])) d[k] = from[k]; });
+    });
+  }
+  var ready = (function () {
+    var A = window.CA_AUTH;
+    if (!A || !A.fetch) return Promise.resolve(false);
+    return Promise.resolve(A.ready).catch(function () { return null; }).then(function () {
+      if (!A.hasTier("pro")) return false;
+      return A.fetch("learn/pro").then(function (r) { return r.ok ? r.json() : null; }).then(function (b) {
+        if (!b) return false;
+        merge(b);
+        return true;
+      });
+    }).catch(function () { return false; });
+  })();
+  // Has this Pro video's or asset's Pro part arrived?
+  function videoLoaded(v) { return need(videoFeature(v)) === "public" || strings(v.transcript); }
+  function caseLoaded(d) { return !!d && PRO_CASE_FIELDS.every(function (k) { return strings(d[k]); }); }
+  function unavailable(what) {
+    return '<div class="learn-locked learn-unavailable" role="note"><div class="learn-locked__body">' +
+      '<p class="learn-locked__line">' + esc(what) + " couldn&rsquo;t be loaded right now. Reload the page to try again.</p></div></div>";
+  }
 
   // Learn links keep a ?tier= preview, so it follows you around the hub.
   function keep(href) { return forced ? href + (href.indexOf("?") === -1 ? "?" : "&") + "tier=" + forced : href; }
@@ -220,9 +270,11 @@ window.CA_LEARN = (function () {
     if (!d) return "";
     var v = d.video ? video(d.video) : null;
     var reads = (d.reading || []).map(reading).filter(Boolean).slice(0, 3);
-    var caseHtml = can("caseForAgainst")
-      ? '<div class="learn-case">' + caseList("The case for", d.bull, "for") + caseList("The case against", d.bear, "against") + caseList("Key risks", d.risks, "risks") + "</div>"
-      : locked({ title: "The case for and against " + asset.name, line: firstLine((d.bull || [])[0]) + " Plus the case against and key risks.", need: need("caseForAgainst") });
+    var caseHtml = !can("caseForAgainst")
+      ? locked({ title: "The case for and against " + asset.name, line: (d.teaser || "") + " Plus the case against and key risks.", need: need("caseForAgainst") })
+      : caseLoaded(d)
+        ? '<div class="learn-case">' + caseList("The case for", d.bull, "for") + caseList("The case against", d.bear, "against") + caseList("Key risks", d.risks, "risks") + "</div>"
+        : unavailable("The case for and against " + asset.name);
     return '<section class="dash-section learn-about" aria-labelledby="learn-about-title">' +
       '<h2 class="dash-section__title" id="learn-about-title">Learn about ' + esc(asset.name) + "</h2>" +
       '<div class="learn-about__grid' + (v ? "" : " learn-about__grid--novideo") + '">' +
@@ -258,6 +310,7 @@ window.CA_LEARN = (function () {
 
   return {
     esc: esc, tier: tier, can: can, need: need, canVideo: canVideo, videoFeature: videoFeature, tierName: tierName, forcedTier: forced,
+    ready: ready, videoLoaded: videoLoaded, caseLoaded: caseLoaded, unavailable: unavailable,
     mode: mode, setMode: setMode, modeToggle: modeToggle,
     summary: summary, summaryText: summaryText,
     url: url, keep: keep,

@@ -18,6 +18,14 @@
  *   takeaways   3 short bullets
  *   transcript  the full transcript, one paragraph per item
  *   terms       related glossary term IDs (learn/data/explainers.js)
+ *
+ * Pro videos (a category marked "pro" in components/learn/access.config.js)
+ * keep ONLY id, title, category, asset, level, length and the summary's
+ * first sentence here (changed 2026-12-11, SEC-033, security review
+ * 2026-11-23): this file is public, so the rest of a Pro video (its full
+ * summary, takeaways, transcript, terms, videoUrl and captionsUrl) lives on
+ * the server, in api/_lib/learn-pro.js, and api/learn/pro.js sends it to Pro
+ * and Enterprise members only. Add a new Pro video's full content THERE.
  */
 window.CA_LEARN_VIDEOS = [
   {
@@ -120,22 +128,7 @@ window.CA_LEARN_VIDEOS = [
     asset: "btc",
     level: "Beginner",
     length: "7:20",
-    videoUrl: "",
-    captionsUrl: "",
-    summary: "What Bitcoin is, how mining secures it, and why its fixed supply matters to people who hold it. We also cover the main risks.",
-    takeaways: [
-      "Bitcoin is the first and largest cryptocurrency, with a hard cap of 21 million coins.",
-      "Miners secure the network and earn new coins, which halve roughly every four years.",
-      "Its price has seen deep falls as well as new highs; volatility is part of the picture."
-    ],
-    transcript: [
-      "Bitcoin launched in 2009 as digital money that no government or company controls.",
-      "New bitcoin are created as rewards for miners, who use computing power to add new blocks to the chain. That reward halves about every four years.",
-      "Only 21 million bitcoin will ever exist. Supporters see that limit as a strength; critics point out that price, not supply, drives most of the risk.",
-      "Large funds and companies now hold bitcoin, and spot ETFs let investors buy exposure through ordinary brokerage accounts.",
-      "Bitcoin's price has fallen by more than 70 percent several times in its history. Understanding that range is part of understanding Bitcoin."
-    ],
-    terms: ["puell-multiple", "rainbow-chart", "etf-flows", "ath-atl"]
+    summary: "What Bitcoin is, how mining secures it, and why its fixed supply matters to people who hold it."
   },
   {
     id: "ethereum-explained",
@@ -144,22 +137,7 @@ window.CA_LEARN_VIDEOS = [
     asset: "eth",
     level: "Intermediate",
     length: "7:50",
-    videoUrl: "",
-    captionsUrl: "",
-    summary: "How Ethereum runs apps on a shared blockchain, what staking is, and where the risks lie. A step up from the basics, still in plain English.",
-    takeaways: [
-      "Ethereum is a blockchain that runs programs, called smart contracts.",
-      "Since 2022 it has been secured by staking instead of mining.",
-      "Its value depends on people using the network, which faces strong competition."
-    ],
-    transcript: [
-      "If Bitcoin is digital money, Ethereum is a shared computer. Anyone can run programs on it, called smart contracts.",
-      "Those programs power lending apps, stablecoins, digital collectibles and tokenized assets.",
-      "Ethereum switched from mining to staking in 2022. Holders lock up ether to help secure the network and earn rewards.",
-      "Fees paid to use Ethereum are partly burned, which can reduce supply when the network is busy.",
-      "The risks: rival blockchains, bugs in smart contracts, and changing rules for staking around the world."
-    ],
-    terms: ["developer-activity", "token-unlock", "etf-flows", "treasury"]
+    summary: "How Ethereum runs apps on a shared blockchain, what staking is, and where the risks lie."
   },
   {
     id: "read-report",

@@ -163,7 +163,9 @@ window.CA_DASH_DETAIL = (function () {
     var o = opts || {};
     L = window.CA_LEARN || null;
     return Promise.all([api.getAsset(id), api.getNews(id), api.getExchanges(id), api.getIndicators(id),
-      o.pro ? api.getProDetail(id) : Promise.resolve(null)]).then(function (r) {
+      o.pro ? api.getProDetail(id) : Promise.resolve(null),
+      // The education layer's Pro parts, when the page has it (SEC-033).
+      (L && L.ready) || Promise.resolve(false)]).then(function (r) {
       var a = r[0], news = r[1], exchanges = r[2], ind = r[3], proData = r[4];
       if (!a) {
         // The server sends nothing for a token this plan doesn't include,

@@ -196,6 +196,13 @@
     if (!v) return notFound("video");
     setMeta(v.title, v.summary);
     var open = L.canVideo(v), need = L.need(L.videoFeature(v));
+    // The plan allows it but its Pro part did not arrive (SEC-033).
+    if (open && !L.videoLoaded(v)) {
+      main.innerHTML = '<p class="learn-back"><a href="' + esc(L.url.learn) + '#videos">← Learn</a></p>' +
+        '<header class="learn-head"><div><h1 class="learn-title">' + esc(v.title) + "</h1></div></header>" +
+        '<div class="learn-section">' + L.unavailable("This video") + "</div>" + L.eduNote();
+      return;
+    }
     main.innerHTML =
       '<p class="learn-back"><a href="' + esc(L.url.learn) + '#videos">← Learn</a></p>' +
       '<header class="learn-head"><div><h1 class="learn-title">' + esc(v.title) + "</h1>" +
@@ -394,7 +401,8 @@
   }
 
   if (page === "hub") hub();
-  if (page === "video") videoPage();
+  // A Pro video's content comes from the server (CA_LEARN.ready, SEC-033).
+  if (page === "video") L.ready.then(videoPage);
   if (page === "article") articlePage();
   if (page === "glossary") glossaryPage();
   // Pages without a mode toggle in their markup get it from the header slot.
