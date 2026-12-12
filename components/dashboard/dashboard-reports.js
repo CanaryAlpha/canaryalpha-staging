@@ -32,10 +32,18 @@ window.CA_DASH_REPORTS = (function () {
   var esc = UI.esc;
   var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7"/></svg>';
 
-  // "24 Oct, 14:05" (UTC), for the tracker and history.
+  // "24 Oct, 14:05 UTC", for the tracker and history.
   function when(iso) {
     var d = new Date(iso);
-    return UI.date(iso).replace(/ \d{4}$/, "") + ", " + String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0");
+    return UI.date(iso).replace(/ \d{4}$/, "") + ", " + String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0") + " UTC";
+  }
+  // "1 Jan 2027 (UTC)": the allowance's dates (reset, next payment, plan
+  // end) are UTC calendar dates, so a member west of UTC can be a day off
+  // without the label (item 473, 2026-12-12). A date that can't be read
+  // stays a dash.
+  function utcDay(iso) {
+    var s = UI.date(iso);
+    return s === "\u2014" ? s : s + " (UTC)";
   }
   function ago(ms) {
     var s = Math.max(0, Math.round(ms / 1000));
@@ -76,8 +84,8 @@ window.CA_DASH_REPORTS = (function () {
             UI.cta(o.account || "../../account/", "See your plan", "rep-access__cta");
           return;
         }
-        var resets = UI.date(a.resetsAt);
-        var when = a.renews ? "Resets " + resets : "Your Enterprise plan ends " + UI.date(a.periodEnd);
+        var resets = utcDay(a.resetsAt);
+        var when = a.renews ? "Resets " + resets : "Your Enterprise plan ends " + utcDay(a.periodEnd);
         var full = a.fullLimit || a.limit;
         // No reports until a payment goes through: say which, and stop.
         if (a.reason === "payment_overdue") {
@@ -98,7 +106,7 @@ window.CA_DASH_REPORTS = (function () {
         // payment to point at, and the plan ending is not the reason.
         var partPaid = a.reason === "part_paid"
           ? a.limit + " of " + full + (a.limit === 1 ? " reports is" : " reports are") + " available " +
-            (a.renews ? "until your next payment on " + UI.date(a.periodEnd) + "." : "for the part of this month you have paid for. Your Enterprise plan ends on " + UI.date(a.periodEnd) + ".")
+            (a.renews ? "until your next payment on " + utcDay(a.periodEnd) + "." : "for the part of this month you have paid for. Your Enterprise plan ends on " + utcDay(a.periodEnd) + ".")
           : "";
         // Reports that paid off what was filed under a part month the
         // member gave back in a plan change.
@@ -125,7 +133,7 @@ window.CA_DASH_REPORTS = (function () {
             : partPaid
               ? '<p class="rep-access__note">' + partPaid + (a.limit > 0 ? " You&rsquo;ve used " + (a.limit === 1 ? "it" : "them") + "." : "") + (carried ? " " + carried : "") + "</p>"
               : '<p class="rep-access__note">You&rsquo;ve used all ' + a.limit + " of this month&rsquo;s reports. " + (carried ? carried + " " : "") +
-                (a.renews ? "Your allowance resets on " + resets + "." : "Your Enterprise plan ends on " + UI.date(a.periodEnd) + ", so there are no more reports this period.") + "</p>");
+                (a.renews ? "Your allowance resets on " + resets + "." : "Your Enterprise plan ends on " + utcDay(a.periodEnd) + ", so there are no more reports this period.") + "</p>");
         var form = panel.querySelector(".rep-request");
         if (!form) return;
         form.elements.reportFor.value = draft.reportFor;
