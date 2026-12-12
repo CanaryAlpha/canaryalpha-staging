@@ -247,9 +247,9 @@ window.CA_BUBBLES = (function () {
           "<div><dt>Market cap</dt><dd>" + UI.usd(a.marketCap) + "</dd></div>" +
           "<div><dt>24h volume</dt><dd>" + UI.usd(a.volume24h) + "</dd></div>" +
           (current.extra ? current.extra(a) : "") +
-          "<div><dt>Canary score</dt><dd>" + a.canaryScore + " / " + (a.scoreMax || 10) + " · " + UI.esc(a.verdict) + "</dd></div>" +
+          "<div><dt>Canary score</dt><dd>" + UI.esc(a.canaryScore == null ? "n/a" : a.canaryScore) + " / " + UI.esc(a.scoreMax || 10) + " · " + UI.esc(a.verdict) + "</dd></div>" +
         "</dl>" +
-        '<a class="bubbles__tip-open" href="' + opts.href(a) + '">Open details</a>';
+        '<a class="bubbles__tip-open" href="' + UI.esc(opts.href(a)) + '">Open details</a>';
       tip.hidden = false;
       // Right, left, below or above the bubble, whichever fits inside the
       // chart; failing all, the corner farthest from it. Never on top of it.

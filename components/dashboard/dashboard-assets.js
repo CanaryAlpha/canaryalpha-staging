@@ -254,7 +254,7 @@ window.CA_DASH_ASSETS = (function () {
       if (!a.market) return noMarketCard(a, href);
       return '<article class="dash-card' + (pro ? " dash-card--pro" : "") + '" data-id="' + UI.esc(a.id) + '">' + orderBar(a) +
         '<header class="dash-card__head">' + UI.logo(a) +
-          '<h3 class="dash-card__name"><a class="dash-card__link" href="' + href + '">' + UI.esc(a.name) + "</a></h3>" +
+          '<h3 class="dash-card__name"><a class="dash-card__link" href="' + UI.esc(href) + '">' + UI.esc(a.name) + "</a></h3>" +
           '<span class="dash-card__ticker">' + UI.esc(a.ticker) + "</span></header>" +
         '<p class="dash-card__price">' + UI.price(a.price) + "</p>" +
         '<p class="dash-card__change"><span class="dash-label">' + UI.tfLabel(tf) + "</span>" + UI.changeUsd(a.priceChangeUsd[tf], a.priceChange[tf], "price", { big: true }) + "</p>" +
@@ -271,7 +271,7 @@ window.CA_DASH_ASSETS = (function () {
     function noMarketCard(a, href) {
       return '<article class="dash-card' + (pro ? " dash-card--pro" : "") + '" data-id="' + UI.esc(a.id) + '">' + orderBar(a) +
         '<header class="dash-card__head">' + UI.logo(a) +
-          '<h3 class="dash-card__name"><a class="dash-card__link" href="' + href + '">' + UI.esc(a.name) + "</a></h3>" +
+          '<h3 class="dash-card__name"><a class="dash-card__link" href="' + UI.esc(href) + '">' + UI.esc(a.name) + "</a></h3>" +
           '<span class="dash-card__ticker">' + UI.esc(a.ticker) + "</span></header>" +
         '<p class="dash-card__price dash-muted">No market data</p>' +
         '<p class="dash-card__change"><span class="dash-label">Not listed on a tracked market yet</span></p>' +
@@ -303,7 +303,7 @@ window.CA_DASH_ASSETS = (function () {
       var tf = state.tf;
       if (!a.market && !/^(name|ticker|score|verdict|reportDate|report)$/.test(c.key)) return c.key === "price" ? '<span class="dash-muted">No market data</span>' : "";
       switch (c.key) {
-        case "name": return '<a class="dash-row__link" href="' + opts.href(a) + '">' + UI.logo(a, "sm") + '<span class="dash-row__name">' + UI.esc(a.name) +
+        case "name": return '<a class="dash-row__link" href="' + UI.esc(opts.href(a)) + '">' + UI.logo(a, "sm") + '<span class="dash-row__name">' + UI.esc(a.name) +
           "</span>" + (pro ? "" : ' <span class="dash-muted">' + UI.esc(a.ticker) + "</span>") + "</a>";
         case "ticker": return UI.esc(a.ticker);
         case "price": return UI.price(a.price);
@@ -341,7 +341,7 @@ window.CA_DASH_ASSETS = (function () {
         '<caption class="dash-sr">Assets, ' + (state.sort === "custom" ? "in your custom order" : "sorted by " + sortLabel() + ", " + (state.dir === "desc" ? "high to low" : "low to high")) + "</caption>" +
         "<thead><tr>" + (edit ? '<th scope="col" class="dash-col--order"><span class="dash-sr">Order</span></th>' : "") + cols.map(header).join("") + "</tr></thead><tbody>" +
         list.map(function (a) {
-          return '<tr class="dash-row" data-id="' + UI.esc(a.id) + '" data-href="' + opts.href(a) + '">' + (edit ? '<td class="dash-col--order">' + orderBar(a) + "</td>" : "") + cols.map(function (c) {
+          return '<tr class="dash-row" data-id="' + UI.esc(a.id) + '" data-href="' + UI.esc(opts.href(a)) + '">' + (edit ? '<td class="dash-col--order">' + orderBar(a) + "</td>" : "") + cols.map(function (c) {
             return (c.key === "name" ? '<th scope="row"' : "<td") + ' class="dash-col--' + c.key + (c.num ? " is-num" : "") + hl(c) + '" data-label="' +
               (c.key === "change" ? "Change (" + UI.tfLabel(state.tf) + ")" : c.label) + '">' + cell(c, a) + (c.key === "name" ? "</th>" : "</td>");
           }).join("") + "</tr>";
@@ -667,7 +667,9 @@ window.CA_DASH_ASSETS = (function () {
       // A click anywhere on a row (not on a link or button) opens the asset;
       // not while arranging.
       var row = e.target.closest(".dash-row");
-      if (row && !state.editing && !e.target.closest("a, button")) location.href = row.getAttribute("data-href");
+      // Only a page of this site (SEC-027): never an address with a scheme.
+      var to = row && row.getAttribute("data-href");
+      if (row && !state.editing && !e.target.closest("a, button") && to && !/^\s*([a-z][a-z0-9+.-]*:|\/\/|\\)/i.test(to)) location.href = to;
     });
     window.addEventListener("resize", function () { if (!state.query) region.style.minHeight = ""; });
 

@@ -72,9 +72,12 @@ window.CA_DASH_UI = (function () {
     return (v > 0 ? "+" : v < 0 ? MINUS : "") + Math.abs(v).toFixed(d) + "%";
   }
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  // Only a YYYY-MM-DD start is read, and only its digits are written
+  // (SEC-027): anything else is a dash, never the text it was given.
   function date(iso) {
-    var p = iso.slice(0, 10).split("-");
-    return +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0];
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(typeof iso === "string" ? iso : "");
+    if (!m || !MONTHS[+m[2] - 1]) return "—";
+    return +m[3] + " " + MONTHS[+m[2] - 1] + " " + m[1];
   }
   function dateTime(iso) {
     var d = new Date(iso);

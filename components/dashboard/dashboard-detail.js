@@ -249,7 +249,7 @@ window.CA_DASH_DETAIL = (function () {
         UI.summary("changed", { from: a.previousReport.score, to: a.canaryScore },
           a.canaryScore > a.previousReport.score ? "up" : a.canaryScore < a.previousReport.score ? "down" : "same") +
         '<p class="dash-indicator__value"><span class="dash-label">' + UI.date(a.previousReport.date) + " → " + UI.date(a.reportDate) + "</span>" +
-          "<span>" + a.previousReport.score + " → " + a.canaryScore + ' <span class="dash-muted">/ 80</span></span></p>' +
+          "<span>" + esc(a.previousReport.score) + " → " + esc(a.canaryScore) + ' <span class="dash-muted">/ 80</span></span></p>' +
         '<p class="dash-about">' + esc(p.changes.summary) + "</p>" +
         '<ul class="dash-bullets">' + p.changes.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>");
   }

@@ -54,11 +54,11 @@ function caDashStart(main, user) {
   if (page === "free") {
     window.CA_DASH_ASSETS.mount(q("[data-assets]"), {
       pro: false, storageKey: "ca-dash-view-free", defaultView: "cards",
-      href: function (a) { return a.id + "/"; },
+      href: function (a) { return encodeURIComponent(a.id) + "/"; },
       only: ["btc", "eth"],
       redacted: true
     });
-    mapSwitcher(function (a) { return a.id + "/"; }, ["btc", "eth"]);
+    mapSwitcher(function (a) { return encodeURIComponent(a.id) + "/"; }, ["btc", "eth"]);
     // While paid plans are closed, the upgrade link goes to the waitlist.
     var up = q(".dash-upsell a");
     if (up && window.CA_AUTH) window.CA_AUTH.config().then(function (c) {
@@ -69,10 +69,10 @@ function caDashStart(main, user) {
   if (page === "enterprise") window.CA_DASH_REPORTS.mount(q("[data-reports]"), { account: "../../account/" });
 
   if (page === "pro" || page === "enterprise") {
-    mapSwitcher(function (a) { return "asset/?id=" + a.id; });
+    mapSwitcher(function (a) { return "asset/?id=" + encodeURIComponent(a.id); });
     window.CA_DASH_ASSETS.mount(q("[data-assets]"), {
       pro: true, storageKey: "ca-dash-view-" + page, defaultView: "list", customOrder: true,
-      href: function (a) { return "asset/?id=" + a.id; }
+      href: function (a) { return "asset/?id=" + encodeURIComponent(a.id); }
     });
   }
 
@@ -85,7 +85,7 @@ function caDashStart(main, user) {
 
   if (page === "bubbles") {
     Array.prototype.forEach.call(main.querySelectorAll("[data-map]"), function (box) {
-      window.CA_BUBBLES.mount(box, box.getAttribute("data-map"), { href: function (a) { return "../pro/asset/?id=" + a.id; } });
+      window.CA_BUBBLES.mount(box, box.getAttribute("data-map"), { href: function (a) { return "../pro/asset/?id=" + encodeURIComponent(a.id); } });
     });
   }
 }
