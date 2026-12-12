@@ -13,6 +13,8 @@
     if (m) sessionStorage.setItem("ca-design", m[1]);
     design = sessionStorage.getItem("ca-design") === "1";
   } catch (e) { design = /[?&]design=1(?:&|$)/.test(location.search); }
+  // SEC-031: never on the public site (site.config.js productionMode).
+  if (window.CA_SITE && window.CA_SITE.productionMode) design = false;
   function go() {
     add("components/dot-globe.config.js?v=10");
     add("components/dot-globe.js?v=9");
