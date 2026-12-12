@@ -205,7 +205,9 @@ window.CA_DASH_DETAIL = (function () {
         (a.about || a.website || a.whitepaper || news.length ? section("info-title", "Key information",
           (a.about ? '<p class="dash-about">' + esc(a.about) + "</p>" : "") +
           (a.website || a.whitepaper ? '<p class="dash-links">' + (a.website ? link(a.website, "Official website") : "") + (a.whitepaper ? link(a.whitepaper, "Whitepaper") : "") + "</p>" : "") +
-          (news.length ? '<h3 class="dash-panel-title">Recent news</h3><ul class="dash-news">' + news.slice(0, 5).map(function (n) {
+          (news.length ? '<h3 class="dash-panel-title">Recent news</h3><ul class="dash-news">' + news.filter(function (n) {
+            return /^https:\/\/[^\/\\]/i.test(String(n.url));
+          }).slice(0, 5).map(function (n) {
             return '<li><a href="' + esc(n.url) + '" rel="noopener" target="_blank">' + esc(n.headline) + '</a><span class="dash-muted"><time datetime="' + n.date + '">' +
               UI.date(n.date) + "</time> · " + esc(n.source) + "</span></li>";
           }).join("") + "</ul>" : "")) : "") +
@@ -215,7 +217,7 @@ window.CA_DASH_DETAIL = (function () {
           '<th scope="col">Pair</th><th scope="col"><span class="dash-sr">Link</span></th></tr></thead><tbody>' +
           exchanges.map(function (x) {
             return '<tr><td class="is-num">' + x.rank + '</td><th scope="row">' + esc(x.exchange) + "</th><td>" + esc(x.pair) +
-              '</td><td>' + (x.url ? UI.cta(x.url, 'Visit<span class="dash-sr"> ' + esc(x.exchange) + " (opens in a new tab)</span>", "", ' rel="noopener nofollow" target="_blank"') : "") + "</td></tr>";
+              '</td><td>' + (/^https:\/\/[^\/\\]/i.test(String(x.url)) ? UI.cta(x.url, 'Visit<span class="dash-sr"> ' + esc(x.exchange) + " (opens in a new tab)</span>", "", ' rel="noopener nofollow" target="_blank"') : "") + "</td></tr>";
           }).join("") + "</tbody></table></div>" +
           '<p class="dash-note">Listed for convenience. Not an endorsement or financial advice. Ranked by 24-hour trading volume on spot markets rated trustworthy by CoinGecko or CoinPaprika.</p>') : "") +
         (proData ? proSections(a, proData) : "") +
@@ -226,8 +228,11 @@ window.CA_DASH_DETAIL = (function () {
     });
   }
 
+  // Website and whitepaper: drawn only as https links (SEC-028; the server
+  // already drops anything else, this is the second look).
   function link(url, label) {
-    var external = /^https?:/.test(url);
+    if (!/^https:\/\/[^\/\\]/i.test(String(url))) return "";
+    var external = true;
     return UI.cta(url, label + (external ? '<span class="dash-sr"> (opens in a new tab)</span>' : ""), "", external ? ' rel="noopener" target="_blank"' : "");
   }
 
