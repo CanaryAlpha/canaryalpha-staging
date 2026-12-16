@@ -57,9 +57,18 @@
   align-items: center;
   min-width: 0;
 }
-/* The logo keeps the cap height of the outlined logo it replaced (12.1px),
-   on every screen size. It never shrinks, so it stays on one line. */
+/* The logo keeps the cap height of the outlined logo it replaced (12.1px)
+   from 520px up (smaller on phones, below). It never shrinks to fit, so it
+   stays on one line. */
 .site-header__logo { --logo-cap: 0.759rem; flex: none; }
+/* Phones: since "lpha" joined the α (2026-12-15) the wordmark is ~30px
+   wider, which ran it into "Log in" (and, logged in, the menu button), or
+   into "Learn more" just above 480px. Under 520px it is drawn 16% smaller,
+   the same width the old "Canary α Research" took, so the bar keeps its
+   spacing and every button. */
+@media (max-width: 519px) {
+  .site-header__logo { --logo-cap: 0.64rem; }
+}
 
 /* The menu is a drop-down panel at every width: the menu button opens it,
    hanging from the button as a compact drop-down. At its top, three display options (Show,
