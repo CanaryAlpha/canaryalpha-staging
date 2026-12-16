@@ -157,14 +157,12 @@ html.theme-fading *::after {
   line-height: 1;
   white-space: nowrap;
 }
-/* The α spans the cap height and stands for the A of "Alpha": a word
-   space before it, and on its right only a hair, so it joins "lpha" into
-   one word ("Canary αlpha Research"). */
+/* The α spans the cap height, a word space either side. */
 .ca-logo__alpha {
   flex: none;
   width: auto;
   height: calc(var(--logo-cap) * 1.027);
-  margin: 0 0.03em -0.013em 0.27em;
+  margin: 0 0.27em -0.013em;
   /* The viewBox fits the glyph exactly, so the hover outline (a stroke
      drawn outside the shape, below) would be cropped at the edges. */
   overflow: visible;
