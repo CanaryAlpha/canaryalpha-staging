@@ -20,6 +20,14 @@
   --selected-ink: #ffffff;
   --success: #15803d;
   --danger: #b91c1c;
+  /* Button and link hover/focus (see "Button hover"): in Light, dark text
+     on a Canary Yellow highlight (never yellow text on white, 1.07:1). */
+  --hover-ink: #000000;
+  --hover-bg: var(--canary);
+  /* Keyboard focus rings drawn in the accent colour elsewhere use this:
+     black in Light (yellow on white is 1.07:1), yellow in Dark. */
+  --focus-ring: #000000;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,6 +40,10 @@
     --selected-ink: #000000;
     --success: #4ade80;
     --danger: #f87171;
+    --hover-ink: var(--canary);
+    --hover-bg: transparent;
+    --focus-ring: var(--canary);
+    color-scheme: dark;
   }
 }
 
@@ -44,6 +56,40 @@
   --selected-ink: #000000;
   --success: #4ade80;
   --danger: #f87171;
+  /* Dark: Canary Yellow text on black (16.6:1), no highlight. */
+  --hover-ink: var(--canary);
+  --hover-bg: transparent;
+  --focus-ring: var(--canary);
+  color-scheme: dark;
+}
+
+/* Theme switch fade (script.js). Clicking the theme toggle crossfades the
+   whole page over 400ms with the View Transitions API. Browsers without it
+   get .theme-fading on <html> for the length of the fade only, so colours
+   ease across without slowing any hover or animation the rest of the time.
+   Nothing fades on load or refresh: components/theme-boot.js sets the theme
+   before the first paint and no class is added then. Reduced motion: the
+   theme switches instantly (script.js skips both, and these rules agree). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: ease-in-out;
+}
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition: background-color 400ms ease-in-out, color 400ms ease-in-out,
+    border-color 400ms ease-in-out, fill 400ms ease-in-out,
+    stroke 400ms ease-in-out !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+  html.theme-fading,
+  html.theme-fading *,
+  html.theme-fading *::before,
+  html.theme-fading *::after { transition: none !important; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -67,8 +113,9 @@
      login / sign-up panel. The same in both themes. #0A0A0A on it is
      16.6:1, #000000 17.6:1; it is 16.6:1 on #0A0A0A and 1.07:1 on white. */
   --canary: #FFEF00;
-  /* Light theme: a thin black outline keeps yellow text readable on white
-     (none in Dark, below). Text: a text-shadow (not -webkit-text-stroke,
+  /* No longer used for button or logo hover (they use --hover-ink and
+     --hover-bg). Kept for the dashboard drop-down arrow (--canary-halo-arrow).
+     Light theme: a thin black outline (none in Dark, below). Text: a text-shadow (not -webkit-text-stroke,
      which thins the letters), 0.5px in eight directions: one device pixel
      on high-density screens, a soft dark edge on 1x ones. A 1px outline
      made 15-16px labels look bold and filled the letters' insides. Icons
@@ -130,12 +177,12 @@
   background: currentColor;
   visibility: hidden;
 }
-/* Logo hover and keyboard focus (header and footer): the wordmark turns
-   Canary Yellow, in both themes, the same as every button (see "Button
-   hover" below), with the thin black outline in Light (--canary-halo).
-   No highlight or underline; the focus outline stays. */
+/* Logo hover and keyboard focus (header and footer), the same as every
+   button (see "Button hover" below): in Dark the wordmark turns Canary
+   Yellow; in Light it stays dark on a Canary Yellow highlight (a
+   box-shadow, so nothing moves). The focus outline stays. */
 .site-header__brand .ca-logo,
-.site-footer__home .ca-logo { transition: color 0.15s ease, text-shadow 0.15s ease; }
+.site-footer__home .ca-logo { transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease; border-radius: 2px; }
 /* The α's edge: a 1.5px stroke drawn under the fill (paint-order), so
    0.75px shows outside the shape, at every logo size (non-scaling-stroke).
    Measured against the letters' text outline, it matches their weight on
@@ -145,17 +192,12 @@
 .site-footer__home .ca-logo__alpha path { transition: stroke 0.15s ease; }
 @media (hover: hover) {
   .site-header__brand:hover .ca-logo,
-  .site-footer__home:hover .ca-logo { color: var(--canary); text-shadow: var(--canary-halo); }
-  .site-header__brand:hover .ca-logo__alpha path,
-  .site-footer__home:hover .ca-logo__alpha path { stroke: var(--canary-halo-stroke); }
+  .site-footer__home:hover .ca-logo { color: var(--hover-ink); background-color: var(--hover-bg); box-shadow: 0 0 0 0.25em var(--hover-bg); }
 }
 .site-header__brand:focus-visible .ca-logo,
-.site-footer__home:focus-visible .ca-logo { color: var(--canary); text-shadow: var(--canary-halo); }
-.site-header__brand:focus-visible .ca-logo__alpha path,
-.site-footer__home:focus-visible .ca-logo__alpha path { stroke: var(--canary-halo-stroke); }
+.site-footer__home:focus-visible .ca-logo { color: var(--hover-ink); background-color: var(--hover-bg); box-shadow: 0 0 0 0.25em var(--hover-bg); }
 @media (prefers-reduced-motion: reduce) {
-  .site-header__brand .ca-logo, .site-footer__home .ca-logo,
-  .site-header__brand .ca-logo__alpha path, .site-footer__home .ca-logo__alpha path { transition: none; }
+  .site-header__brand .ca-logo, .site-footer__home .ca-logo { transition: none; }
 }
 
 /* Display heading: used by the Section 1 slogan (.hero__title); the
@@ -226,7 +268,9 @@ table, .is-num { font-variant-numeric: tabular-nums; }
 
 /* Text over the hero visual: a fully transparent background, with no
    shadow, halo, scrim or box, and the globe's dots stay unchanged under it
-   (components/dot-globe.js). */
+   (components/dot-globe.js). A design choice, kept after the Coframe audit
+   (2026-12-15): where dots pass under letters, automated contrast checks
+   list the text for review. */
 .hero__title,
 .hero__text {
   position: absolute;
@@ -320,9 +364,8 @@ table, .is-num { font-variant-numeric: tabular-nums; }
    <html data-auth-state="in">, set in index.html before the hero is
    drawn). Labels never wrap (.button.button: nowrap); every button is at
    least 44px tall.
-   Hover and focus: the shared rule (label and arrow turn Canary Yellow).
-   Here the thin black outline (--canary-halo) shows in Dark too, not only
-   in Light, so every hero button gets yellow with a black outline.
+   Hover and focus: the shared rule (dark on a Canary Yellow highlight in
+   Light, Canary Yellow in Dark).
    Spacing (chosen on staging with the Hero spacing panel): 40px between
    every pair of labels, and on desktop the last label ends 200px from the
    right edge. Each button is as wide as its label and arrow plus 19px of
@@ -354,11 +397,7 @@ table, .is-num { font-variant-numeric: tabular-nums; }
   align-items: center;
   gap: 0;
   pointer-events: auto;
-  --canary-halo: 0.5px 0 #000, -0.5px 0 #000, 0 0.5px #000, 0 -0.5px #000,
-    0.5px 0.5px #000, -0.5px 0.5px #000, 0.5px -0.5px #000, -0.5px -0.5px #000;
-  --canary-halo-icon: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000);
 }
-.has-halo-filter .hero__actions { --canary-halo-icon: url(#ca-halo-icon); }
 .hero__actions .button.button { min-width: 0; justify-content: center; padding-inline: var(--hero-btn-pad, 19px); }
 /* Phones: a little less padding beside each label, so the three buttons
    fit one row on a 375px screen, as on desktop. */
@@ -409,6 +448,64 @@ table, .is-num { font-variant-numeric: tabular-nums; }
 @media (max-width: 599px) {
   .hero .hv { --hv-h: clamp(110px, 100vh - 700px, 260px); }
   @supports (height: 1svh) { .hero .hv { --hv-h: clamp(110px, 100svh - 700px, 260px); } }
+}
+
+/* Hero, Coframe audit (2026-12-15): the headline and a subheadline share
+   the top-left layer (.hero__head, where the headline alone was); the foot
+   holds the trust line, then one filled primary button with the free offer
+   beside it (wrapping under it where it doesn't fit). On desktop the foot
+   is a column now, so the trust line sits just above the button. */
+.hero__head {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--site-header-h, 0px) + 1.5rem);
+  left: var(--pad);
+  right: var(--pad);
+  margin: 0;
+  pointer-events: none;
+}
+.hero__head .hero__title { position: static; }
+.hero__sub {
+  margin: 0.75rem 0 0;
+  max-width: 40em;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.hero__count { color: var(--ink); font-weight: 600; }
+.hero__actions { gap: 0.75rem 1.5rem; }
+.hero__actions .button.button.button--primary { padding-inline: 1.25rem; }
+.hero__offer {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+:root[data-auth-state="in"] .hero__offer { display: none; }
+@media (min-width: 768px) {
+  .hero__head { top: calc(var(--site-header-h, 0px) + 2.5rem); }
+  .hero__sub { font-size: 22px; }
+}
+@media (min-width: 1200px) {
+  .hero .hero__head { top: calc(var(--site-header-h, 0px) + 2.7778vw); }
+  .hero .hero__sub { font-size: 1.6667vw; }
+  .hero .hero__foot { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 1.25rem; }
+  .hero .hero__actions { margin-inline: 0; }
+  .hero .hero__actions .button.button.button--primary { padding-inline: 1.3889vw; }
+  .hero .hero__offer { font-size: 1.1111vw; }
+}
+@media (max-width: 1199px) {
+  .hero__head { position: static; grid-row: 1; }
+  /* A filled button lines up with the text, unlike the ghost buttons. */
+  .hero .hero__actions { margin-left: 0; }
+}
+/* Phones: the button takes the full width and its label may wrap, so
+   "Start free with Bitcoin and Ethereum" never runs off a 320px screen. */
+@media (max-width: 767px) {
+  .hero__actions { width: 100%; }
+  .hero__actions .button.button.button--primary { width: 100%; white-space: normal; text-align: center; padding-block: 0.5rem; }
 }
 
 /* Placeholder content sections. Anchored links stop below the fixed bar. */
@@ -615,6 +712,65 @@ table, .is-num { font-variant-numeric: tabular-nums; }
 }
 @media (prefers-reduced-motion: reduce) {
   .button--ghost .button__icon { transition: none; transform: none !important; }
+}
+
+/* Primary button (.button--primary): the one filled button, for the main
+   action (Coframe audit, 2026-12-15: "Start free with Bitcoin and
+   Ethereum", the phone bar's "Start free"). Canary Yellow fill, #0A0A0A
+   text (16.6:1) and a #0A0A0A edge, 48px tall. Hover: the fill turns
+   #0A0A0A and the label Canary Yellow (16.6:1), with an --ink edge so it
+   stays visible in Dark; the arrow slides like the ghost button's.
+   Keyboard focus: a 3px --ink ring outside the button. It is left out of
+   the shared yellow-label hover rule (end of file). */
+.button.button--primary {
+  min-height: 48px;
+  padding: 0 1.25rem;
+  gap: 0.5rem;
+  background: var(--canary);
+  color: #0A0A0A;
+  border: 1px solid #0A0A0A;
+  border-radius: 4px;
+  font-weight: 600;
+  text-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.button--primary .button__icon { transition: transform 0.2s ease; }
+@media (hover: hover) {
+  .button.button--primary:hover { background: #0A0A0A; color: var(--canary); border-color: var(--ink); }
+  .button--primary:hover .button__icon { transform: translate(3px, -3px); }
+}
+.button.button--primary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.button--primary:focus-visible .button__icon { transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) {
+  .button.button--primary, .button--primary .button__icon { transition: none; }
+  .button--primary .button__icon { transform: none !important; }
+}
+
+/* Phone bar (.mobile-cta, home page): one full-width "Start free" button
+   fixed to the bottom of the screen, under 768px only and only when logged
+   out. The page gets bottom padding the bar's height (12 + 48 + 12px and a
+   1px line, plus the phone's safe area), so it never covers content or the
+   footer; the back-to-top button moves up above it. Hidden on tablets and
+   desktop. */
+.mobile-cta { display: none; }
+@media (max-width: 767px) {
+  .mobile-cta {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    padding: 12px 1rem calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--ground);
+    border-top: 1px solid var(--rule);
+  }
+  .mobile-cta .button.button--primary { display: flex; width: 100%; justify-content: center; }
+  body:has(.mobile-cta) { padding-bottom: calc(73px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.mobile-cta) .back-to-top { bottom: calc(73px + 1rem + env(safe-area-inset-bottom, 0px)); }
+  :root[data-auth-state="in"] .mobile-cta { display: none; }
+  :root[data-auth-state="in"] body:has(.mobile-cta) { padding-bottom: 0; }
+  :root[data-auth-state="in"] body:has(.mobile-cta) .back-to-top { bottom: 1rem; }
 }
 
 /* Mobile: one column; the split tile puts its text above the visual. */
@@ -911,44 +1067,90 @@ table, .is-num { font-variant-numeric: tabular-nums; }
   letter-spacing: -0.01em;
 }
 .plan__period { font-size: 1rem; letter-spacing: 0; }
-/* Pro and Enterprise: "$30/month or $288/year" on one line, never
-   wrapping (sized to fit below). The yearly price and "Save 20%" are one stacked group in the
-   best-deal green; an inline-flex column takes its baseline from the price,
-   so both prices share a baseline and "Save 20%" hangs below without
-   moving anything. */
-.plan__price:has(.plan__yearly) { white-space: nowrap; }
-/* The line must fit its column at every width. Enterprise's "$1,000/month
-   or $8,400/year" is the longest: in Work Sans its amounts scale with the
-   price size (about 6.27em) and "/month", "or", "/year" stay at 1rem
-   (about 140px), so the price is capped at (column - 9rem) / 6.4, with ~2%
-   to spare. Wide columns keep the full --section-title-size; narrow ones
-   (small phones, the two-column tablet layout) shrink it just enough. Pro
-   and Enterprise columns are the same width, so both cards always match.
-   The text column is a grid track (minmax(0, 1fr)), so it can be a size
-   container. */
-.plan__info { container-type: inline-size; }
-.plan__price:has(.plan__yearly) { font-size: min(var(--section-title-size), (100cqi - 9rem) / 6.4); }
-.plan__sep {
-  margin: 0 0.75rem;
-  color: var(--muted);
-  font-size: 1rem;
-  letter-spacing: 0;
-  vertical-align: 0.6em; /* centred on the price digits */
-}
-.plan__yearly {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  vertical-align: baseline;
-  color: var(--success);
-}
+/* Pro and Enterprise show one period at a time (the Monthly / Yearly
+   switch, components/pricing-toggle.js): "$30/mo", or "$24/mo, billed
+   $288/yr (save 20%)", the small part wrapping under the amount on narrow
+   columns. "(save N%)" is in the best-deal green (5.0:1 Light). */
 .plan__save {
-  margin-top: 0.3rem;
-  font-size: 0.875rem;
+  color: var(--success);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0;
 }
+
+/* Monthly / Yearly switch: two segments; the chosen one gets the site's
+   filled pill (--selected-bg / --selected-ink, 21:1). Left out of the
+   shared yellow-label hover rule (end of file): an unchosen segment
+   underlines on hover and focus instead. */
+.billing-toggle {
+  display: inline-flex;
+  margin-top: 2rem;
+  padding: 0.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  gap: 0.25rem;
+}
+.billing-toggle[hidden] { display: none; }
+.billing-toggle__opt {
+  min-height: 44px;
+  min-width: 7rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+}
+.billing-toggle__opt[aria-pressed="true"] { background: var(--selected-bg); color: var(--selected-ink); }
+@media (hover: hover) {
+  .billing-toggle__opt[aria-pressed="false"]:hover { text-decoration: underline; }
+}
+.billing-toggle__opt[aria-pressed="false"]:focus-visible { text-decoration: underline; }
+
+/* Compare plans: a compact table under the cards, the features the cards
+   list. Ticks in --ink, dashes in --muted (7:1 / 8.3:1). */
+.compare {
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  max-width: 48rem;
+  overflow-x: auto;
+}
+.compare__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.compare__caption {
+  margin-bottom: 1rem;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.375rem);
+  text-align: left;
+}
+.compare__table th,
+.compare__table td {
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+.compare__table thead th { font-weight: 600; text-align: center; }
+.compare__table tbody th { font-weight: 400; text-align: left; }
+.compare__table td { width: 6.5rem; text-align: center; }
+.compare__icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.compare__no { color: var(--muted); }
+@media (max-width: 767px) {
+  .compare__table { font-size: 0.875rem; }
+  .compare__table td { width: 4.25rem; padding-inline: 0.25rem; }
+}
+
 .plan__desc {
   margin: 1.25rem 0 0;
   max-width: min(26rem, 100%);
@@ -1686,54 +1888,50 @@ html:not([data-production]) [data-production-only] { display: none !important; }
 .auth-panel .field.is-invalid .field__input { border-color: #A30000; }
 .auth-panel .field__error, .auth-panel .form__status { font-weight: 500; }
 /* ---- Button hover (every button on the site) ------------------------------
-   Hover and keyboard focus turn a button's label and icon (icons draw in
-   currentColor) Canary Yellow, in both themes, over 0.15s. In Light the
-   label and icons also get a thin black outline (--canary-halo, above),
-   which takes no space. Nothing else changes: no fill, underline, border
-   or size. The focus outline stays.
+   Hover and keyboard focus, over 0.15s, through --hover-ink and --hover-bg
+   (theme tokens, top of file): in Dark a button's label and icon (icons
+   draw in currentColor) turn Canary Yellow on black (16.6:1); in Light
+   they stay black on a Canary Yellow highlight (17.6:1), because yellow
+   text on white is 1.07:1. Nothing else changes: no underline, border or
+   size. The focus outline stays.
    This is the only hover rule for buttons: a button's own CSS sets its
    resting colours only. "Buttons" are every <button>, every .button link,
    the dashboard drop-downs, the menu's links, the members' action links,
    the Learn tier links and the homepage scroll arrow. Not included: Clerk's
    own controls (class "cl-..."), styled through its appearance settings,
    and the Canary panel on login/, signup/ and contact/, drawn for yellow
-   (.auth-panel, above). The logo has its own rule above. */
+   (.auth-panel, above), the filled primary button (.button--primary),
+   whose label would vanish in yellow on yellow, and the pricing switch
+   (.billing-toggle__opt), which underlines instead. The logo has its own
+   rule above. */
 /* No weight (:where), so a button with its own transition list keeps it
    (and lists color and text-shadow 0.15s itself: .back-to-top, the menu
    links, glossary chips; the arrow icon, .button__icon, lists filter). */
 :where(:is(button, .button, select.dash-select, .members__button, .members__link,
-  .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"])) {
-  transition: color 0.15s ease, text-shadow 0.15s ease;
+  .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"], .button--primary, .billing-toggle__opt)) {
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 :where(:is(button, .button, .members__button, .members__link,
-  .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"])) svg {
+  .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"], .button--primary, .billing-toggle__opt)) svg {
   transition: filter 0.15s ease;
 }
 @media (hover: hover) {
   :is(button, .button, select.dash-select, .members__button, .members__link,
-    .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"]):not(:disabled, [aria-disabled="true"]):hover {
-    color: var(--canary);
-    text-shadow: var(--canary-halo);
-  }
-  :is(button, .button, .members__button, .members__link,
-    .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"]):not(:disabled, [aria-disabled="true"]):hover svg {
-    filter: var(--canary-halo-icon);
+    .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"], .button--primary, .billing-toggle__opt):not(:disabled, [aria-disabled="true"]):hover {
+    color: var(--hover-ink);
+    background-color: var(--hover-bg);
   }
 }
 :is(button, .button, select.dash-select, .members__button, .members__link,
-  .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"]):focus-visible {
-  color: var(--canary);
-  text-shadow: var(--canary-halo);
-}
-:is(button, .button, .members__button, .members__link,
-  .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"]):focus-visible svg {
-  filter: var(--canary-halo-icon);
+  .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"], .button--primary, .billing-toggle__opt):focus-visible {
+  color: var(--hover-ink);
+  background-color: var(--hover-bg);
 }
 @media (prefers-reduced-motion: reduce) {
   :is(button, .button, select.dash-select, .members__button, .members__link,
-    .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"]),
+    .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"], .button--primary, .billing-toggle__opt),
   :is(button, .button, .members__button, .members__link,
-    .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"]) svg {
+    .site-header__links a, .learn-tierbar a, .scroll-hint):not(.auth-panel *, [class*="cl-"], .button--primary, .billing-toggle__opt) svg {
     transition: none !important;
   }
 }

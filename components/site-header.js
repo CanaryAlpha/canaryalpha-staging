@@ -91,11 +91,20 @@
 
   // Both icons are in the button; the page's script shows the right one.
   // aria-label names the action; data-label feeds the hover tooltip (CSS).
-  var THEME_BUTTON = '<button type="button" class="themes__toggle" aria-label="Switch to dark" ' +
-    'data-label="Switch to dark">' +
+  var THEME_BUTTON = '<button type="button" class="themes__toggle" aria-label="Switch to dark mode" ' +
+    'data-label="Switch to dark mode">' +
     ICONS.dark.replace('class="themes__icon"', 'class="themes__icon themes__icon--dark"') +
     ICONS.light.replace('class="themes__icon"', 'class="themes__icon themes__icon--light"') +
     "</button>";
+
+  // The same toggle as a labelled row in the menu, for phones (shown under
+  // 768px, site-header.css). Its visible text is its accessible name; the
+  // page's script keeps both in step with the theme.
+  var THEME_ROW = '<button type="button" class="themes__toggle site-header__theme-row" aria-label="Switch to dark mode" ' +
+    'data-label="Switch to dark mode">' +
+    ICONS.dark.replace('class="themes__icon"', 'class="themes__icon themes__icon--dark"') +
+    ICONS.light.replace('class="themes__icon"', 'class="themes__icon themes__icon--light"') +
+    '<span class="themes__text">Switch to dark mode</span></button>';
 
   // The footer (site-footer.js) shows the same logo.
   window.CA_SITE_LOGO = LOGO;
@@ -175,14 +184,25 @@
             '<p class="site-header__logout-error" role="alert" hidden></p>' +
           "</div></div>"
       : "";
+    // Quick links (data-quick-links, the home page only): "Learn more" (to
+    // data-learn-href) and, logged out, "Log in", as small plain text links
+    // in the bar, left of the menu button. The hero keeps one button.
+    var quick = header.hasAttribute("data-quick-links") && root !== null
+      ? '<div class="site-header__quick">' +
+          '<a class="site-header__quick-link site-header__quick-link--learn" href="' + esc(header.getAttribute("data-learn-href") || "#our-process") + '">Learn more</a>' +
+          (user ? "" : '<a class="site-header__quick-link" href="' + root + 'login/">Log in</a>') +
+        "</div>"
+      : "";
     header.innerHTML =
       '<div class="site-header__inner">' +
-        // Brand: the logo (outlined paths, built by brand/build_logo.py).
-        '<a class="site-header__brand" href="' + home + '" aria-label="Canary Alpha Research">' + LOGO + "</a>" +
-        '<nav class="site-header__nav" aria-label="Main">' +
+        // Brand: the logo. Its accessible name is the hidden text, not an
+        // aria-label: an aria-label ("Canary Alpha Research") that doesn't
+        // contain the visible words failed WCAG 2.5.3 Label in Name.
+        '<a class="site-header__brand" href="' + home + '">' + LOGO + '<span class="visually-hidden">Canary Alpha Research</span></a>' +
+        '<nav class="site-header__nav" aria-label="Main">' + quick +
           (links ? '<button type="button" class="site-header__toggle" aria-expanded="false" ' +
             'aria-controls="site-header-panel" aria-label="Menu">' + ICONS.menu + "</button>" +
-            '<div class="site-header__panel" id="site-header-panel">' + modeButtons +
+            '<div class="site-header__panel" id="site-header-panel">' + modeButtons + THEME_ROW +
               '<ul class="site-header__links">' + links + "</ul></div>" : "") +
         "</nav>" + account +
         '<div class="themes">' + THEME_BUTTON + "</div>" +

@@ -1,0 +1,15 @@
+# Canary Alpha Research
+
+> Independent crypto token research for everyday investors. Every token is scored on an 80-point framework, backed by on-chain forensics. Full Bitcoin and Ethereum reports are free, no card needed. Research and education only, not financial advice.
+
+## Key pages
+
+- [Home](https://canaryalpha.co/): What we do, how the research works, plans and FAQ. Also as Markdown: [index.md](https://canaryalpha.co/index.md).
+- [Pricing](https://canaryalpha.co/#pricing): Free, Pro ($30/mo, or $24/mo billed $288/yr) and Enterprise ($1,000/mo, or $700/mo billed $8,400/yr), with a plan comparison.
+- [Methodology](https://canaryalpha.co/#our-process): Our process: the 80-point scoring framework, on-chain forensics, scam screening and quarterly updates.
+- [Sign up](https://canaryalpha.co/signup/): Create a free account to read the full Bitcoin and Ethereum reports.
+
+## Optional
+
+- [Glossary](https://canaryalpha.co/learn/glossary/): Plain-English definitions of the crypto and research terms we use.
+- [Disclaimer](https://canaryalpha.co/disclaimer/): Our research is for information only and is not investment advice.

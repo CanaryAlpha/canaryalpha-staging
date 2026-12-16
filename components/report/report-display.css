@@ -1,0 +1,245 @@
+/* The research report's chapter tabs (layout B, owner's choice 2026-12-15),
+   drawn by api/_lib/report-display.js and wired by report-display.js beside
+   this file. Uses the site's tokens from styles.css: --ground, --ink, --muted,
+   --rule, --font-heading, --font-body, --canary, --danger, --success.
+   Ported from the layout prototypes (branch report-display, faae7a1 to
+   c04656b): no table needs sideways scrolling, the title block has no
+   outline, green flags print before red flags. */
+.rd { max-width: 1240px; margin: 0 auto; padding: 24px max(4vw, 16px) 64px; }
+.rd *, .rd *::before, .rd *::after { box-sizing: border-box; min-width: 0; }
+.rd-page { padding-top: var(--site-header-h, 64px); }
+/* The site hides sideways overflow with overflow-x: hidden on html and body,
+   which makes body a scroll container and stops position: sticky (the rail,
+   the phone Contents button, the chapter tabs). clip hides the same overflow
+   without creating a scroll container. */
+html:has(body.rd-page), body.rd-page { overflow-x: clip; overflow-y: visible; }
+
+/* verdict card */
+.rd-verdict { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 32px; padding: 8px 0 22px; margin-bottom: 24px; }
+.rd-kicker { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.rd-name { font-family: var(--font-heading); font-size: clamp(32px, 5vw, 48px); line-height: 1.05; margin: 0; }
+.rd-cat { margin: 8px 0 0; font-size: 18px; font-weight: 600; }
+.rd-dates { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.rd-verdict dl { margin: 0; }
+.rd-verdict__call { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; align-content: start; }
+.rd-verdict dt { font-size: 13px; color: var(--muted); }
+.rd-verdict dd { margin: 2px 0 0; font-family: var(--font-heading); font-weight: 700; font-size: 20px; }
+.rd-verdict dd small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.rd-call { grid-column: 1 / -1; }
+.rd-call dd { font-size: 28px; display: inline-block; background: var(--canary, #FFEF00); color: #000; padding: 2px 10px; }
+.rd-metrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--rule); padding-top: 14px; gap: 10px 18px; }
+.rd-metrics dd { font-size: 17px; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .rd-verdict { grid-template-columns: minmax(0, 1fr); } }
+
+/* tools */
+.rd-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.rd button { font: inherit; color: inherit; }
+.rd-tools button, .rd-back, .rd-mobtoc { min-height: 40px; padding: 6px 14px; border: 1px solid var(--ink); background: var(--ground); cursor: pointer; font-size: 14px; }
+.rd button:focus-visible, .rd a:focus-visible, .rd summary:focus-visible { outline: 3px solid var(--focus-ring, #000); outline-offset: 2px; }
+
+/* chapters and sections */
+.rd-ch { margin-bottom: 28px; }
+.rd-ch__title { font-family: var(--font-heading); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0 0 6px; font-weight: 600; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.rd-sec { border-bottom: 1px solid var(--rule); scroll-margin-top: 90px; }
+.rd-sec > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2.4em minmax(0, 1fr) 24px; gap: 12px; padding: 14px 0; align-items: start; }
+.rd-sec > summary::-webkit-details-marker { display: none; }
+.rd-num { font-family: var(--font-heading); font-weight: 700; font-size: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rd-title { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 20px; line-height: 1.25; }
+.rd-take { display: block; color: var(--muted); font-size: 15px; margin-top: 4px; line-height: 1.45; }
+.rd-sec[open] .rd-take { display: none; }
+.rd-chev { width: 24px; height: 24px; position: relative; margin-top: 2px; }
+.rd-chev::before { content: ""; position: absolute; inset: 6px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); transition: transform .15s; }
+.rd-sec[open] .rd-chev::before { transform: rotate(-135deg) translate(-3px, -3px); }
+@media (prefers-reduced-motion: reduce) { .rd-chev::before { transition: none; } }
+.rd-body { padding: 0 0 22px calc(2.4em + 12px); font-size: 16px; line-height: 1.6; }
+.rd-body p { max-width: 72ch; margin: 0 0 12px; }
+.rd-h { font-family: var(--font-heading); font-size: 18px; margin: 22px 0 8px; }
+.rd-h--sub { font-size: 15px; margin: 16px 0 6px; }
+.rd-list { margin: 0 0 12px; padding-left: 22px; max-width: 72ch; }
+.rd-list li { margin-bottom: 6px; }
+.rd-callout { border-left: 4px solid var(--canary, #FFEF00); background: color-mix(in srgb, var(--canary, #FFEF00) 14%, var(--ground)); padding: 10px 14px; margin: 0 0 14px; max-width: 72ch; }
+@media (max-width: 640px) { .rd-body { padding-left: 0; } }
+
+/* tables */
+.rd-scroll { overflow-x: auto; margin: 0 0 14px; }
+.rd-table, .rd-facts { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.rd-table th, .rd-table td, .rd-facts th, .rd-facts td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+.rd-table thead th { border-bottom: 2px solid var(--ink); font-weight: 600; }
+.rd-table tbody tr:target, .rd-flash { animation: rd-flash 2.2s ease-out; }
+@keyframes rd-flash { 0%, 40% { background: color-mix(in srgb, var(--canary, #FFEF00) 55%, transparent); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .rd-flash { animation: none; outline: 2px solid var(--canary, #FFEF00); } }
+.rd-table td:first-child { font-weight: 600; }
+/* Only a short row label ("Red Flag 12", "Concern 3", "CVE-2018-17144") stays on
+   one line; anything longer wraps like any other cell. Long unbroken strings
+   (URLs, hashes) may break anywhere rather than widen the table. */
+.rd-table td.rd-key, .rd-table td.rd-fig { white-space: nowrap; }
+.rd-table td.rd-fig { overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+/* Links inside tables (sources, wallet addresses) read in both themes. */
+.rd-table a, .rd-facts a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.rd-table a:hover, .rd-facts a:hover { text-decoration-color: var(--ink); }
+/* Words wrap whole: a word only breaks when it cannot fit a line on its own.
+   Wallet addresses and links are unbroken strings, so they may break anywhere. */
+.rd-table td, .rd-facts td { overflow-wrap: break-word; word-break: normal; }
+.rd-table td a, .rd-facts td a { overflow-wrap: anywhere; word-break: break-all; }
+.rd-table thead th { overflow-wrap: normal; }
+.rd-facts th { width: 34%; font-weight: 600; color: var(--muted); }
+.rd-table tr, .rd-facts tr { scroll-margin-top: 110px; }
+/* Phones: each table row becomes a card. Each cell is one line, its column
+   name on the left and its value on the right, so a five-column row takes
+   five short lines, not ten. Facts tables keep the same two columns. */
+@media (max-width: 600px) {
+  .rd-table, .rd-facts { font-size: 14px; }
+  .rd-table thead { display: none; }
+  .rd-table tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .rd-table td { border: 0; padding: 2px 0; white-space: normal !important; }
+  .rd-table td[data-l] { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 10px; }
+  .rd-table td[data-l]::before { content: attr(data-l); font-size: 12.5px; line-height: 1.6; color: var(--muted); font-weight: 600; overflow-wrap: normal; word-break: normal; hyphens: auto; }
+  .rd-facts tr { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  .rd-facts th, .rd-facts td { display: block; width: auto; border: 0; padding: 0; }
+  .rd-facts th { font-size: 12.5px; line-height: 1.6; hyphens: auto; }
+  /* the figures under the verdict: one line each, name left, figure right */
+  .rd-metrics { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .rd-metrics > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .rd-metrics dd { margin: 0; flex: none; text-align: right; white-space: nowrap; }
+  .rd-tabs.rd-tabs--more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+  .rd-tabs button { padding: 8px 12px; }
+  .rd-top { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+}
+
+/* references and terms */
+.rd-ref { font-size: 11px; line-height: 0; margin-left: 1px; }
+.rd-ref a { color: var(--muted); text-decoration: none; }
+.rd-ref a:hover { text-decoration: underline; color: var(--ink); }
+.rd-refs { font-size: 14px; padding-left: 36px; }
+.rd-refs li { margin-bottom: 6px; scroll-margin-top: 100px; overflow-wrap: anywhere; }
+.rd-term { background: none; border: 0; padding: 0; margin: 0; font: inherit; line-height: inherit; vertical-align: baseline; color: inherit; cursor: help; border-bottom: 1px dotted var(--muted); display: inline; min-height: 0; height: auto; min-width: 0; }
+.rd-pop { position: absolute; z-index: 50; background: var(--ground); color: var(--ink); border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+.rd-pop b { display: block; margin-bottom: 4px; }
+.rd-pop span { display: block; margin-bottom: 8px; }
+.rd-pop a { color: var(--ink); font-weight: 600; }
+
+/* wallet network (the whale report's money map). Three validated hues,
+   light and dark (dataviz palette slots 1-3, all-pairs CVD >= 12.6); the rest
+   is grey. Every circle has a text equivalent: its panel and the table. */
+.rd-net { margin: 6px 0 18px; --net-new: #257de0; --net-ex: #f47230; --net-emptied: #00b894; --net-grey: #8a8a8a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .rd-net { --net-new: #338ced; --net-ex: #e76624; --net-emptied: #00a888; --net-grey: #8f8f8f; } }
+:root[data-theme="dark"] .rd-net { --net-new: #338ced; --net-ex: #e76624; --net-emptied: #00a888; --net-grey: #8f8f8f; }
+.rd-net__legend { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 10px; }
+.rd .rd-net__key { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 4px 10px; border: 1px solid var(--rule); background: var(--ground); font-size: 13.5px; cursor: pointer; }
+.rd .rd-net__key[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.rd-net__key--note { cursor: default; border-style: dashed; }
+.rd-net__sw { width: 14px; height: 14px; border-radius: 50%; flex: none; background: var(--net-grey); border: 2px solid var(--ground); box-shadow: 0 0 0 1px var(--ink); }
+.rd-net__sw--new { background: var(--net-new); }
+.rd-net__sw--exchange { background: var(--net-ex); }
+.rd-net__sw--emptied { background: var(--net-emptied); }
+.rd-net__sw--other { background: var(--ground); box-shadow: 0 0 0 1.5px var(--net-grey); }
+.rd-net__sw--dormant { background: var(--net-grey); box-shadow: 0 0 0 1px var(--ground), 0 0 0 2.5px var(--ink); border-style: dashed; }
+.rd-net__sw--reactivated { background: var(--net-grey); box-shadow: 0 0 0 2px var(--ground), 0 0 0 3.5px var(--ink), 0 0 0 5px var(--ground), 0 0 0 6.5px var(--ink); }
+.rd-net__svg { display: block; width: 100%; height: auto; max-height: 78vh; border: 1px solid var(--rule); background: var(--ground); touch-action: manipulation; }
+.rd-net__e { stroke: var(--net-grey); stroke-opacity: .55; stroke-linecap: round; }
+.rd-net__e--ex { stroke: var(--net-ex); stroke-opacity: .8; }
+.rd-net__arrow { fill: var(--net-grey); }
+.rd-net__arrow--ex { fill: var(--net-ex); }
+.rd-net__n { cursor: pointer; outline: none; }
+.rd-net__n > circle:not(.rd-net__hit):not(.rd-net__ring) { fill: var(--net-grey); stroke: var(--ground); stroke-width: 2; }
+.rd-net__n--new > circle:not(.rd-net__hit):not(.rd-net__ring) { fill: var(--net-new); }
+.rd-net__n--exchange > circle:not(.rd-net__hit):not(.rd-net__ring) { fill: var(--net-ex); }
+.rd-net__n--emptied > circle:not(.rd-net__hit):not(.rd-net__ring) { fill: var(--net-emptied); }
+.rd-net__n--other > circle:not(.rd-net__hit):not(.rd-net__ring) { fill: var(--ground); stroke: var(--net-grey); stroke-width: 2.5; }
+.rd-net__hit { fill: transparent; stroke: none; }
+.rd-net__ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.rd-net__ring--dash { stroke-dasharray: 4 4; }
+.rd-net__l { font: 600 15px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 4px; pointer-events: none; }
+.rd-net__n:focus-visible > circle:first-of-type, .rd-net__n.is-on > circle:not(.rd-net__hit):not(.rd-net__ring) { stroke: var(--ink); stroke-width: 4; }
+.rd-net.is-focus .rd-net__n:not(.is-near), .rd-net.is-focus .rd-net__e:not(.is-near) { opacity: .15; }
+.rd-net__n.is-hidden, .rd-net__e.is-hidden { display: none; }
+.rd-net__panel { border: 1px solid var(--ink); border-top: 0; padding: 10px 14px; font-size: 14.5px; min-height: 64px; }
+.rd-net__panel p { margin: 0 0 4px; }
+.rd-net__panel .rd-net__kind { font-weight: 700; }
+.rd-net__panel a { color: var(--ink); overflow-wrap: anywhere; word-break: break-all; }
+.rd-net__hint { color: var(--muted); }
+@media (max-width: 600px) {
+  /* a phone shows only the tapped wallet's label; the panel names it too */
+  .rd-net__l { display: none; font-size: 34px; stroke-width: 8px; }
+  .rd-net__n.is-on .rd-net__l { display: block; }
+  .rd .rd-net__key { font-size: 12.5px; min-height: 32px; padding: 3px 8px; }
+}
+
+/* layout B: tabs */
+.rd-tabs { position: sticky; top: 64px; z-index: 6; background: var(--ground); display: flex; gap: 0; overflow-x: auto; border-bottom: 2px solid var(--ink); margin-bottom: 14px; }
+.rd-tabs button { flex: none; min-height: 44px; padding: 8px 14px; border: 0; background: none; cursor: pointer; font-size: 14.5px; font-weight: 500; border-bottom: 4px solid transparent; }
+.rd-tabs button[aria-selected="true"] { border-bottom-color: var(--canary, #FFEF00); font-weight: 700; background: color-mix(in srgb, var(--canary, #FFEF00) 20%, transparent); }
+.rd-ch[hidden] { display: none; }
+
+/* back to top */
+.rd-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 40; min-height: 44px; padding: 8px 16px; border: 1px solid var(--ink); background: var(--canary, #FFEF00); color: #000; font: 600 15px var(--font-body); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.rd-top span { margin-right: 4px; }
+.rd-top:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ print
+   The PDF of layout B: the whole report in reading order, one chapter per
+   page run, sections open, citations kept, sources with their addresses. */
+@page { size: Letter; margin: 16mm 15mm 18mm;
+  @bottom-left { content: "Bitcoin (BTC) research report · Canary Alpha Research"; font: 8pt "Work Sans", sans-serif; color: #595959; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Work Sans", sans-serif; color: #595959; } }
+@media print {
+  :root { --ground: #fff; --ink: #000; --muted: #4a4a4a; --rule: #c8c8c8; color-scheme: light; }
+  html, body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+  .site-header, .site-footer, .rd-tabs, .rd-tools, .rd-top, .rd-pop { display: none !important; }
+  .rd { max-width: none; padding: 0; font-size: 10pt; }
+  .rd-verdict { break-inside: avoid; margin-bottom: 0; page-break-after: always; }
+  .rd-call dd { background: none; border: 1.5pt solid #000; }
+  .rd-ch, .rd-ch[hidden] { display: block !important; }
+  .rd-ch { break-before: page; margin: 0; }
+  .rd-ch__title { font-size: 20pt; color: #000; border-bottom: 2pt solid #000; margin-bottom: 10pt; }
+  .rd-sec { border-bottom: 0; }
+  .rd-sec > summary { display: block; padding: 10pt 0 2pt; break-after: avoid; }
+  .rd-num { display: inline; font-size: 13pt; color: #000; margin-right: 6pt; }
+  .rd-title { display: inline; font-size: 13pt; }
+  .rd-sec .rd-take, .rd-sec[open] .rd-take { display: block; font-style: italic; font-size: 9.5pt; color: #4a4a4a; margin-top: 2pt; }
+  .rd-chev { display: none; }
+  .rd-body { padding: 4pt 0 6pt; font-size: 10pt; line-height: 1.45; }
+  .rd-body p { max-width: none; orphans: 3; widows: 3; }
+  .rd-h { font-size: 11pt; break-after: avoid; }
+  .rd-h--sub { font-size: 10pt; }
+  .rd-scroll { overflow: visible; }
+  .rd-table, .rd-facts { font-size: 8.5pt; }
+  .rd-table th, .rd-table td, .rd-facts th, .rd-facts td { padding: 3pt 5pt; }
+  .rd-table tr, .rd-facts tr { break-inside: avoid; }
+  .rd-table thead { display: table-header-group; }
+  .rd-callout { background: none; border-left: 3pt solid #000; }
+  .rd-term { border-bottom: 0; }
+  .rd-ref a { color: #000; }
+  .rd-refs { font-size: 8.5pt; }
+  .rd-refs a::after { content: " " attr(href); color: #4a4a4a; overflow-wrap: anywhere; }
+  .rd-body a { color: #000; text-decoration: none; }
+}
+
+/* red and green flag labels, in the site's own danger and success colours */
+.rd-table tr[id^="red-flag-"] td:first-child { color: var(--danger, #b91c1c); }
+.rd-table tr[id^="green-flag-"] td:first-child { color: var(--success, #15803d); }
+@media print { .rd-table tr[id^="red-flag-"] td:first-child, .rd-table tr[id^="green-flag-"] td:first-child { color: #000; } }
+
+/* Every link target (#chapter, #section, #green-flags, #red-flag-1, #ref-12)
+   lands below the fixed site header and the sticky chapter tabs. */
+.rd [id] { scroll-margin-top: calc(var(--site-header-h, 64px) + 56px); }
+
+/* A section above the reader's plan: its title and plan, nothing else. */
+.rd-lock { display: inline-block; margin-left: 10px; padding: 1px 8px; border: 1px solid var(--ink); font: 600 12px var(--font-body); vertical-align: middle; }
+.rd-sec--locked .rd-title { color: var(--muted); }
+.rd-locked { color: var(--muted); font-style: italic; }
+
+/* The research summary (owner, 2026-12-15): toned facts tables with no filled
+   boxes - the How / Why / When / What it means labels in the page's ink, flag
+   labels in the semantic green and red the Word summary uses (#1B7F4B 5.02:1,
+   #B3261E 6.54:1 on white) - and the "About this summary" paragraph. */
+.rd-facts caption { caption-side: top; text-align: left; font-weight: 700; font-size: 15px; padding: 6px 10px 4px 0; }
+.rd-facts--hww caption, .rd-facts--hww th { color: var(--ink); }
+.rd-facts--green caption, .rd-facts--green th { color: #1B7F4B; }
+.rd-facts--red caption, .rd-facts--red th { color: #B3261E; }
+.rd-facts--hww th, .rd-facts--green th, .rd-facts--red th { width: 22%; font-weight: 700; }
+.rd-facts--hww, .rd-facts--green, .rd-facts--red { margin: 4px 0 16px; }
+.rd-intro { margin: 8px 0 18px; }
+@media (max-width: 640px) {
+  .rd-facts--hww tr, .rd-facts--green tr, .rd-facts--red tr { grid-template-columns: minmax(0, 30%) minmax(0, 1fr); }
+}

@@ -50,7 +50,7 @@
     top.className = "site-footer__top";
     top.innerHTML =
       '<div class="site-footer__brand">' +
-        '<a class="site-footer__home" href="' + esc(root || "./") + '" aria-label="Canary Alpha Research home">' + logo + "</a>" +
+        '<a class="site-footer__home" href="' + esc(root || "./") + '">' + logo + '<span class="visually-hidden">Canary Alpha Research home</span></a>' +
         '<p class="site-footer__tagline">' + esc(data.tagline) + "</p>" +
       "</div>" +
       (columns ? '<nav class="site-footer__nav" aria-label="Footer">' + columns + "</nav>" : "");

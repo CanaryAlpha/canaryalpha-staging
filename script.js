@@ -24,20 +24,51 @@
   // missing and the button did nothing.
   function render() {
     var dark = current() === "dark";
-    var label = dark ? "Switch to light" : "Switch to dark";
+    var label = dark ? "Switch to light mode" : "Switch to dark mode";
     Array.prototype.forEach.call(document.querySelectorAll(".themes__toggle"), function (toggle) {
       toggle.classList.toggle("is-dark", dark);
       toggle.setAttribute("aria-label", label);
       toggle.setAttribute("data-label", label);
+      // The menu's toggle row shows its label as text too.
+      var text = toggle.querySelector(".themes__text");
+      if (text) text.textContent = label;
     });
   }
+
+  function apply(next) {
+    root.setAttribute("data-theme", next);
+    set(THEME_KEY, next);
+    render();
+  }
+
+  // The switch fades gently (400ms, styles.css "Theme switch fade"): a
+  // View Transitions crossfade of the whole page where the browser has it,
+  // otherwise .theme-fading on <html> just while the colours ease across.
+  // Reduced motion: instant. Only a click fades; the theme on load is set
+  // before the first paint (components/theme-boot.js).
+  var FADE_MS = 400;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fadeTimer = 0;
 
   document.addEventListener("click", function (e) {
     if (!e.target.closest || !e.target.closest(".themes__toggle")) return;
     var next = current() === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    set(THEME_KEY, next);
-    render();
+    if (reduceMotion.matches) { apply(next); return; }
+    if (typeof document.startViewTransition === "function") {
+      try {
+        // Synchronous on purpose: the browser holds frames while this runs,
+        // so waiting for requestAnimationFrame here would stall it. The globe
+        // (and anything else that redraws on the change) queues its frame
+        // now, and that frame runs before the "after" picture is taken.
+        document.startViewTransition(function () { apply(next); });
+        return;
+      } catch (err) { /* fall back to the CSS fade below */ }
+    }
+    root.classList.add("theme-fading");
+    void root.offsetWidth; // the class takes effect before the colours change
+    apply(next);
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(function () { root.classList.remove("theme-fading"); }, FADE_MS + 50);
   });
   // site-header.js says when it has (re)built the header.
   document.addEventListener("ca-header-built", render);

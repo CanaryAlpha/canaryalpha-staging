@@ -525,6 +525,31 @@ path[class*="dash-rainbow__band--"] { opacity: 0.32; }
 .dash-news .dash-muted { font-size: 0.8125rem; }
 .dash-bullets { margin: 0; padding-left: 1.25rem; line-height: 1.6; }
 .dash-report { margin: 2rem 0 0; padding-top: 2rem; border-top: 1px solid var(--rule); }
+/* A coin's three reports, in one row under its name (owner, 2026-12-15):
+   summary, whale wallet report, full report. Not yet published: greyed out. */
+.dash-docs { margin: -0.5rem 0 1.75rem; }
+.dash-docs__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+.dash-docs__list li { margin: 0; }
+.dash-docs .dash-docs__link { white-space: nowrap; min-width: 0; }
+.dash-docs__soon { display: inline-flex; align-items: baseline; gap: 0.4rem; color: var(--muted); opacity: .7; white-space: nowrap; cursor: default; min-height: 44px; align-items: center; }
+.dash-docs__note { font-size: 0.8em; font-weight: 400; }
+.report-card__docs { margin: 0.5rem 0 0; }
+/* phones: still one straight line, so tighter gaps and "soon" for "coming soon" */
+@media (max-width: 600px) {
+  .dash-docs__list { flex-wrap: nowrap; gap: 0 0.5rem; }
+  .dash-docs .dash-docs__link, .dash-docs__soon { font-size: 13.5px; }
+  .dash-docs__coming { display: none; }
+  .dash-docs__soon { gap: 0.25rem; }
+  .dash-docs .button__icon { width: 13px; height: 13px; }
+  .dash-docs .dash-docs__link { gap: 0.25rem; padding-right: 0; }
+}
+@media (max-width: 600px) {
+  /* a Reports page card is narrower than the coin page: smaller still */
+  .report-card__docs .dash-docs__list { gap: 0 0.4rem; }
+  .report-card__docs .dash-docs__link, .report-card__docs .dash-docs__soon { font-size: 12.5px; }
+  .report-card__docs .button__icon { width: 12px; height: 12px; }
+}
+@media (max-width: 340px) { .dash-docs__list { flex-wrap: wrap; } }
 
 /* ---- Bubble maps ----------------------------------------------------------- */
 .bubbles__controls {

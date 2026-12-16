@@ -508,8 +508,10 @@
   transition: transform calc(0.9s * var(--fv-s)) var(--fv-ease)
     calc((0.2s + var(--i, 0) * 0.22s) * var(--fv-d));
 }
+/* Each category's points appear at full contrast as its bar fills
+   (visibility, no fade: a half-transparent number failed WCAG 1.4.3). */
 .fv.is-armed .fv-score__got {
-  transition: opacity calc(0.4s * var(--fv-s)) ease
+  transition: visibility 0s linear
     calc((0.5s + var(--i, 0) * 0.22s) * var(--fv-d));
 }
 .fv.is-armed .fv-score__verdict {
@@ -517,14 +519,18 @@
     transform calc(0.6s * var(--fv-s)) var(--fv-ease) calc(2.3s * var(--fv-d));
 }
 .fv.is-armed:not(.is-on) .fv-score__fill { transform: scaleX(0); }
-.fv.is-armed:not(.is-on) .fv-score__got { opacity: 0; }
+.fv.is-armed:not(.is-on) .fv-score__got { visibility: hidden; transition-delay: 0s; }
 .fv.is-armed:not(.is-on) .fv-score__verdict { opacity: 0; transform: translateY(0.5em); }
 
 /* 2. Forensics: nodes appear, flows draw in, dashes start moving, the
    flagged path turns red, then the note. The dashes loop while on screen,
    each flow at its own speed (--k, its intensity). */
-.fv.is-armed .fv-node {
-  transition: opacity calc(0.5s * var(--fv-s)) ease calc(var(--i, 0) * 0.07s * var(--fv-d));
+/* Each node's mark fades in; its label appears at full contrast at the
+   same moment (visibility, no fade), so its text is never half-transparent
+   (WCAG 1.4.3; Coframe audit, 2026-12-15: labels caught mid-fade measured
+   1.0-4.3:1). */
+.fv.is-armed .fv-node__label {
+  transition: visibility 0s linear calc(var(--i, 0) * 0.07s * var(--fv-d));
 }
 .fv.is-armed .fv-flow__base {
   transition:
@@ -537,7 +543,8 @@
     stroke calc(0.6s * var(--fv-s)) ease calc(2.2s * var(--fv-d));
 }
 .fv.is-armed .fv-node__mark {
-  transition: border-color calc(0.6s * var(--fv-s)) ease calc(2.2s * var(--fv-d)),
+  transition: opacity calc(0.5s * var(--fv-s)) ease calc(var(--i, 0) * 0.07s * var(--fv-d)),
+    border-color calc(0.6s * var(--fv-s)) ease calc(2.2s * var(--fv-d)),
     background-color calc(0.6s * var(--fv-s)) ease calc(2.2s * var(--fv-d));
 }
 .fv.is-armed .fv-note {
@@ -548,7 +555,8 @@
   animation: fv-flow calc(1.6s / var(--k, 1)) linear infinite;
 }
 .fv.is-armed.is-offscreen .fv-flow__dash { animation-play-state: paused; }
-.fv.is-armed:not(.is-on) .fv-node { opacity: 0; }
+.fv.is-armed:not(.is-on) .fv-node__mark { opacity: 0; }
+.fv.is-armed:not(.is-on) .fv-node__label { visibility: hidden; transition-delay: 0s; }
 .fv.is-armed:not(.is-on) .fv-flow__base { stroke-dashoffset: 1; }
 .fv.is-armed:not(.is-on) .fv-flow__dash { opacity: 0; }
 .fv.is-armed:not(.is-on) .fv-flow--flagged .fv-flow__base { stroke: var(--rule); }

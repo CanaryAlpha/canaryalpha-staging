@@ -158,6 +158,20 @@ window.CA_DASH_DETAIL = (function () {
     return parts.length ? section("ind-title", "Indicators", '<div class="dash-indicators">' + parts.join("") + "</div>") : "";
   }
 
+  /* ---- The three reports, under the name (owner, 2026-12-15) ------------- */
+  // Summary, whale wallet report, full report, in one row. One that is not
+  // published yet is shown greyed out and is not a link, so nothing here
+  // ever points to a page that isn't there.
+  function reportRow(a) {
+    return '<nav class="dash-docs" aria-label="' + esc(a.name) + ' reports"><ul class="dash-docs__list">' +
+      window.CA_DASH_ASSETS.reportLinks(a).map(function (d) {
+        return "<li>" + (d.ready
+          ? UI.cta(d.href, esc(d.label), "dash-docs__link")
+          : '<span class="dash-docs__soon" aria-disabled="true">' + esc(d.label) +
+            ' <span class="dash-docs__note"><span class="dash-docs__coming">coming </span>soon</span></span>') + "</li>";
+      }).join("") + "</ul></nav>";
+  }
+
   /* ---- Page ------------------------------------------------------------ */
   function render(container, id, opts) {
     var o = opts || {};
@@ -188,6 +202,7 @@ window.CA_DASH_DETAIL = (function () {
             UI.explain("verdict", "Verdict: " + a.verdict) + "</span></p>" : "") +
           (L ? '<div class="dash-field dash-field--mode"><span class="dash-field__label">Explanations</span>' + L.modeToggle() + "</div>" : "") +
         "</header>" +
+        reportRow(a) +
         (L ? L.assetTakeaways(a) : "") +
         (mk ? section("price-title", "Price" + UI.explain("price-change"), UI.summary("price", { name: a.name, day: moved(a.priceChange.h24), week: moved(a.priceChange.d7) }) +
           '<p class="dash-big dash-big--price">' + UI.price(a.price) + "</p>" + changeRow(a.priceChange, a.priceChangeUsd, "price", ["h1", "h24", "d7", "d30", "d90", "y1"])) +
@@ -223,8 +238,7 @@ window.CA_DASH_DETAIL = (function () {
           }).join("") + "</tbody></table></div>" +
           '<p class="dash-note">Listed for convenience. Not an endorsement or financial advice. Ranked by 24-hour trading volume on spot markets rated trustworthy by CoinGecko or CoinPaprika.</p>') : "") +
         (proData ? proSections(a, proData) : "") +
-        (L ? L.learnAbout(a) : "") +
-        '<p class="dash-report">' + UI.cta(window.CA_DASH_ASSETS.reportHref(a), "Read the full report") + "</p>";
+        (L ? L.learnAbout(a) : "");
       container.innerHTML = html;
       UI.sampleNote(container.querySelector("[data-sample-note]"));
     });

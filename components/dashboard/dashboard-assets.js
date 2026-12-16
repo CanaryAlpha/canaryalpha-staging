@@ -697,6 +697,20 @@ window.CA_DASH_ASSETS = (function () {
   }
   // The full written report (/reports/<slug>/, item 407).
   function reportHref(a) { return "/reports/" + encodeURIComponent(a.id) + "/"; }
+  // A token's three reports, in the owner's order (2026-12-15): summary,
+  // whale wallet report, full report. `documents` (from the server) says
+  // which are published; the others show greyed out as "coming soon".
+  var DOCS = [
+    { key: "summary", label: "Summary", path: "summary/" },
+    { key: "whales", label: "Whale wallet report", path: "whales/" },
+    { key: "full", label: "Full report", path: "" }
+  ];
+  function reportLinks(a) {
+    var have = Array.isArray(a.documents) ? a.documents : ["full"];
+    return DOCS.map(function (d) {
+      return { label: d.label, href: reportHref(a) + d.path, ready: have.indexOf(d.key) !== -1 };
+    });
+  }
   // Verdict colour by family: deploy, hold (incl. staged DCA), watch, avoid.
   function verdictFamily(v) {
     var d = String(v || "").toLowerCase();
@@ -710,5 +724,5 @@ window.CA_DASH_ASSETS = (function () {
     return '<span class="dash-verdict dash-verdict--' + verdictFamily(v) + '" title="' + UI.esc(v) + '">' + UI.esc(v) + "</span>";
   }
 
-  return { mount: mount, verdictTag: verdictTag, score: score, reportHref: reportHref };
+  return { mount: mount, verdictTag: verdictTag, score: score, reportHref: reportHref, reportLinks: reportLinks };
 })();

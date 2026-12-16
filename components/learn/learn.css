@@ -535,10 +535,10 @@ select.learn-select {
    the thin black outline in Light (--canary-halo is none in Dark). The
    focus ring sits inside the letter: the swiping row would clip it. */
 .learn-gloss__letters a[aria-current="true"],
-.learn-gloss__letters a[href]:focus-visible { color: var(--canary); text-shadow: var(--canary-halo); }
+.learn-gloss__letters a[href]:focus-visible { color: var(--hover-ink); background-color: var(--hover-bg); }
 .learn-gloss__letters a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 4px; }
 @media (hover: hover) {
-  .learn-gloss__letters a[href]:hover { color: var(--canary); text-shadow: var(--canary-halo); }
+  .learn-gloss__letters a[href]:hover { color: var(--hover-ink); background-color: var(--hover-bg); }
 }
 @media (prefers-reduced-motion: no-preference) { html:has(.learn-gloss__body) { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { .learn-gloss__letters a { transition: none; } }
