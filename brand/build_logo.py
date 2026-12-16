@@ -1,6 +1,6 @@
 """
 Builds the "Canary α Research" logo as outlined SVG paths (no font needed),
-plus the favicon and PNG exports.
+plus PNG exports. (The favicon is the supplied bird icon, not built here.)
 
 Sources:
   fonts/Inter[opsz,wght].ttf   "Canary" and "Research" (SIL Open Font License;
@@ -235,11 +235,12 @@ def export():
     label = ' role="img" aria-label="%s"' % NAME
     (ROOT / "logo.svg").write_text(logo_svg(v, attrs=label) + "\n")
     (ROOT / "logo-dark.svg").write_text(logo_svg(v, fill="#fff", attrs=label) + "\n")
-    (ROOT / "favicon.svg").write_text(favicon_svg(v) + "\n")
+    # The favicon is no longer built here (2026-12-15): it is the supplied
+    # Canary bird icon (favicon.svg, favicon-512/1024.png,
+    # apple-touch-icon.png, /favicon.ico). Rebuilding the logo leaves it alone.
     for width in (512, 1024):
         png(logo_svg(v, fill="#000"), ROOT / ("logo-%d.png" % width), width)
         png(logo_svg(v, fill="#fff"), ROOT / ("logo-dark-%d.png" % width), width)
-        png(favicon_svg(v, dark_mode=False), ROOT / ("favicon-%d.png" % width), width)
     return v
 
 
