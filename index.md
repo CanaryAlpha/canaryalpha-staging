@@ -23,7 +23,7 @@ All reports follow a disciplined process, so you can compare tokens on equal ter
 
 1. **Sign up for a free account.** Sign up in under a minute. No credit card required.
 2. **Read BTC and ETH free.** Get our full Bitcoin and Ethereum reports at no cost and see the depth of the research for yourself.
-3. **Unlock everything with Pro.** Pro adds the full coverage list, whale-wallet forensics, and quarterly updates as they publish.
+3. **Unlock everything with Pro.** Pro adds the full coverage list and quarterly updates as they publish.
 
 ## Why Canary Alpha Research?
 
@@ -43,6 +43,7 @@ Our quarterly Bitcoin and Ethereum reports, free forever. The best way to see ho
 - Quarterly Bitcoin report
 - Quarterly Ethereum report
 - 80-point scored verdicts
+- Whale-wallet forensics
 
 [Sign up](https://canaryalpha.co/signup/)
 
@@ -53,7 +54,6 @@ For serious investors overwhelmed by thousands of tokens. We do the deep work so
 - Everything in Free
 - Full report library
 - New token reports every month
-- Whale-wallet forensics
 - Quarterly report updates
 - Private subscriber Telegram group
 - Priority Support
@@ -75,9 +75,9 @@ For funds, teams, and serious investors who need research on a specific token, d
 | --- | --- | --- | --- |
 | Quarterly Bitcoin and Ethereum reports | Yes | Yes | Yes |
 | 80-point scored verdicts | Yes | Yes | Yes |
+| Whale-wallet forensics | Yes | Yes | Yes |
 | Full report library | No | Yes | Yes |
 | New token reports every month | No | Yes | Yes |
-| Whale-wallet forensics | No | Yes | Yes |
 | Quarterly report updates | No | Yes | Yes |
 | Private subscriber Telegram group | No | Yes | Yes |
 | Priority Support | No | Yes | Yes |

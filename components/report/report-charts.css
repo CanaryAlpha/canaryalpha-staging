@@ -1,0 +1,180 @@
+/*
+ * Interactive chart cards (components/report/report-charts.js; owner,
+ * 2026-12-17). Colours are the token's logo (owner, 2026-12-17: "lets make the
+ * charts use the colors of the token logo. A white or black background
+ * depending on light/dark mode"). For ETH, the official purple diamond on
+ * ethereum.org: facets #454A75 (deep), #62688F (mid), #8A92B2 (light), and
+ * #151C2F, the background of its purple-on-purple variant.
+ *   light, on white   #454A75  #8A92B2  #151C2F
+ *   dark, on black    #8A92B2  #DCDEE8  #62688F   (#DCDEE8: the light facet,
+ *                     70% toward white; #454A75 is 2.5:1 on black, too dark)
+ * Checked with the dataviz validator: every slot is 3:1 or more on its
+ * ground and next slots stay apart for colour-blind readers (24.1 and 23.6
+ * delta E). The logo is a muted slate-purple, so the validator's "reads
+ * grey" and lightness-band checks fail by nature; legends, 2px gaps and text
+ * labels on every part carry identity as well as colour.
+ * Cards: plain white in light mode, plain black in dark, a thin border.
+ */
+.rd-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0 22px; }
+.rd-cards:has(> .rd-cc:only-child) { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+@media (max-width: 900px) { .rd-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* Report Format 1.0: each token's colours (--cc-1 to --cc-4) are written
+   into its page from api/_lib/report-format.js (TOKEN_THEMES), the only
+   styling that differs between reports. These are the neutral fallbacks. */
+body.rd-page { --cc-1: #262626; --cc-2: #8A8A8A; --cc-3: #000000; --cc-4: #2E6FB7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) body.rd-page { --cc-1: #E0E0E0; --cc-2: #8F8F8F; --cc-3: #FFFFFF; --cc-4: #4C8DF6; } }
+:root[data-theme="dark"] body.rd-page { --cc-1: #E0E0E0; --cc-2: #8F8F8F; --cc-3: #FFFFFF; --cc-4: #4C8DF6; }
+.rd-cc { --cc-card: var(--ground); margin: 0; min-width: 0;
+  background: var(--cc-card); border: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); border-radius: 12px; }
+.rd-cc__in { padding: 14px 16px 12px; }
+:is(.rd-cc, .rd-cc-dialog) [hidden] { display: none !important; }
+/* Report Format 1.0, rule A3: About, View data and Expand are one row of
+   identical buttons (--cc-ic square; 44px on phones and touch screens),
+   centred on the title's first line. */
+.rd-cc, .rd-cc-dialog { --cc-ic: 32px; }
+@media (max-width: 600px), (pointer: coarse) { .rd-cc, .rd-cc-dialog { --cc-ic: 44px; } }
+/* The title keeps at least 8 of its own letters' widths: with very large
+   text on a small phone the icons move under it rather than split a word. */
+.rd-cc__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; position: relative; }
+.rd-cc__head .rd-cc__title { flex: 1 1 8em; min-width: 0; }
+.rd-cc__head .rd-cc__bar { margin-left: auto; }
+.rd-cc__bar { display: flex; align-items: center; gap: 2px; flex: none; margin: calc((21px - var(--cc-ic)) / 2) -6px 0 0; }
+.rd-cc__title { font-family: var(--font-heading); font-size: 16px; font-weight: 700; line-height: 1.3; margin: 0; flex: 1 1 auto; }
+.rd-cc__sub { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
+.rd-cc__tools { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.rd-cc__tools[hidden] { display: none; }
+.rd-cc__icon { display: inline-grid; place-items: center; width: var(--cc-ic); height: var(--cc-ic); border-radius: 6px; border: 0; background: none;
+  color: var(--muted); cursor: pointer; list-style: none; padding: 0; margin: 0; line-height: 0; flex: none; }
+.rd-cc__icon svg { display: block; width: 18px; height: 18px; }
+.rd-cc__icon::-webkit-details-marker { display: none; }
+.rd-cc__icon:hover, .rd-cc__icon[aria-pressed="true"], .rd-cc__about[open] > .rd-cc__icon { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.rd-cc__icon:focus-visible, .rd-cc__seg button:focus-visible, .rd-cc__tog:focus-visible, .rd-cc__plot:focus-visible, .rd-cc__qrow:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.rd-cc__about { flex: 0 0 auto; display: flex; }
+.rd-cc__pop { position: absolute; right: 0; top: calc(100% + 2px); z-index: 5; width: min(340px, 100%); padding: 10px 12px; font-size: 13px; line-height: 1.45;
+  background: var(--ground); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.rd-cc__pop p { margin: 0 0 6px; } .rd-cc__pop p:last-child { margin: 0; }
+
+.rd-cc__controls { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0 0 8px; }
+.rd-cc__controls > div:empty { display: none; }
+.rd-cc__seg { display: inline-flex; border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent); border-radius: 7px; overflow: hidden; }
+:is(.rd-cc, .rd-cc-dialog) .rd-cc__seg button { font: inherit; font-size: 12px; padding: 4px 9px; border: 0; background: none; color: var(--muted); cursor: pointer; min-height: 28px; }
+.rd-cc__seg button + button { border-left: 1px solid color-mix(in srgb, var(--rule) 70%, transparent); }
+.rd-cc__seg button[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); font-weight: 600; }
+.rd-cc__togs { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
+:is(.rd-cc, .rd-cc-dialog) .rd-cc__tog { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; padding: 4px 9px; min-height: 28px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent); border-radius: 999px; background: none; color: var(--muted); }
+.rd-cc__tog[aria-pressed="true"] { color: var(--ink); border-color: var(--muted); }
+.rd-cc__dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
+.rd-cc__tog[aria-pressed="true"] .rd-cc__dot { background: currentColor; }
+
+.rd-cc__plot { position: relative; min-height: 120px; border-radius: 6px; touch-action: pan-y; }
+.rd-cc__plot--big { min-height: 320px; }
+.rd-cc__wait { margin: 0; padding: 18px 0; font-size: 13px; color: var(--muted); }
+.rd-cc__svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
+.rd-cc__grid { stroke: color-mix(in srgb, var(--rule) 40%, transparent); stroke-width: 1; }
+.rd-cc__base { stroke: color-mix(in srgb, var(--muted) 70%, transparent); stroke-width: 1; }
+.rd-cc__ylab { fill: var(--muted); font-size: 11px; text-anchor: end; }
+.rd-cc__xlab { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+/* Bitcoin's and Ethereum's colours moved to api/_lib/report-format.js
+   (TOKEN_THEMES) with Report Format 1.0, with the same values. */
+.rd-cc__iline { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.rd-cc__ilab { fill: currentColor; font-size: 11px; font-weight: 600; }
+.rd-cc__c1 { color: var(--cc-1); } .rd-cc__c2 { color: var(--cc-2); } .rd-cc__c3 { color: var(--cc-3); } .rd-cc__c4 { color: var(--cc-4, var(--ink)); }
+.rd-cc__col, .rd-cc__area { fill: currentColor; }
+.rd-cc__col--partial { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 3 2; }
+.rd-cc__sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: currentColor; margin-right: 6px; vertical-align: -1px; }
+.rd-cc__tip .rd-cc__sw { width: 8px; height: 8px; margin-right: 5px; }
+.rd-cc__legend { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0 0 8px; padding: 0; font-size: 12.5px; color: var(--muted); }
+.rd-cc__avg { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.rd-cc__cmp { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.rd-cc__band { fill: color-mix(in srgb, var(--ink) 4%, transparent); }
+.rd-cc__band--alt { fill: color-mix(in srgb, var(--ink) 9%, transparent); }
+.rd-cc__bandlabel { fill: var(--muted); font-size: 10.5px; }
+.rd-cc__mark { fill: color-mix(in srgb, var(--muted) 22%, transparent); }
+.rd-cc__marklabel, .rd-cc__evlabel { fill: var(--muted); font-size: 10.5px; }
+.rd-cc__ev { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.rd-cc__cursor { fill: color-mix(in srgb, var(--ink) 12%, transparent); pointer-events: none; }
+.rd-cc__tip { position: absolute; top: 4px; z-index: 4; min-width: 190px; max-width: 280px; padding: 8px 10px; pointer-events: none;
+  font-size: 12.5px; line-height: 1.4; background: var(--ground); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.rd-cc__tip p { margin: 0; display: flex; justify-content: space-between; gap: 12px; }
+.rd-cc__tip span { color: var(--muted); }
+.rd-cc__tip .rd-cc__tiphead { font-weight: 700; margin-bottom: 3px; }
+.rd-cc__tip .rd-cc__tipnote { display: block; color: var(--muted); margin-top: 3px; }
+.rd-cc__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+.rd-cc__q { position: relative; padding: 38px 0 22px; }
+.rd-cc__qlines { position: absolute; inset: 0 0 22px calc(6.5em + 10px); right: calc(9.5em + 10px); pointer-events: none; }
+.rd-cc__qline { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--muted); }
+.rd-cc__qlinelab { position: absolute; top: 0; left: 4px; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.rd-cc__qlinelab--l { left: auto; right: 4px; text-align: right; }
+.rd-cc__qlinelab--tag { left: 0; transform: translateX(-50%); top: -2px; font-weight: 600; }
+.rd-cc__lnote { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.rd-cc__group .rd-cc__qrow, .rd-cc__gauge .rd-cc__qrow { grid-template-columns: 8.5em minmax(0, 1fr) minmax(6.5em, max-content); }
+.rd-cc__gauge .rd-cc__qlines, .rd-cc__gauge .rd-cc__qaxis, .rd-cc__gauge .rd-cc__zones { left: calc(8.5em + 10px); right: calc(6.5em + 10px); }
+.rd-cc__q { padding-top: 22px; }
+@media (max-width: 520px) {
+  .rd-cc__gauge .rd-cc__qrow { grid-template-columns: 7.5em minmax(0, 1fr); }
+  .rd-cc__group .rd-cc__qrow { grid-template-columns: 6.2em minmax(0, 1fr) minmax(4.8em, max-content); gap: 8px; margin: 3px 0; }
+  .rd-cc__group .rd-cc__qval { grid-column: auto; margin-top: 0; font-size: 12px; }
+  .rd-cc__gauge .rd-cc__qlab { white-space: normal; }
+  .rd-cc__gauge .rd-cc__qlines, .rd-cc__gauge .rd-cc__qaxis, .rd-cc__gauge .rd-cc__zones { left: calc(7.5em * 12.5 / 13 + 10px); right: 0; }
+}
+.rd-cc__qrow { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 9.5em; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; border-radius: 4px; }
+.rd-cc__qlab { text-align: right; }
+.rd-cc__qtrack { position: relative; height: 20px; }
+.rd-cc__qbar { position: absolute; left: 0; top: 0; bottom: 0; background: currentColor; border-radius: 0 4px 4px 0; }
+.rd-cc__qbar--then { color: color-mix(in srgb, var(--muted) 55%, transparent); }
+.rd-cc__q--nolines { padding-top: 6px; }
+.rd-cc__groups { display: grid; gap: 14px; }
+.rd-cc__glab { margin: 0 0 2px; font-size: 13px; font-weight: 600; }
+.rd-cc__gnote { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.rd-cc__group .rd-cc__qrow { margin: 5px 0; }
+.rd-cc__tline { position: absolute; top: -3px; bottom: -3px; border-left: 1.5px dashed var(--muted); }
+.rd-cc__zones { position: absolute; top: 0; bottom: 22px; left: calc(6.5em + 10px); right: calc(9.5em + 10px); pointer-events: none; }
+.rd-cc__zone { position: absolute; top: 0; bottom: 0; }
+.rd-cc__zone--danger { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.rd-cc__zone--success { background: color-mix(in srgb, var(--success) 12%, transparent); }
+.rd-cc__qline--danger { border-left-color: var(--danger); } .rd-cc__qline--success { border-left-color: var(--success); }
+.rd-cc__qline--danger .rd-cc__qlinelab { color: var(--danger); } .rd-cc__qline--success .rd-cc__qlinelab { color: var(--success); }
+.rd-cc__stacks { display: grid; gap: 14px; padding: 4px 0; }
+.rd-cc__srow p { margin: 0; }
+.rd-cc__slab { font-size: 13px; margin-bottom: 4px !important; }
+.rd-cc__slab strong { font-weight: 600; }
+.rd-cc__stack { display: flex; gap: 2px; height: 22px; }
+.rd-cc__seg2 { display: block; min-width: 2px; background: currentColor; }
+.rd-cc__seg2:first-child { border-radius: 4px 0 0 4px; } .rd-cc__seg2:last-child { border-radius: 0 4px 4px 0; }
+.rd-cc__seg2:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.rd-cc__sparts { display: flex; flex-wrap: wrap; gap: 2px 14px; list-style: none; padding: 0; font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.rd-cc__detail { min-height: 1.4em; margin: 0; font-size: 12.5px; }
+.rd-cc__qval { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rd-cc__qaxis { position: absolute; left: calc(6.5em + 10px); right: calc(9.5em + 10px); bottom: 0; height: 16px; border-top: 1px solid color-mix(in srgb, var(--muted) 70%, transparent); }
+.rd-cc__qaxis span { position: absolute; top: 2px; transform: translateX(-50%); font-size: 11px; color: var(--muted); }
+/* The axis labels' room grows with the text size (Report Format 1.0, A2). */
+.rd-cc__q { padding-bottom: max(22px, 1.45em); }
+.rd-cc__qaxis { height: max(16px, 1.05em); }
+@media (max-width: 520px) {
+  .rd-cc__qrow { grid-template-columns: 6.4em minmax(0, 1fr); font-size: 12.5px; }
+  .rd-cc__qlab { white-space: nowrap; }
+  .rd-cc__qval { grid-column: 2; font-size: 12px; margin-top: -4px; }
+  .rd-cc__qlines, .rd-cc__qaxis, .rd-cc__zones { left: calc(6.4em * 12.5 / 13 + 10px); right: 0; }
+}
+
+.rd-cc__data .rd-scroll { max-height: 360px; overflow: auto; }
+.rd-cc__tcap { caption-side: top; text-align: left; font-size: 12.5px; color: var(--muted); padding: 0 0 6px; }
+.rd-cc__series + * { margin-top: 14px; }
+.rd-cc__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.rd-cc__foot p { margin: 0; }
+.rd-cc__caveat { flex: 1 1 60%; }
+.rd-cc__latest { flex: 0 0 auto; }
+
+.rd-cc-dialog { width: min(1100px, 96vw); max-height: 92vh; padding: 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--ground); color: var(--ink); }
+.rd-cc-dialog::backdrop { background: rgba(0,0,0,.6); }
+.rd-cc-dialog .rd-cc__in { padding: 18px 22px 16px; }
+.rd-cc-dialog__close { position: absolute; top: 10px; right: 10px; z-index: 6; }
+/* The Close button has a row of its own, so it never sits on the card's icons. */
+.rd-cc-dialog .rd-cc__in { padding-top: calc(var(--cc-ic) + 16px); }
+@media (prefers-reduced-motion: reduce) { .rd-cc *, .rd-cc-dialog * { transition: none !important; animation: none !important; } }
+@media print { .rd-cc__tools, .rd-cc__controls, .rd-cc__about { display: none; } .rd-cc__data[hidden] { display: block; } }
+@media (forced-colors: active) { .rd-cc__col, .rd-cc__area { fill: CanvasText; } .rd-cc__qbar, .rd-cc__seg2, .rd-cc__sw { background: CanvasText; } }

@@ -20,9 +20,23 @@
   const chapters = qsa("[data-ch]", main);
   const tabs = qs("[data-tabs]", main);
   const tools = qs("[data-tools]", main);
+  const sticky = qs("[data-sticky]", main);
+  const bar = qs("[data-secbar]", main);
   if (!chapters.length) return;
   if (tabs) tabs.hidden = false;
   if (tools) tools.hidden = false;
+  if (bar) bar.hidden = false;
+
+  /* ---- The pinned block's height (Report Format 1.0, rule A5) ------------
+     Every link target lands below the site menu and this block: the CSS
+     reads its height from --rd-sticky-h. */
+  const headH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-h")) || 64;
+  function measure() {
+    if (sticky) document.documentElement.style.setProperty("--rd-sticky-h", sticky.offsetHeight + "px");
+  }
+  measure();
+  window.addEventListener("resize", measure);
+  if (window.ResizeObserver && sticky) new ResizeObserver(measure).observe(sticky);
 
   function showChapter(cid) {
     chapters.forEach((el) => {
@@ -58,11 +72,37 @@
     for (let p = el; p && p !== main; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
     // "instant", not "auto": the site sets scroll-behavior: smooth on html.
     el.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
+    keepOn(el, smooth);
+    jumpedTo = el.closest("details[data-sec]");
+    main.dispatchEvent(new Event("rd-jump"));
     if (el.tagName === "TR" || el.tagName === "LI") {
       el.classList.remove("rd-flash");
       void el.offsetWidth;
       el.classList.add("rd-flash");
     }
+  }
+
+  // A jump can be undone by what happens just after it: the browser's own
+  // scroll to the #fragment, a chart drawing above the target. For a moment
+  // after each jump, put the target's heading back under the pinned block
+  // (Report Format 1.0, rule A5) - unless the reader has scrolled meanwhile.
+  let moved = false;
+  // The section last jumped to: the section bar names it until the reader
+  // scrolls, even when the page cannot scroll it up to the bar (a short
+  // chapter, the end of the report).
+  let jumpedTo = null;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) =>
+    window.addEventListener(ev, () => { moved = true; }, { passive: true, capture: true }));
+  function keepOn(el, smooth) {
+    moved = false;
+    let n = 0;
+    const check = () => {
+      if (moved || n++ > 6 || !el.isConnected) return;
+      const want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      if (Math.abs(el.getBoundingClientRect().top - want) > 2) el.scrollIntoView({ behavior: "instant", block: "start" });
+      setTimeout(check, 120);
+    };
+    setTimeout(check, smooth ? 700 : 120);
   }
 
   main.addEventListener("click", (e) => {
@@ -79,8 +119,7 @@
       // just under the site header and the tab bar (both stay on screen).
       const ch = chapters.find((el) => el.dataset.ch === t.dataset.tab);
       if (ch) {
-        const head = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-h")) || 64)
-          + (tabs ? tabs.offsetHeight : 0) + 8;
+        const head = headH() + (sticky ? sticky.offsetHeight : 0) + 8;
         const top = ch.getBoundingClientRect().top + window.scrollY - head;
         if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" });
       }
@@ -92,6 +131,51 @@
   });
   chapters.forEach((el) => el.addEventListener("beforematch", () => showChapter(el.dataset.ch)));
   window.addEventListener("hashchange", () => go(location.hash, false));
+
+  /* ---- The section bar (Report Format 1.0, rule A5) ----------------------
+     "ETH | 19 On-Chain Activity And Network Usage": the section whose heading
+     has passed under the pinned block, in the chapter being shown. Before the
+     first section it names the report. The bar is a link to that section's
+     heading. It is not a live region: screen readers move by the headings. */
+  if (bar) {
+    const text = qs("[data-secbar-text]", bar), link = qs("[data-secbar-link]", bar);
+    let shown = null, queued = false;
+    // A heading counts once it is within NEAR px of the pinned block: a jump
+    // leaves it just below the block (scroll-margin), and it is the section
+    // being read.
+    const NEAR = 32;
+    function current() {
+      const line = headH() + (sticky ? sticky.offsetHeight : 0) + NEAR;
+      let cur = null;
+      for (const ch of chapters) {
+        if (ch.hasAttribute("hidden")) continue;
+        for (const sec of qsa("details[data-sec]", ch)) {
+          if (sec.getBoundingClientRect().top <= line) cur = sec; else break;
+        }
+      }
+      return cur;
+    }
+    function update() {
+      queued = false;
+      const sec = jumpedTo && !moved && jumpedTo.isConnected && !jumpedTo.closest("[hidden]") ? jumpedTo : current();
+      if (sec === shown) return;
+      shown = sec;
+      if (!sec) { text.textContent = text.dataset.default || ""; link.setAttribute("href", "#top"); return; }
+      const n = (qs(".rd-num", sec) || {}).textContent || "", t = (qs(".rd-title", sec) || {}).firstChild;
+      text.textContent = (n ? n + " " : "") + (t ? t.textContent : "");
+      link.setAttribute("href", "#" + sec.id);
+    }
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    main.addEventListener("toggle", ask, true);
+    main.addEventListener("rd-jump", ask);
+    main.addEventListener("click", () => setTimeout(ask, 0));
+    link.addEventListener("click", (e) => {
+      if (link.getAttribute("href") === "#top") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "instant" }); }
+    });
+    update();
+  }
 
   /* ---- Top -------------------------------------------------------------- */
   const top = document.createElement("button");
@@ -199,7 +283,8 @@
     .catch(() => {});
 
   /* ---- Wallet maps (the whale report's money map) ------------------------- */
-  const ADDR = /^(bc1[a-z0-9]{25,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/;
+  const ADDR = /^(bc1[a-z0-9]{25,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|0x[0-9a-fA-F]{40})$/;
+  const explorer = (a) => (a.startsWith("0x") ? "https://etherscan.io/address/" : "https://mempool.space/address/") + a;
   qsa("[data-net]", main).forEach((fig) => {
     const panel = qs("[data-net-panel]", fig);
     const nodes = qsa(".rd-net__n", fig), lines = qsa(".rd-net__e", fig);
@@ -226,7 +311,7 @@
       const p2 = document.createElement("p");
       if (ADDR.test(g.dataset.addr || "")) {
         const a = document.createElement("a");
-        a.href = "https://mempool.space/address/" + g.dataset.addr;
+        a.href = explorer(g.dataset.addr);
         a.rel = "noopener noreferrer"; a.target = "_blank";
         a.textContent = g.dataset.addr;
         p2.append(a);
@@ -254,6 +339,29 @@
       if (e.key === "Escape") pick(null);
     });
   });
+
+  /* ---- Chart cards ---------------------------------------------------------- */
+  // A card's chart and data load when the card first comes into view (its
+  // chapter shown, its section open): report-charts.js then asks the API for
+  // that one chart. A page never scrolled to a chart loads neither.
+  const content = qs(".rd-content[data-charts-src]", main);
+  const cards = content ? qsa("[data-cc]", content) : [];
+  if (cards.length && "IntersectionObserver" in window && window.fetch) {
+    let lib = null;
+    const load = () => lib || (lib = new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = content.dataset.chartsSrc;
+      s.onload = () => (window.CAReportCharts ? ok(window.CAReportCharts) : no(new Error("charts")));
+      s.onerror = no;
+      document.head.append(s);
+    }));
+    const io = new IntersectionObserver((seen) => seen.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      load().then((c) => c.mount(e.target, content.dataset.slug, content.dataset.chartsApi)).catch(() => {});
+    }), { rootMargin: "200px 0px" });
+    cards.forEach((c) => io.observe(c));
+  }
 
   /* ---- Start -------------------------------------------------------------- */
   const start = location.hash && document.getElementById(location.hash.slice(1));
