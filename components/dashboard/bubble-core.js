@@ -159,7 +159,7 @@ window.CA_BUBBLES = (function () {
         var sub = svg("text", { class: "bubble__sub", "text-anchor": "middle", y: 13 }, g);
         // Assets with a logo (data layer) show it in the bubble: a unit
         // square, placed and sized by transform like the circles.
-        var img = a.logo ? svg("image", { class: "bubble__logo", href: UI.logoUrl(a), x: -0.5, y: -0.5, width: 1, height: 1,
+        var img = UI.logoUrl(a) ? svg("image", { class: "bubble__logo", href: UI.logoUrl(a), x: -0.5, y: -0.5, width: 1, height: 1,
           preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true" }, g) : null;
         nodes[a.id] = { g: g, hit: hit, shape: shape, mark: mark, text: text, sub: sub, img: img, asset: a };
         g.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(a.id); });

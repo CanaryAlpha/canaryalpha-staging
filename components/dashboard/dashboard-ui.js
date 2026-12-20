@@ -247,9 +247,18 @@ window.CA_DASH_UI = (function () {
   var LOGO_PX = { xs: 20, sm: 28, lg: 56 };
   // One logo file for places that can't use <picture> (SVG <image> in the
   // bubble maps): the 128px PNG, sharp up to 64 CSS px on 2x screens.
-  function logoUrl(asset) { return asset.logo ? ROOT + asset.logo + "-128.png" : ""; }
+  var LOGO_DATA = /^data:image\/webp;base64,[A-Za-z0-9+\/]+={0,2}$/;
+  function logoData(asset) { return !asset.logo && LOGO_DATA.test(String(asset.logoData || "")) ? asset.logoData : ""; }
+  function logoUrl(asset) { return asset.logo ? ROOT + asset.logo + "-128.png" : logoData(asset); }
   function logo(asset, size, alt) {
     var cls = "dash-logo" + (size ? " dash-logo--" + size : "");
+    // A paid token's logo comes inside the data (api/_lib/logos.js inlineLogo):
+    // drawn only as a WebP data: address.
+    if (logoData(asset)) {
+      var size_ = LOGO_PX[size] || 40;
+      return '<picture class="' + cls + ' dash-logo--img"><img src="' + logoData(asset) + '" width="' + size_ + '" height="' + size_ +
+        '" alt="' + esc(alt || "") + '" decoding="async"></picture>';
+    }
     if (!asset.logo) return '<span class="' + cls + '" aria-hidden="true">' + esc(asset.ticker.slice(0, 2)) + "</span>";
     var px = LOGO_PX[size] || 40, base = ROOT + asset.logo;
     var set = function (ext) { return base + "-64." + ext + " 64w, " + base + "-128." + ext + " 128w"; };
