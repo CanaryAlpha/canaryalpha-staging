@@ -36,6 +36,9 @@ html:has(body.rd-page), body.rd-page { overflow-x: clip; overflow-y: visible; }
 .rd-absent, .rd-take--absent { color: var(--muted); font-style: italic; }
 @media (max-width: 600px) { .rd .rd-crumbs a, .rd .rd-docs__link { min-height: 44px; } .rd-nameline { gap: 10px; } }
 .rd-cat { margin: 8px 0 0; font-size: 18px; font-weight: 600; }
+.rd-tags { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.rd-tag { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.rd-tag__k { font-size: 12px; font-weight: 500; color: var(--muted); }
 .rd-dates { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
 .rd-verdict dl { margin: 0; }
 .rd-verdict__call { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); gap: 12px 18px; align-content: start; }
