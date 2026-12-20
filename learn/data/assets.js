@@ -7,7 +7,11 @@
  *   teaser     the first line of the case for, shown in the locked preview
  *              to anyone below Pro
  *   takeaways  3 plain-English bullets for the Key takeaways box at the top
- *              of the asset page (everyone sees these)
+ *              of the asset page (everyone sees these). Bitcoin's and
+ *              Ethereum's come from their reports (2026-12-20): facts that
+ *              hold from month to month, never "this month" claims (the old
+ *              lines about big investors and exchanges came from no source;
+ *              chart review, 2026-12-20).
  *
  * The case for and against itself (bull, bear and risks, 2–3 bullets each)
  * is Pro content and is NOT in this public file (moved 2026-12-11, SEC-033,
@@ -25,9 +29,9 @@ window.CA_LEARN_ASSETS = {
   btc: {
     teaser: "The longest track record in crypto, with a network that has run since 2009.",
     takeaways: [
-      "Bitcoin is the largest cryptocurrency, with a fixed supply of 21 million coins.",
-      "Big investors moved coins off exchanges this month, which often means holding.",
-      "Its price is well below its all-time high, a reminder of how far it can swing."
+      "Bitcoin is the largest cryptocurrency, with a supply capped at 21 million coins.",
+      "No company runs it, and its rules change only when the network's users adopt an upgrade.",
+      "Its price swings widely: it has fallen by more than half from a peak more than once."
     ],
     video: "bitcoin-explained",
     reading: ["r2", "r3", "r9"]
@@ -35,9 +39,9 @@ window.CA_LEARN_ASSETS = {
   eth: {
     teaser: "The largest platform for crypto apps, stablecoins and tokenized assets.",
     takeaways: [
-      "Ethereum runs programs called smart contracts, which power many crypto apps.",
-      "Big investors moved coins onto exchanges this month, which can mean selling ahead.",
-      "It is secured by staking, and its use depends on apps people choose to build there."
+      "Ethereum runs programs called smart contracts, which power many crypto apps and stablecoins.",
+      "It has no maximum supply: new ETH pays the stakers who secure it, and part of every fee is burned.",
+      "Its rules have been changed by upgrades many times, which lets it adapt but means they can change again."
     ],
     video: "ethereum-explained",
     reading: ["r4", "r5", "r3"]

@@ -39,6 +39,9 @@
 }
 .dash-title__ticker { color: var(--muted); font-size: 0.6em; letter-spacing: 0; }
 .dash-sub { margin: 0.75rem 0 0; color: var(--muted); font-size: 1.0625rem; }
+/* Coin page: the line shown while its data loads, or when it fails. */
+.dash-loading { min-height: 50vh; }
+.dash-retry { margin-left: 0.5rem; font: inherit; background: none; border: 0; cursor: pointer; }
 .dash-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; color: var(--muted); font-size: 0.8125rem; min-height: 1.5rem; }
 .dash-sample {
   padding: 0.0625rem 0.5rem;

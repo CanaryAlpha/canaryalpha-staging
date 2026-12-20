@@ -5,7 +5,8 @@
  *   CA_DASH_DETAIL.render(container, id, { pro: false, back: "../", backLabel: "..." })
  *
  * Sections: price, market cap, volume, all-time high/low, indicators
- * (Bitcoin only), key information, top 10 exchanges, then for Pro the
+ * (Bitcoin only: other coins get no Indicators section at all), key
+ * information, top 10 exchanges, then for Pro the
  * whale-wallet forensics and what changed since the last report, then
  * "Learn about [asset]" and the report button. All data through
  * CA_DASH_API. When the page loads the education layer (components/learn/),
@@ -111,11 +112,9 @@ window.CA_DASH_DETAIL = (function () {
 
   function indicators(a, ind) {
     if (ind && (!ind.puell || !ind.rainbow || !a.price)) return partialIndicators(a, ind);
-    if (!ind) {
-      return section("ind-title", "Indicators",
-        '<div class="dash-indicators"><div class="dash-indicator"><h3 class="dash-panel-title">Puell Multiple' + UI.explain("puell-multiple") + '</h3><p class="dash-note">Bitcoin-only indicator.</p></div>' +
-        '<div class="dash-indicator"><h3 class="dash-panel-title">Bitcoin Rainbow Price Chart' + UI.explain("rainbow-chart") + '</h3><p class="dash-note">Bitcoin-only indicator.</p></div></div>');
-    }
+    // No indicators (every coin but Bitcoin): no section. Until 2026-12-20
+    // other coins showed two empty "Bitcoin-only indicator" boxes (chart review).
+    if (!ind) return "";
     var rb = rainbowChart(ind.rainbow, a.price);
     var status = ind.puell.status;
     var bandAt = ind.rainbow.bands.map(function (b) { return b.label; }).indexOf(rb.band), mid = (ind.rainbow.bands.length - 1) / 2;
@@ -173,9 +172,21 @@ window.CA_DASH_DETAIL = (function () {
   }
 
   /* ---- Page ------------------------------------------------------------ */
+  // While the data loads, and if it fails: a line in place of a blank page
+  // (chart review, 2026-12-20: Ethereum's page stayed empty for 6.7 s, and
+  // a failed load left it empty for good).
+  function waiting(container, o, text, retry) {
+    container.innerHTML = '<p class="dash-back"><a href="' + o.back + '">← ' + esc(o.backLabel) + "</a></p>" +
+      '<p class="dash-sub dash-loading" role="status" aria-live="polite">' + text +
+      (retry ? ' <button type="button" class="button button--ghost dash-cta dash-retry"><span>Try again</span></button>' : "") + "</p>";
+    var b = container.querySelector(".dash-retry");
+    if (b) b.addEventListener("click", retry);
+  }
+
   function render(container, id, opts) {
     var o = opts || {};
     L = window.CA_LEARN || null;
+    waiting(container, o, "Loading the latest data…");
     return Promise.all([api.getAsset(id), api.getNews(id), api.getExchanges(id), api.getIndicators(id),
       o.pro ? api.getProDetail(id) : Promise.resolve(null),
       // The education layer's Pro parts, when the page has it (SEC-033).
@@ -241,6 +252,9 @@ window.CA_DASH_DETAIL = (function () {
         (L ? L.learnAbout(a) : "");
       container.innerHTML = html;
       UI.sampleNote(container.querySelector("[data-sample-note]"));
+    }).catch(function (e) {
+      if (window.console) console.error("coin page:", e);
+      waiting(container, o, "We couldn&rsquo;t load this page&rsquo;s data just now.", function () { render(container, id, opts); });
     });
   }
 
