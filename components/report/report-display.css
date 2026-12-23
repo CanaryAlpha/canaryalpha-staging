@@ -40,6 +40,13 @@ html:has(body.rd-page), body.rd-page { overflow-x: clip; overflow-y: visible; }
 .rd-tag { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.4; }
 .rd-tag__k { font-size: 12px; font-weight: 500; color: var(--muted); }
 .rd-dates { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+/* The report's dated corrections, one line that opens (corrections.js). */
+.rd-fixes { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.rd-fixes summary { cursor: pointer; padding: 6px 0; }
+.rd-fixes summary u { text-underline-offset: 3px; }
+.rd-fixes summary:hover { color: var(--ink); }
+@media print { .rd-fixes summary span { display: none; } }
+.rd-fixes p { max-width: 60ch; margin: 2px 0 10px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
 .rd-verdict dl { margin: 0; }
 /* Framework v6 (work package 8d): How we rate, under the decision and score. */
 .rd-howlink { margin: 10px 0 0; font-size: 13px; }
