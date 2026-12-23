@@ -8,7 +8,7 @@ window.CA_REPORT_STAGES = [
   { key: "received", label: "Order received" },
   { key: "collection", label: "Data collection" },
   { key: "forensics", label: "On-chain forensics" },
-  { key: "scoring", label: "Scoring (80-point framework)" },
+  { key: "scoring", label: "Scoring (eight areas)" },
   { key: "writing", label: "Report writing" },
   { key: "review", label: "Quality review" },
   { key: "delivered", label: "Delivered" }

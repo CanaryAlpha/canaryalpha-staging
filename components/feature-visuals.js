@@ -148,55 +148,65 @@
       Math.abs(value).toFixed(decimals) + (suffix || "");
   }
 
-  // Counts a number up from 0 over `ms`, after `delay` (both in ms). A newer
-  // count on the same node stops an older one.
-  function countUp(node, to, ms, delay) {
+  // Counts a number up from 0 over `ms`, after `delay` (both in ms), shown
+  // to `decimals` places. A newer count on the same node stops an older one.
+  function countUp(node, to, ms, delay, decimals) {
     var id = node._count = (node._count || 0) + 1;
     var start = null;
     function frame(now) {
       if (node._count !== id) return;
       if (start === null) start = now + delay;
       var t = clamp((now - start) / ms, 0, 1);
-      node.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
+      node.textContent = (to * (1 - Math.pow(1 - t, 3))).toFixed(decimals || 0);
       if (t < 1) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
   function stopCount(node) { node._count = (node._count || 0) + 1; }
 
-  /* ---- 1. 80-point scoring framework ---------------------------------- */
+  // The overall score: each area's score times its weight, added up and
+  // divided by 100, to two decimals (half up), as How we rate says.
+  function overall(scores, cats) {
+    return Math.round(scores.reduce(function (a, s, i) { return a + s * cats[i].weight; }, 0)) / 100;
+  }
+
+  /* ---- 1. Eight-area scoring framework --------------------------------- */
   var scoring = {
     generate: function (cfg, rng) {
-      var categories = cfg.categories.map(function (c) {
-        // The mean of three randoms clusters around the middle, so totals
+      var categories = cfg.categories.map(function () {
+        // The mean of three randoms clusters around the middle, so scores
         // land mid-range and extremes are rare.
         var mid = (rng() + rng() + rng()) / 3;
         var share = clamp(cfg.center + (mid - 0.5) * cfg.spread, cfg.floor, 1);
-        return Math.round(share * c.weight);
+        return clamp(Math.round(share * cfg.scale), 1, cfg.top);
       });
-      var total = categories.reduce(function (a, b) { return a + b; }, 0);
+      var total = overall(categories, cfg.categories);
       return { scores: categories, total: total, band: bandRank(total) };
     },
 
     build: function (stage, cfg) {
-      var max = sum(cfg.categories, "weight");
+      var max = cfg.scale;
       var head = el("div", "fv-score__head");
       head.appendChild(el("span", "fv-eyebrow", cfg.caption));
       head.appendChild(el("span", "fv-score__asset", cfg.asset));
 
       var list = el("ol", "fv-score__list");
       var cols = el("li", "fv-score__cols");
-      cols.appendChild(el("span", null, "Category"));
-      cols.appendChild(el("span", null, "Score / weight"));
+      cols.appendChild(el("span", null, "Area (weight)"));
+      cols.appendChild(el("span", null, "Score / " + max));
       list.appendChild(cols);
       var rows = cfg.categories.map(function (c, i) {
         var row = el("li", "fv-score__row");
         row.style.setProperty("--i", i);
-        row.appendChild(withExplain(el("span", "fv-score__name", c.name), c.explain));
+        // The weight goes in after withExplain(), which rebuilds the name
+        // from its text: inside the label, so it shortens with it.
+        var name = withExplain(el("span", "fv-score__name", c.name), c.explain);
+        (name.querySelector(".fv-label-text") || name).appendChild(el("span", "fv-score__weight", " " + c.weight + "%"));
+        row.appendChild(name);
         var value = el("span", "fv-score__value");
         var got = el("span", "fv-score__got");
         value.appendChild(got);
-        value.appendChild(document.createTextNode(" / " + c.weight));
+        value.appendChild(document.createTextNode(" / " + max));
         row.appendChild(value);
         var track = el("span", "fv-score__track");
         track.appendChild(el("span", "fv-score__fill"));
@@ -210,7 +220,7 @@
       var num = el("span", "fv-score__num");
       totalBox.appendChild(num);
       totalBox.appendChild(el("span", "fv-score__max", "/ " + max));
-      summary.appendChild(el("span", "fv-eyebrow", "Total"));
+      summary.appendChild(el("span", "fv-eyebrow", "Overall"));
       summary.appendChild(totalBox);
       var verdict = el("div", "fv-score__verdict");
       verdict.appendChild(el("span", "fv-eyebrow", cfg.verdictLabel));
@@ -232,24 +242,24 @@
         update: function (d) {
           data = d;
           d.scores.forEach(function (score, i) {
-            rows[i].row.style.setProperty("--fill", score / cfg.categories[i].weight);
+            rows[i].row.style.setProperty("--fill", score / max);
             rows[i].got.textContent = score;
           });
           stopCount(num);
-          num.textContent = d.total;
+          num.textContent = d.total.toFixed(2);
           labels.forEach(function (l, i) { l.classList.toggle("is-shown", i === d.band); });
-          return cfg.asset + " scores " + d.total + " out of " + max + " across " +
-            cfg.categories.length + " weighted categories: " +
-            cfg.categories.map(function (c, i) { return c.name + " " + d.scores[i] + " of " + c.weight; })
+          return cfg.asset + " scores " + d.total.toFixed(2) + " out of " + max + " overall, from " +
+            cfg.categories.length + " weighted areas each scored out of " + max + ": " +
+            cfg.categories.map(function (c, i) { return c.name + " (" + c.weight + "%) " + d.scores[i]; })
               .join(", ") + ". " + cfg.verdictLabel + ": " + BANDS[d.band].label + ".";
         },
-        arm: function () { stopCount(num); num.textContent = "0"; },
+        arm: function () { stopCount(num); num.textContent = "0.00"; },
         // Counts while the bars fill: the first starts at 0.2 s, the last
-        // (5 x 0.22 s later) takes 0.9 s, all scaled like the CSS.
+        // (one 0.22 s step per row later) takes 0.9 s, all scaled like the CSS.
         play: function (pace) {
           var start = 200 * pace.delay;
-          var end = (0.2 + 5 * 0.22) * 1000 * pace.delay + 900 * pace.duration;
-          countUp(num, data.total, end - start, start);
+          var end = (0.2 + (rows.length - 1) * 0.22) * 1000 * pace.delay + 900 * pace.duration;
+          countUp(num, data.total, end - start, start, 2);
         }
       };
     }
@@ -507,10 +517,10 @@
       do {
         // A random change, plus a nudge back toward the start value.
         var change = clamp(
-          intBetween(rng, cfg.score.change.min, cfg.score.change.max) +
-            Math.round((cfg.score.start - before.score) * cfg.pull),
+          between(rng, cfg.score.change.min, cfg.score.change.max) +
+            (cfg.score.start - before.score) * cfg.pull,
           cfg.score.change.min, cfg.score.change.max);
-        score = clamp(before.score + change, cfg.score.min, cfg.score.max);
+        score = round(clamp(before.score + change, cfg.score.min, cfg.score.max), 2);
         metrics = cfg.metrics.map(function (m, i) {
           if (rng() >= m.chance) return before.metrics[i];
           var amount = between(rng, m.change.min, m.change.max) * (rng() < 0.5 ? -1 : 1) +
@@ -597,13 +607,13 @@
       return {
         update: function (d) {
           var b = d.before, c = d.current;
-          var max = sum(CONFIG.scoring.categories, "weight");
+          var max = CONFIG.scoring.scale;
           var rankBefore = bandRank(b.score), rankAfter = bandRank(c.score);
           // One entry per row: before and after values, and the change.
           var values = [{
-            before: b.score + " / " + max,
-            after: c.score + " / " + max,
-            delta: c.score === b.score ? "" : signed(c.score - b.score, 0),
+            before: b.score.toFixed(2) + " / " + max,
+            after: c.score.toFixed(2) + " / " + max,
+            delta: c.score === b.score ? "" : signed(round(c.score - b.score, 2), 2),
             up: c.score > b.score
           }, {
             before: BANDS[rankBefore].label,

@@ -1,0 +1,157 @@
+{
+  "_comment": "Framework v6, work package 7: the site's How we rate page, written once from Agent 8's contract (.claude/agents/08-expert-rater.md). This file is the single source: the site renders it (work package 8), the Learn page's 'Our method' explainers are rewritten from it (package 8; owner, 2026-12-20), the reports' category names come from it (owner, 2026-12-20: plain names everywhere), and docs/how-we-rate.md is rendered from it for review (how_we_rate.py --markdown). tools/test_how_we_rate.py ties every number here to the code that scores: the weights and bands to ingest_docx.py, the risk tiers to qa_web.py and number_lock.py. Change the method in Agent 8's contract first, then here.",
+  "version": 1,
+  "title": "How we rate",
+  "href": "/how-we-rate",
+  "intro": "Every report ends in one rating. This page explains how we get there, so you can check any report's score yourself. The method is the same for every coin.",
+  "short_version": [
+    "We score each coin from 1 to 10 in eight areas.",
+    "Some areas count for more than others. The weighted total is the coin's overall score, out of 10.",
+    "The overall score sets one of four ratings: Deploy, Conditional Hold, Watch List or Avoid.",
+    "Separately, we give a risk tier: how badly things could go wrong, or whether we could measure that at all.",
+    "A rating describes what our research found. It is not advice to buy or sell."
+  ],
+  "categories": [
+    {
+      "key": "security",
+      "name": "Security",
+      "technical": null,
+      "weight": 20,
+      "looks_at": "Whether the code is open to inspect, whether it has been hacked, whether it has been audited, and whether the project pays people who find bugs.",
+      "ten_needs": ["Code anyone can inspect", "Secure in practice", "No successful hacks", "A reward for people who report bugs"]
+    },
+    {
+      "key": "tokenomics",
+      "name": "Coin supply",
+      "technical": "tokenomics",
+      "weight": 20,
+      "looks_at": "How many coins exist, who holds them, when more are released, and where insiders' coins actually go. Our wallet tracing counts here: if insiders are quietly selling, this score goes down, however good the plan on paper looks.",
+      "ten_needs": ["Not concentrated in a few hands", "A fixed supply, or a cap that grows on a known schedule", "No coming release of coins big enough to swamp demand", "Nobody can create new coins at will or freeze holders' coins"]
+    },
+    {
+      "key": "technology",
+      "name": "Technology",
+      "technical": null,
+      "weight": 15,
+      "looks_at": "How fast transactions go through and become final, how healthy the code is, whether more than one independent version of the software runs the network, how it has held up under attack, and how upgrades are made.",
+      "ten_needs": ["Actively developed", "Handles a lot of activity", "No single group controls the network"]
+    },
+    {
+      "key": "liquidity",
+      "name": "Ease of trading",
+      "technical": "liquidity",
+      "weight": 15,
+      "looks_at": "How easy it is to buy and sell the coin around the world, and how much you could sell at a realistic size without moving the price.",
+      "ten_needs": ["Deep markets", "Buyable and sellable around the world"]
+    },
+    {
+      "key": "moat",
+      "name": "Edge over rivals",
+      "technical": "moat",
+      "weight": 7.5,
+      "looks_at": "What stops a rival from taking the project's place: defenses that have been tested against real competitors and held, and network effects.",
+      "ten_needs": []
+    },
+    {
+      "key": "governance_team",
+      "name": "Team and governance",
+      "technical": null,
+      "weight": 7.5,
+      "looks_at": "Who makes the decisions, whether holders get a vote, whether the team is public, any links to scams, and the project's legal standing.",
+      "ten_needs": ["Holders have a vote", "The team is public", "No one on the team is linked to scam allegations", "Follows the law where it operates"]
+    },
+    {
+      "key": "adoption",
+      "name": "Use",
+      "technical": "adoption",
+      "weight": 7.5,
+      "looks_at": "Real use by real people and businesses, not headline transaction counts that can be inflated.",
+      "ten_needs": []
+    },
+    {
+      "key": "value_accrual",
+      "name": "What holders get",
+      "technical": "value accrual",
+      "weight": 7.5,
+      "looks_at": "Whether the money the project earns reaches the people who hold the coin. We score what happens today, not what is promised. This area alone is scored from 0, on the steps below.",
+      "ten_needs": ["Holding the coin is not a loss in value for someone who just holds it"]
+    }
+  ],
+  "weights_note": "The four smaller areas count equally on purpose: nothing we have seen justifies ranking one above another.",
+  "value_accrual_steps": {
+    "intro": "What holders get is scored from 0 to 10. The bottom four steps are fixed, and every report names the step it matched.",
+    "steps": [
+      {"score": 0, "means": "Ruled out by design: paying holders would break something the project depends on."},
+      {"score": 1, "means": "No way for value to reach holders, and no plan to build one."},
+      {"score": 2, "means": "A way is planned or written into the code, but it is not paying anything yet."},
+      {"score": 3, "means": "It pays holders, but too little to matter."}
+    ],
+    "above": "Above 3, the score depends on how much actually reaches holders, measured against the coin's own economics."
+  },
+  "overall_score": {
+    "how": "Each area's score is multiplied by its weight. The results are added up and divided by 100. We write the result to two decimals and never round it to fit a rating, so anyone can check it.",
+    "example": {
+      "scores": {"security": 7, "tokenomics": 5, "technology": 7, "liquidity": 7, "moat": 7, "governance_team": 5, "adoption": 6, "value_accrual": 3},
+      "result": 6.08,
+      "rating": "Conditional Hold"
+    }
+  },
+  "ten": {
+    "title": "What a 10 means",
+    "text": [
+      "A 10 is the same idea in every area: a perfect coin. Each area's 10 is its share of the list of what a perfect coin would have, shown above under each area.",
+      "No coin reaches 10. Some strengths pull against each other: a network with no single group in control is usually slower, and giving holders a vote can make a project harder to run.",
+      "Edge over rivals and Use have no shared list yet. We score them on their own tests: defenses that have held against live rivals, and use that is real rather than inflated. Reports say so when they score these two areas."
+    ]
+  },
+  "ratings": {
+    "intro": "The overall score sets the rating.",
+    "bands": [
+      {"label": "Deploy", "from": 7.0, "to": null, "range": "7.0 and above", "means": "The strongest evidence across the eight areas, with the fewest weaknesses."},
+      {"label": "Conditional Hold", "from": 5.5, "to": 7.0, "range": "5.5 to under 7.0", "means": "A solid picture with named weak spots. The report says what would move the score up or down."},
+      {"label": "Watch List", "from": 4.0, "to": 5.5, "range": "4.0 to under 5.5", "means": "Real concerns alongside some strengths. The evidence could change in either direction."},
+      {"label": "Avoid", "from": null, "to": 4.0, "range": "Below 4.0", "means": "Serious weaknesses or red flags outweigh the strengths."}
+    ],
+    "close_calls": "When an overall score lands within 0.5 of the line between two ratings, we review it before publishing instead of letting a small difference pick the rating. Nothing is published until that review is settled.",
+    "boundary": 0.5,
+    "outlook": {
+      "intro": "Each rating also carries an outlook, so a report can show direction without moving the score:",
+      "values": [
+        {"label": "Improving", "means": "The evidence is moving in the coin's favor."},
+        {"label": "Stable", "means": "No clear change in direction."},
+        {"label": "Deteriorating", "means": "The evidence is moving against the coin."}
+      ]
+    },
+    "older_reports": "This scale applies to every report scored from August 19, 2026. Reports scored before then used older scales and keep the ratings they were published with; their labels are not directly comparable with today's.",
+    "not_advice": "A rating describes what our research found. It is not a recommendation to buy, sell or hold, and it is not a prediction of the price."
+  },
+  "risk_tiers": {
+    "intro": "The risk tier is separate from the rating. It is one of five, and the report says what drove it.",
+    "tiers": [
+      {"label": "Low", "means": "The ways to lose money are known, limited, and each one survivable. Nothing needs watching between updates."},
+      {"label": "Moderate", "means": "The ways to lose money are known. At least one is serious, but none is close at hand."},
+      {"label": "Moderate-High", "means": "At least one serious way to lose money is close at hand, with a date or a sign to watch for."},
+      {"label": "High", "means": "Several serious ways to lose money, or one serious one with nothing holding it back. They add up rather than cancel out."},
+      {"label": "Speculative", "means": "The thing that matters most could not be measured. This is not a step above High: it says we could not tell how bad things are, not that they are worse."}
+    ]
+  },
+  "rules": {
+    "title": "Rules every rating follows",
+    "items": [
+      {"title": "We score the coin itself", "text": "Every area scores the coin you would hold, never the company or platform behind it. When the two differ, the report says so."},
+      {"title": "No area is skipped", "text": "Every coin is scored in all eight areas. If we cannot score one for lack of data, the report says so instead of guessing a middle number."},
+      {"title": "Wallet tracing counts both ways", "text": "If our wallet tracing contradicts the project's story, for example insiders steadily selling, the scores show it, mainly in Coin supply. If the tracing comes back clean, the report says we looked and found nothing, and which score that protected."},
+      {"title": "Bad news stays in", "text": "A finding that hurts the score is reported as plainly as one that helps it."}
+    ]
+  },
+  "evidence": {
+    "title": "How we label evidence",
+    "intro": "Every figure in a report has a source and a date. Where it matters, we also say what kind of evidence it is:",
+    "labels": [
+      {"label": "Observed", "means": "Read directly from the blockchain or from a data provider."},
+      {"label": "Reported", "means": "Stated by the project or by someone else, and not confirmed by us."},
+      {"label": "Inferred", "means": "Our own analysis of the evidence, labelled as ours."}
+    ],
+    "missing": "When a figure cannot be found, the report says \"Not available\" and why. We never fill a gap with an invented number."
+  }
+}

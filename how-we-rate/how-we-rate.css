@@ -1,0 +1,33 @@
+/*
+ * The How we rate page (research Framework v6, work package 8d). The page
+ * sits in the site's one-column .legal layout (styles.css); these add its
+ * area cards, tables and definition lists. Theme tokens only.
+ */
+.hwr .hwr-list { padding-left: 1.25rem; }
+.hwr .hwr-list--tight li + li { margin-top: 0.125rem; }
+.hwr-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+.hwr-area { border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.125rem; font-size: 0.9875rem; }
+.hwr .hwr-area__name { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; font-size: 1.0625rem; }
+.hwr-area__tech { font-weight: 400; color: var(--muted); font-size: 0.9375rem; }
+.hwr-area__weight { margin-left: auto; font-variant-numeric: tabular-nums; }
+.hwr .hwr-area__need { font-weight: 600; margin-top: 0.75rem; }
+.hwr-area p:first-of-type { margin-top: 0.5rem; }
+.hwr-scroll { overflow-x: auto; margin-top: 0.75rem; }
+.hwr-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.hwr-table caption { caption-side: top; text-align: left; font-weight: 600; padding-bottom: 0.375rem; }
+.hwr-table th, .hwr-table td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.hwr-table thead th { color: var(--muted); font-weight: 600; font-size: 0.875rem; }
+.hwr-table tbody th { font-weight: 600; }
+.hwr-table--num td { font-variant-numeric: tabular-nums; }
+.hwr-table tfoot th, .hwr-table tfoot td { font-weight: 700; border-bottom: 0; }
+.hwr-nowrap { white-space: nowrap; }
+.hwr .hwr-h3 { margin-top: 1.75rem; }
+.hwr-dl { margin: 0.75rem 0 0; display: grid; gap: 0.75rem; }
+.hwr-dl > div { display: grid; grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr); gap: 0.25rem 1rem; }
+.hwr-dl dt { font-weight: 700; }
+.hwr-dl dd { margin: 0; }
+.hwr .hwr-note { color: var(--muted); font-size: 0.9375rem; }
+@media (max-width: 560px) {
+  .hwr-dl > div { grid-template-columns: minmax(0, 1fr); }
+  .hwr-nowrap { white-space: normal; }
+}

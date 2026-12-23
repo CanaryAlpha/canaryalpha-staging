@@ -552,6 +552,8 @@ path[class*="dash-rainbow__band--"] { opacity: 0.32; }
   .report-card__docs .dash-docs__link, .report-card__docs .dash-docs__soon { font-size: 12.5px; }
   .report-card__docs .button__icon { width: 12px; height: 12px; }
 }
+/* four links (a report with a Brief) don't fit one line on a phone: two and two */
+@media (max-width: 600px) { .dash-docs--wrap .dash-docs__list { display: grid; grid-template-columns: max-content max-content; gap: 0 1.25rem; } }
 @media (max-width: 340px) { .dash-docs__list { flex-wrap: wrap; } }
 
 /* ---- Bubble maps ----------------------------------------------------------- */

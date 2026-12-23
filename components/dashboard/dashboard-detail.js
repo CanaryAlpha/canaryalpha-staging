@@ -158,12 +158,14 @@ window.CA_DASH_DETAIL = (function () {
   }
 
   /* ---- The three reports, under the name (owner, 2026-12-15) ------------- */
-  // Summary, whale wallet report, full report, in one row. One that is not
+  // Summary, whale wallet report, full report, in one row (a v6 report's
+  // row starts with its Brief, and wraps on a phone). One that is not
   // published yet is shown greyed out and is not a link, so nothing here
   // ever points to a page that isn't there.
   function reportRow(a) {
-    return '<nav class="dash-docs" aria-label="' + esc(a.name) + ' reports"><ul class="dash-docs__list">' +
-      window.CA_DASH_ASSETS.reportLinks(a).map(function (d) {
+    var links = window.CA_DASH_ASSETS.reportLinks(a);
+    return '<nav class="dash-docs' + (links.length > 3 ? " dash-docs--wrap" : "") + '" aria-label="' + esc(a.name) + ' reports"><ul class="dash-docs__list">' +
+      links.map(function (d) {
         return "<li>" + (d.ready
           ? UI.cta(d.href, esc(d.label), "dash-docs__link")
           : '<span class="dash-docs__soon" aria-disabled="true">' + esc(d.label) +
@@ -284,7 +286,7 @@ window.CA_DASH_DETAIL = (function () {
         UI.summary("changed", { from: a.previousReport.score, to: a.canaryScore },
           a.canaryScore > a.previousReport.score ? "up" : a.canaryScore < a.previousReport.score ? "down" : "same") +
         '<p class="dash-indicator__value"><span class="dash-label">' + UI.date(a.previousReport.date) + " → " + UI.date(a.reportDate) + "</span>" +
-          "<span>" + esc(a.previousReport.score) + " → " + esc(a.canaryScore) + ' <span class="dash-muted">/ 80</span></span></p>' +
+          "<span>" + esc(a.previousReport.score) + " → " + esc(a.canaryScore) + ' <span class="dash-muted">/ ' + esc(a.scoreMax || 10) + '</span></span></p>' +
         '<p class="dash-about">' + esc(p.changes.summary) + "</p>" +
         '<ul class="dash-bullets">' + p.changes.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>");
   }

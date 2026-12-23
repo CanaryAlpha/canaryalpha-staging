@@ -28,34 +28,44 @@ window.CA_FEATURE_VISUALS = {
     seed: 903
   },
 
-  // 1. 80-point scoring framework. The six weights must add up to 80.
-  // explain: the category's "Explain this" entry (learn/data/explainers.js),
+  // 1. Eight-area scoring framework, as on the How we rate page
+  // (data/how-we-rate.json; research Framework v6, work package 8d). Each
+  // area is scored from 1 to `scale`; `weight` is its share of the overall
+  // score in percent, and the weights add up to 100. The overall score is
+  // each score times its weight, added up and divided by 100, written to
+  // two decimals. tests/how-we-rate.test.js holds these to the page.
+  // explain: the area's "Explain this" entry (learn/data/explainers.js),
   // shown as an icon when the page loads the education layer.
   scoring: {
     asset: "Example token",
     caption: "Research score",
+    scale: 10,
     categories: [
-      { name: "Fundamentals",        weight: 15, explain: "cat-fundamentals" },
-      { name: "Tokenomics",          weight: 15, explain: "cat-tokenomics" },
-      { name: "On-chain activity",   weight: 15, explain: "cat-onchain" },
-      { name: "Team and governance", weight: 10, explain: "cat-team-governance" },
-      { name: "Market structure",    weight: 15, explain: "cat-market-structure" },
-      { name: "Risk controls",       weight: 10, explain: "cat-risk-controls" }
+      { name: "Security",            weight: 20,  explain: "cat-security" },
+      { name: "Coin supply",         weight: 20,  explain: "cat-tokenomics" },
+      { name: "Technology",          weight: 15,  explain: "cat-technology" },
+      { name: "Ease of trading",     weight: 15,  explain: "cat-liquidity" },
+      { name: "Edge over rivals",    weight: 7.5, explain: "cat-moat" },
+      { name: "Team and governance", weight: 7.5, explain: "cat-team-governance" },
+      { name: "Use",                 weight: 7.5, explain: "cat-adoption" },
+      { name: "What holders get",    weight: 7.5, explain: "cat-value-accrual" }
     ],
-    // Each category scores about `center` of its weight on average; `spread`
+    // Each area scores about `center` of the scale on average; `spread`
     // widens or narrows the range (results cluster mid-range, extremes are
-    // rare). No category scores below `floor` of its weight.
+    // rare). No area scores below `floor` of the scale, or above `top`:
+    // How we rate says no coin reaches 10.
+    top: 9,
     center: 0.68,
     spread: 1.2,
     floor: 0.2,
     verdictLabel: "Verdict",
-    // The verdict comes from the total: the first band whose `min` the total
-    // reaches. Highest first. The update cards (4) use these verdicts too.
+    // The verdict comes from the overall score: the first band whose `min`
+    // it reaches. Highest first. The update cards (4) use these verdicts too.
     bands: [
-      { min: 64, label: "Deploy Investment" },
-      { min: 52, label: "Conditional Hold" },
-      { min: 40, label: "Watch List" },
-      { min: 0,  label: "Avoid" }
+      { min: 7.0, label: "Deploy" },
+      { min: 5.5, label: "Conditional Hold" },
+      { min: 4.0, label: "Watch List" },
+      { min: 0,   label: "Avoid" }
     ]
   },
 
@@ -142,8 +152,8 @@ window.CA_FEATURE_VISUALS = {
     // The first run compares this quarter with the one after it.
     start: { quarter: 2, year: 2026 },
     quarterFormat: "Q{q} {year}",
-    // Score out of 80.
-    score: { name: "Score", start: 58, change: { min: -8, max: 8 }, min: 24, max: 78 },
+    // Overall score out of scoring.scale, two decimals.
+    score: { name: "Score", start: 6.2, change: { min: -0.6, max: 0.6 }, min: 2.5, max: 8.8 },
     // Each run, every value is nudged back toward its start by this share of
     // the gap, so values wander but don't get stuck at a limit.
     pull: 0.25,

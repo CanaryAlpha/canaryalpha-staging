@@ -57,7 +57,7 @@
       verdict.setAttribute("y", ty);
       eyebrow.setAttribute("x", end.x + 6);
       eyebrow.setAttribute("y", ty - 18);
-      verdict.textContent = u.bands[data.band].label + " · " + data.total + " / " + u.maxScore;
+      verdict.textContent = u.bands[data.band].label + " · " + data.total.toFixed(2) + " / " + u.maxScore;
     }
 
     return {
@@ -68,7 +68,7 @@
       generate: function (rng, last) {
         var result = u.score(rng);
         // Better scores end higher. The start is mid-range, a little random.
-        var share = (result.total - 24) / (u.maxScore - 24);
+        var share = (result.total - 3) / (u.maxScore - 3);
         result.from = u.between(rng, 0.35, 0.55);
         result.to = u.clamp(0.15 + 0.75 * share, 0.12, 0.9);
         result.waves = [0, 1].map(function (k) {
@@ -89,7 +89,7 @@
         data = d;
         if (box.w) place();
         return "Illustration: scattered data points slowly gather into one clear line that ends at a verdict: " +
-          u.bands[d.band].label + ", " + d.total + " out of " + u.maxScore + " (fictional).";
+          u.bands[d.band].label + ", " + d.total.toFixed(2) + " out of " + u.maxScore + " (fictional).";
       },
 
       layout: function (w, h) {

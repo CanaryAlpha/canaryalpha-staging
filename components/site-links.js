@@ -25,6 +25,7 @@ window.CA_SITE_LINKS = {
     { label: "Pricing", href: "#pricing" },
     { label: "FAQ", href: "#faq" },
     { label: "Learn", href: "learn/" },
+    { label: "How we rate", href: "how-we-rate/" },
     { label: "Sign up", href: "signup/", loggedOut: true },
     { label: "Log in", href: "login/", loggedOut: true },
     { label: "Contact Us", href: "contact/" },
@@ -63,6 +64,7 @@ window.CA_SITE_LINKS = {
         title: "Resources",
         links: [
           { label: "Learn", href: "learn/" },
+          { label: "How we rate", href: "how-we-rate/" },
           { label: "FAQ", href: "#faq" },
           { label: "Glossary", href: "learn/glossary/" }
         ]

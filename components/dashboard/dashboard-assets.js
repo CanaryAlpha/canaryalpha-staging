@@ -699,15 +699,18 @@ window.CA_DASH_ASSETS = (function () {
   function reportHref(a) { return "/reports/" + encodeURIComponent(a.id) + "/"; }
   // A token's three reports, in the owner's order (2026-12-15): summary,
   // whale wallet report, full report. `documents` (from the server) says
-  // which are published; the others show greyed out as "coming soon".
+  // which are published; the others show greyed out as "coming soon". The
+  // one-page brief comes first, only for a token that has one (Report Format
+  // 2.0): the older reports never get one.
   var DOCS = [
+    { key: "brief", label: "Brief", path: "brief/", optional: true },
     { key: "summary", label: "Summary", path: "summary/" },
     { key: "whales", label: "Whale wallet report", path: "whales/" },
     { key: "full", label: "Full report", path: "" }
   ];
   function reportLinks(a) {
     var have = Array.isArray(a.documents) ? a.documents : ["full"];
-    return DOCS.map(function (d) {
+    return DOCS.filter(function (d) { return !d.optional || have.indexOf(d.key) !== -1; }).map(function (d) {
       return { label: d.label, href: reportHref(a) + d.path, ready: have.indexOf(d.key) !== -1 };
     });
   }

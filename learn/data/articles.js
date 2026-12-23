@@ -137,25 +137,26 @@ window.CA_LEARN_ARTICLES = {
       level: "Beginner",
       summary: "Where to look first in a Canary Alpha report, and what the score and verdict mean.",
       takeaways: [
-        "Start with the score out of 80 and the verdict.",
-        "Six categories each have their own score and evidence.",
+        "Start with the overall score, out of 10, and the rating.",
+        "Eight areas each have their own score and evidence.",
         "Read the risks as carefully as the strengths."
       ],
       sections: [
         {
           heading: "Score and verdict",
           body: [
-            "Every report scores a coin out of 80. The total sets one of four verdicts: Deploy Investment, Conditional Hold, Watch List or Avoid.",
-            "A verdict summarizes our research. It is not a personal recommendation to buy or sell."
+            "Every report scores a coin from 1 to 10 in eight areas. Some areas count for more than others, and the weighted total is the overall score, out of 10.",
+            "The overall score sets one of four ratings: Deploy, Conditional Hold, Watch List or Avoid. Separately, each report gives a risk tier.",
+            "A rating summarizes our research. It is not a personal recommendation to buy or sell. Our How we rate page sets out the whole method."
           ]
         },
         {
-          heading: "The six categories",
+          heading: "The eight areas",
           body: [
-            "Fundamentals, tokenomics, on-chain activity, team and governance, market structure, and risk controls. Each one has its own score and the evidence behind it."
+            "Security, coin supply, technology, ease of trading, edge over rivals, team and governance, use, and what holders get. Each one has its own score and the evidence behind it."
           ],
           detail: [
-            "Weights: fundamentals, tokenomics, on-chain activity and market structure are worth 15 points each; team and governance and risk controls 10 each."
+            "Weights: security and coin supply count 20% each; technology and ease of trading 15% each; edge over rivals, team and governance, use, and what holders get 7.5% each."
           ]
         },
         {
@@ -166,7 +167,7 @@ window.CA_LEARN_ARTICLES = {
         }
       ],
       video: "read-report",
-      terms: ["canary-score", "verdict", "quarterly-updates"]
+      terms: ["canary-score", "verdict", "risk-tier", "quarterly-updates"]
     },
     {
       id: "common-scams",

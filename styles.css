@@ -534,7 +534,7 @@ table, .is-num { font-variant-numeric: tabular-nums; }
 
 /* ---- Section 3: bento grid ---------------------------------------------- */
 
-/* SECTION 3 TYPE: the intro and the "80-point scoring framework" tile are
+/* SECTION 3 TYPE: the intro and the "Eight-area scoring framework" tile are
    driven by these variables. max-width "none" = full width. */
 .bento {
   --intro-title-size: var(--section-title-size);
@@ -632,7 +632,7 @@ table, .is-num { font-variant-numeric: tabular-nums; }
   text-wrap: pretty;
 }
 
-/* "80-point scoring framework" tile type. The body may use the full tile
+/* "Eight-area scoring framework" tile type. The body may use the full tile
    width so the heading fits on one line on desktop. */
 .bento__tile--feature .bento__body { max-width: 100%; }
 .bento__tile--feature .bento__title {

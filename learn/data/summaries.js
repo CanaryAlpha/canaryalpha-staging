@@ -34,13 +34,13 @@ window.CA_LEARN_SUMMARIES = {
   assets: "Each coin shows its price, how it moved, and its size. Open a coin to see its full page.",
 
   /* ---- Asset pages ------------------------------------------------------ */
-  // {score} of 80; case: the verdict.
+  // {score} out of 10 (How we rate); case: the rating.
   score: {
     cases: {
-      "Deploy Investment": "{name} scores {score} of 80, our highest band. The evidence we found is strong across most categories.",
-      "Conditional Hold": "{name} scores {score} of 80: a solid result with some weak spots to keep an eye on.",
-      "Watch List": "{name} scores {score} of 80: real concerns sit alongside some strengths.",
-      "Avoid": "{name} scores {score} of 80, our lowest band. Our research found serious weaknesses."
+      "Deploy": "{name} scores {score} out of 10, our highest rating. The evidence we found is strong across most areas.",
+      "Conditional Hold": "{name} scores {score} out of 10: a solid result with some weak spots to keep an eye on.",
+      "Watch List": "{name} scores {score} out of 10: real concerns sit alongside some strengths.",
+      "Avoid": "{name} scores {score} out of 10, our lowest rating. Our research found serious weaknesses."
     }
   },
   price: "{name} is {day} in the last day and {week} over the past week.",

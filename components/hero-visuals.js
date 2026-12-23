@@ -61,10 +61,10 @@
   }
 
   // Verdict bands and scoring from feature-visuals.config.js, so the hero
-  // and the "80-point scoring framework" visual always agree.
+  // and the "Eight-area scoring framework" visual always agree.
   var SCORING = (window.CA_FEATURE_VISUALS || {}).scoring;
   var BANDS = SCORING ? SCORING.bands.slice().sort(function (a, b) { return b.min - a.min; }) : [];
-  var MAX_SCORE = SCORING ? SCORING.categories.reduce(function (a, c) { return a + c.weight; }, 0) : 80;
+  var MAX_SCORE = SCORING ? SCORING.scale : 10;
 
   var util = {
     SVG_NS: SVG_NS,
@@ -100,13 +100,15 @@
     },
     // One fictional report's scores, generated exactly like the scoring
     // visual's: each category clusters mid-range, extremes are rare.
+    // Each area 1 to the scale; the overall score is each times its weight,
+    // added up and divided by 100, to two decimals (How we rate).
     score: function (rng) {
-      var scores = SCORING.categories.map(function (c) {
+      var scores = SCORING.categories.map(function () {
         var mid = (rng() + rng() + rng()) / 3;
         var share = clamp(SCORING.center + (mid - 0.5) * SCORING.spread, SCORING.floor, 1);
-        return Math.round(share * c.weight);
+        return clamp(Math.round(share * SCORING.scale), 1, SCORING.top);
       });
-      var total = scores.reduce(function (a, b) { return a + b; }, 0);
+      var total = Math.round(scores.reduce(function (a, s, i) { return a + s * SCORING.categories[i].weight; }, 0)) / 100;
       return { scores: scores, total: total, band: util.bandRank(total) };
     }
   };

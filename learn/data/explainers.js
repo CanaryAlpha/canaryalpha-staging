@@ -183,93 +183,115 @@ window.CA_LEARN_EXPLAINERS = {
     changes: "Public blockchains make these flows visible to everyone, not just the exchanges."
   },
 
-  /* ---- Our method ------------------------------------------------------- */
+  /* ---- Our method (research Framework v6, work package 8d) ---------------
+     Written from the How we rate page (data/how-we-rate.json, the research
+     repository's how_we_rate.json); tests/how-we-rate.test.js holds the
+     names, weights and ranges to it. */
   "canary-score": {
-    term: "Canary score (80 points)",
+    term: "Overall score (out of 10)",
     group: "Our method",
-    means: "Our overall score for a coin, out of 80, built from six weighted categories.",
-    does: "Each category is scored from evidence, then added up. The total sets the verdict.",
-    matters: "The same framework for every coin lets you compare them on equal terms.",
-    changes: "It brings a repeatable, institutional-style process to an area full of opinion and hype.",
+    means: "Our overall score for a coin, from 1 to 10, built from eight areas that count for different amounts.",
+    does: "Each area is scored from 1 to 10 on its evidence. Each score is multiplied by the area's weight, the results are added up and divided by 100, and the result is written to two decimals.",
+    matters: "The same method for every coin lets you compare them on equal terms. The full method is on our How we rate page.",
+    changes: "It brings a repeatable, checkable process to an area full of opinion and hype.",
     learnMore: { video: "read-report" }
   },
-  "cat-fundamentals": {
-    term: "Fundamentals (15 points)",
+  "cat-security": {
+    term: "Security (20%)",
     group: "Our method",
-    means: "What the project does and whether people actually use it.",
-    does: "We look at the problem it solves, real usage, fees earned and competition.",
-    matters: "A token with no real use depends on hype alone."
+    means: "Whether the coin's code is safe and has stood up to attack.",
+    does: "Whether the code is open to inspect, whether it has been hacked, whether it has been audited, and whether the project pays people who find bugs.",
+    matters: "One serious hack can wipe out value whatever else is true."
   },
   "cat-tokenomics": {
-    term: "Tokenomics (15 points)",
+    term: "Coin supply (20%)",
     group: "Our method",
-    means: "How the token's supply works: how many exist, who holds them and when more are released.",
-    does: "We check supply caps, inflation, token unlocks and how fairly tokens were first shared out.",
+    means: "How the coin's supply works: how many exist, who holds them and when more are released.",
+    does: "How many coins exist, who holds them, when more are released, and where insiders' coins actually go. Our wallet tracing counts here: if insiders are quietly selling, this score goes down, however good the plan on paper looks.",
     matters: "Supply rules decide how much new selling can come later."
   },
-  "cat-onchain": {
-    term: "On-chain activity (15 points)",
+  "cat-technology": {
+    term: "Technology (15%)",
     group: "Our method",
-    means: "What the blockchain data shows about how a coin is used and held.",
-    does: "We study active wallets, transaction trends, whale moves and exchange flows.",
-    matters: "On-chain data shows what people do, not just what they say."
+    means: "How well the network itself works and how it is run.",
+    does: "How fast transactions go through and become final, how healthy the code is, whether more than one independent version of the software runs the network, how it has held up under attack, and how upgrades are made.",
+    matters: "A network that is slow, fragile or controlled by one group is a weaker base for everything built on it."
+  },
+  "cat-liquidity": {
+    term: "Ease of trading (15%)",
+    group: "Our method",
+    means: "How easily the coin can be bought and sold.",
+    does: "How easy it is to buy and sell the coin around the world, and how much you could sell at a realistic size without moving the price.",
+    matters: "Thin markets mean sharper price swings and a harder exit."
+  },
+  "cat-moat": {
+    term: "Edge over rivals (7.5%)",
+    group: "Our method",
+    means: "What protects the project from being replaced by a competitor.",
+    does: "What stops a rival from taking the project's place: defenses that have been tested against real competitors and held, and network effects.",
+    matters: "A project with no defenses can lose its place quickly, however good it is today."
   },
   "cat-team-governance": {
-    term: "Team and governance (10 points)",
+    term: "Team and governance (7.5%)",
     group: "Our method",
-    means: "Who runs the project and how decisions are made.",
-    does: "We check the team's track record, developer activity, who holds control keys and how voting works.",
+    means: "Who runs the project, how decisions are made and its legal standing.",
+    does: "Who makes the decisions, whether holders get a vote, whether the team is public, any links to scams, and the project's legal standing.",
     matters: "A capable, accountable team is less likely to abandon or misuse a project."
   },
-  "cat-market-structure": {
-    term: "Market structure (15 points)",
+  "cat-adoption": {
+    term: "Use (7.5%)",
     group: "Our method",
-    means: "Where and how the coin trades.",
-    does: "We look at liquidity depth, which exchanges list it, trading volume and holder concentration.",
-    matters: "Good market structure means fairer prices and fewer sudden swings from single trades."
+    means: "Whether real people and businesses actually use the project.",
+    does: "Real use by real people and businesses, not headline transaction counts that can be inflated.",
+    matters: "A token with no real use depends on hype alone."
   },
-  "cat-risk-controls": {
-    term: "Risk controls (10 points)",
+  "cat-value-accrual": {
+    term: "What holders get (7.5%)",
     group: "Our method",
-    means: "How well the project guards against hacks, failures and abuse.",
-    does: "We check security audits, past incidents, admin key risks and red flags from our scam screening.",
-    matters: "One serious failure can wipe out value regardless of everything else."
+    means: "Whether the money the project earns reaches the people who hold the coin.",
+    does: "Whether the money the project earns reaches the people who hold the coin. We score what happens today, not what is promised. It is the one area scored from 0, on fixed steps set out on How we rate.",
+    matters: "A project can succeed while its coin's holders get nothing from it."
   },
   "verdict": {
     term: "Verdict",
     group: "Our method",
-    means: "A short label that sums up a report's score: Deploy Investment, Conditional Hold, Watch List or Avoid.",
-    does: "It turns the 80-point score into one of four bands, so findings are easy to compare.",
-    matters: "It summarizes what the evidence shows. It is research, not a personal recommendation to buy or sell.",
+    means: "The rating a report ends in: Deploy, Conditional Hold, Watch List or Avoid.",
+    does: "It turns the overall score, out of 10, into one of four ratings, so findings are easy to compare.",
+    matters: "A rating describes what our research found. It is not a recommendation to buy, sell or hold, and it is not a prediction of the price.",
     learnMore: { video: "read-report" }
   },
-  "verdict-deploy-investment": {
-    term: "Deploy Investment (64 to 80)",
+  "verdict-deploy": {
+    term: "Deploy (7.0 and above)",
     group: "Our method",
-    means: "Our highest band: the evidence across all six categories is strong.",
-    does: "Marks coins where our research found the fewest weaknesses.",
-    matters: "Even the strongest scores carry crypto's normal risks. It describes our findings, not what you should do."
+    means: "The strongest evidence across the eight areas, with the fewest weaknesses."
   },
   "verdict-conditional-hold": {
-    term: "Conditional Hold (52 to 63)",
+    term: "Conditional Hold (5.5 to under 7.0)",
     group: "Our method",
-    means: "A solid score with specific conditions or weak spots to keep an eye on.",
-    does: "The report names the conditions that would move the score up or down.",
-    matters: "It flags that the picture is mixed and worth checking again at the next update."
+    means: "A solid picture with named weak spots. The report says what would move the score up or down."
   },
   "verdict-watch-list": {
-    term: "Watch List (40 to 51)",
+    term: "Watch List (4.0 to under 5.5)",
     group: "Our method",
-    means: "Real concerns sit alongside some strengths.",
-    does: "Marks coins we keep tracking because the evidence could change in either direction.",
-    matters: "It signals more open questions than answers at the time of the report."
+    means: "Real concerns alongside some strengths. The evidence could change in either direction."
   },
   "verdict-avoid": {
-    term: "Avoid (below 40)",
+    term: "Avoid (below 4.0)",
     group: "Our method",
-    means: "Our lowest band: serious weaknesses or red flags outweigh the strengths.",
-    does: "Marks coins where the evidence raised major concerns, often from scam screening.",
-    matters: "It describes high risk found by the research. It is not a prediction of the price."
+    means: "Serious weaknesses or red flags outweigh the strengths."
+  },
+  "risk-tier": {
+    term: "Risk tier",
+    group: "Our method",
+    means: "A separate label for how badly things could go wrong: Low, Moderate, Moderate-High, High or Speculative.",
+    does: "The risk tier is separate from the rating. It is one of five, and the report says what drove it.",
+    matters: "Speculative is not a step above High: it says the thing that matters most could not be measured."
+  },
+  "outlook": {
+    term: "Outlook",
+    group: "Our method",
+    means: "Which way the evidence is moving: Improving, Stable or Deteriorating.",
+    does: "It sits beside the rating, so a report can show direction without moving the score."
   },
   "on-chain-forensics": {
     term: "On-chain forensics",
@@ -318,9 +340,9 @@ window.CA_LEARN_EXPLAINERS = {
     matters: "This is where hidden selling or insider risk usually shows up."
   },
   "stage-scoring": {
-    term: "Scoring (80-point framework)",
+    term: "Scoring (eight areas)",
     group: "Report stages",
-    means: "The token is scored across our six weighted categories.",
+    means: "The token is scored from 1 to 10 in each of our eight weighted areas.",
     does: "Each score is backed by evidence and checked against our scoring guide.",
     matters: "The same framework for every token keeps reports comparable."
   },

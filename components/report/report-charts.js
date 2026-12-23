@@ -21,6 +21,10 @@
  *   groups   a few measures, each on its own scale, against earlier windows
  *   gauge    one share against the lines that score it
  *   stacks   how a whole splits, on a shared scale or each row as its whole
+ * Report Format 2.0 (research Framework v6, work package 8c) adds eight:
+ *   price_with_causes, cause_ranking, flags_scorecard, score_breakdown,
+ *   price_level_ladder, what_holders_get, timeline and how_it_works
+ *   (see "Report Format 2.0" below).
  * Every value is the data's own: this file sums, averages and formats, and
  * never fills a missing day. Columns start at zero; one axis only.
  *
@@ -233,7 +237,7 @@
     };
     if (compare) line(compare, "rd-cc__cmp");
     if (avg) line(avg, "rd-cc__avg");
-    let lastLabel = -1e9;
+    let lastLabel = -1e9, lastEnd = -1e9;
     (events || []).forEach((e) => {
       const i = periods.findIndex((p) => p.start <= e.date && p.end >= e.date);
       if (i < 0) return;
@@ -243,7 +247,15 @@
         const t = svg("text", { class: "rd-cc__evlabel", x: x + 3, y: padT + ih - 6 });
         t.textContent = e.label;
         s.append(t);
-        lastLabel = x;
+        // A name that would run past the edge goes left of its line; one that
+        // would meet the name before it, or the scale, is left out (the
+        // tooltip has it).
+        // (the drawing isn't on the page yet, so its width is estimated)
+        const w = e.label.length * 5.8;
+        const left = x + 3 + w > W - 2;
+        if (left) t.setAttribute("x", x - 3 - w);
+        if ((left ? x - 3 - w : x + 3) < Math.max(lastEnd + 6, padL + 2)) { t.remove(); return; }
+        lastLabel = x; lastEnd = left ? x : x + 3 + w;
       }
     });
     const days = span(periods[0].start, periods[n - 1].end);
@@ -287,7 +299,7 @@
       if (compare && compare[i] != null) rows.push(["A year earlier", fmtU(compare[i], unit) + (p.value != null ? " (" + signed(pct(p.value, compare[i])) + ")" : "")]);
       if (p.note) rows.push(["", p.note]);
       (marks || []).forEach((m) => { if (p.start <= m.to && p.end >= m.from) rows.push(["", m.label + ", " + dayShort(m.from) + " to " + dayName(m.to)]); });
-      (events || []).forEach((e) => { if (p.start <= e.date && p.end >= e.date) rows.push(["Upgrade", e.label + ", " + dayName(e.date)]); });
+      (events || []).forEach((e) => { if (p.start <= e.date && p.end >= e.date) rows.push(["Event", e.label + ", " + dayName(e.date)]); });
       (bands || []).forEach((b) => { if (p.start <= b.to && p.end >= b.from) { rows.push(["Phase", b.name]); if (b.driver) rows.push(["", b.driver]); } });
       tip.textContent = "";
       rows.forEach(([k, v, c], j) => tip.append(el("p", { cls: j === 0 ? "rd-cc__tiphead" : k ? "" : "rd-cc__tipnote" },
@@ -410,7 +422,7 @@
       rangeSeg.append(choices("Timeframe", RANGES.filter(([v]) => allowed.includes(v)), st.range, (v) => { st.range = v; draw(); }));
     }
     const avgTog = avgBy ? toggle("7-day average", st.avg, (on) => { st.avg = on; draw(); }) : null;
-    const evTog = d.events && d.events.length ? toggle("Upgrades", st.events, (on) => { st.events = on; draw(); }) : null;
+    const evTog = d.events && d.events.length ? toggle("Events", st.events, (on) => { st.events = on; draw(); }) : null;
     const markTogs = (d.marks || []).map((m, k) => toggle(m.short || m.label, true, (on) => { st.marks[k] = on; draw(); }));
     const cmpTog = toggle("A year earlier", st.cmp, (on) => { st.cmp = on; draw(); });
     controls.append(
@@ -525,7 +537,9 @@
         const glines = (d.lines || []).filter((l) => l.group == null || l.group === gi);
         const cur = g.bars[0].value;
         const marked = g.bars.some((b) => b.highlight);
-        const sec = el("div", { cls: "rd-cc__group" }, el("p", { cls: "rd-cc__glab", text: g.label }));
+        // long names go above their bars on a phone
+        const long = g.bars.some((b) => String(b.label).length > 14);
+        const sec = el("div", { cls: "rd-cc__group" + (long ? " rd-cc__group--long" : "") }, el("p", { cls: "rd-cc__glab", text: g.label }));
         g.bars.forEach((b, k) => {
           const ch = d.changes && k ? ` (now ${signed(pct(cur, b.value))})` : "";
           const desc = `${g.label}, ${b.label}${b.when ? " (" + b.when + ")" : ""}: ${fmtUnit(b.value, g.unit)}${ch}`;
@@ -598,19 +612,27 @@
     const shared = d.scale === "shared";
     // Shared scale: a part keeps its colour in every row (one legend). Row
     // scale: each row is its own whole, so each row has its own key.
-    const slot = (key, r) => shared ? (keys.indexOf(key) % 3) + 1 : r.parts.findIndex((p) => p.key === key) % 3 + 1;
+    const slot = (key, r) => shared ? (keys.indexOf(key) % 4) + 1 : r.parts.findIndex((p) => p.key === key) % 4 + 1;
     const rowTotal = (r) => r.total != null ? r.total : r.parts.reduce((a, b) => a + b.value, 0);
-    const UNITS = { eth: { label: "ETH", fmt: (x) => full(x) + " ETH" }, pct: { label: "% of " + (d.total_label || "the total"), fmt: (x) => full(x / d.total * 100, 2) + "%" } };
-    const units = (d.units || []).filter((k) => UNITS[k]);
-    const st = { unit: units[0] || "eth" };
+    // Shared scale: the units the data names ("eth", "link", "usd", "pct"), the
+    // first one shown. "pct" is a share of `total`, or, with no total, the
+    // figures are percentages already (ZRO's allocation, 2026-12-22).
+    const unitOf = (k) => k === "pct" ? { label: "% of " + (d.total_label || "the total"), fmt: (x) => full(d.total ? x / d.total * 100 : x, 2) + "%" }
+      : k === "usd" ? { label: "US dollars", fmt: (x) => fmtUnit(x, "usd") }
+      : k ? { label: k.toUpperCase(), fmt: (x) => full(x) + " " + k.toUpperCase() } : { label: "Amount", fmt: (x) => full(x) };
+    const units = d.units && d.units.length ? d.units : [""];
+    const UNITS = Object.fromEntries(units.map((k) => [k, unitOf(k)]));
+    const amount = units.find((k) => k !== "pct");
+    const st = { unit: units[0] };
     const { controls, plot, sub, tableHost } = chrome(card);
     const names = new Map();
     d.rows.forEach((r) => r.parts.forEach((p) => names.set(p.key, p.label)));
     if (shared) controls.before(legend(keys.map((k) => [slot(k), names.get(k)])));
     if (units.length > 1) controls.append(choices("Show amounts in", units.map((k) => [k, UNITS[k].label]), st.unit, (v) => { st.unit = v; draw(); }));
     const detail = el("p", { cls: "rd-cc__detail", "aria-live": "polite" });
+    const fmtRow = (x, r) => full(x, d.dp) + (r.unit === "%" ? "%" : " " + r.unit);
     function fmtPart(p, r) {
-      if (!shared) return `${full(p.value, d.dp)} ${r.unit} (${full(p.value / rowTotal(r) * 100, 1)}%)`;
+      if (!shared) return r.unit === "%" ? full(p.value, d.dp) + "%" : `${full(p.value, d.dp)} ${r.unit} (${full(p.value / rowTotal(r) * 100, 1)}%)`;
       return UNITS[st.unit].fmt(p.value);
     }
     function draw() {
@@ -629,7 +651,7 @@
           bar.append(seg);
         });
         box.append(el("div", { cls: "rd-cc__srow" }, [
-          el("p", { cls: "rd-cc__slab" }, [el("strong", { text: r.label }), document.createTextNode(" " + (shared ? UNITS[st.unit].fmt(tot) : full(tot, d.dp) + " " + r.unit))]),
+          el("p", { cls: "rd-cc__slab" }, [el("strong", { text: r.label }), document.createTextNode(" " + (shared ? UNITS[st.unit].fmt(tot) : fmtRow(tot, r)))]),
           bar,
           el("ul", { cls: "rd-cc__sparts" }, r.parts.map((p) => el("li", {}, [el("span", { cls: "rd-cc__sw rd-cc__c" + slot(p.key, r), "aria-hidden": "true" }), document.createTextNode(`${p.label}: ${fmtPart(p, r)}`)])))
         ]));
@@ -637,9 +659,14 @@
       box.append(detail);
       plot.append(box);
       sub.textContent = shared ? `On one scale, in ${UNITS[st.unit].label}` : "Each bar is its own whole";
-      setTable(tableHost, "The split", ["", "Part", shared ? UNITS.eth.label : "Amount", shared ? "% of " + (d.total_label || "total") : "% of the bar"],
-        d.rows.flatMap((r) => { const tot = rowTotal(r); return r.parts.map((p) =>
-          [r.label, p.label, shared ? full(p.value) : full(p.value) + " " + r.unit, full((shared ? p.value / d.total : p.value / tot) * 100, 2) + "%"]); }));
+      const given = shared && amount == null;                      // the figures are the percentages
+      const share = shared && !d.total ? null : (p, tot) => full(p.value / (shared ? d.total : tot) * 100, 2) + "%";
+      const cols = [];                                              // [heading, cell(part, row, row total)]
+      if (!given) cols.push([shared ? UNITS[amount].label : "Amount", (p, r) => shared ? (amount === "usd" ? UNITS.usd.fmt(p.value) : full(p.value)) : fmtRow(p.value, r)]);
+      if (given && !d.total) cols.push([UNITS.pct.label, (p) => UNITS.pct.fmt(p.value)]);
+      if (share && (shared || d.rows.some((r) => r.unit !== "%"))) cols.push([shared ? "% of " + (d.total_label || "total") : "% of the bar", (p, r, tot) => share(p, tot)]);
+      setTable(tableHost, "The split", ["", "Part", ...cols.map((c) => c[0])],
+        d.rows.flatMap((r) => { const tot = rowTotal(r); return r.parts.map((p) => [r.label, p.label, ...cols.map((c) => c[1](p, r, tot))]); }));
     }
     return draw;
   }
@@ -743,6 +770,270 @@
     return draw;
   }
 
+  /* ==== Report Format 2.0 (research Framework v6, work package 8c) =========
+   * Eight shapes for the v6 brief, summary and full report (the research
+   * repository's chart_kinds.json, version 2). Colour follows the data's own
+   * "meaning": green for good, red for bad, the chart's colour for neutral
+   * (CHARTS-PLAN.md rule 7); a cause's direction (up green, down red) and a
+   * flag's side likewise, as the research drafts draw them. Colour is never
+   * the only carrier: every coloured part says the same in words. Nothing is
+   * drawn as a zone, a band between two prices or an arrow to a target
+   * (rule 10). Every chart has its table under View data.
+   * ====================================================================== */
+  const TONE = { good: "rd-cc__good", bad: "rd-cc__bad", neutral: "rd-cc__c1" };
+  const tone = (m) => TONE[m] || TONE.neutral;
+  const DIR = { up: ["good", "pushed the price up"], down: ["bad", "pushed the price down"] };
+  const dirTone = (dir) => tone((DIR[dir] || [])[0]);
+  const dirWords = (dir) => (DIR[dir] || [, "moved the price"])[1];
+  const STRENGTH = { main: ["Main cause", 1], contributing: ["Contributing cause", 2 / 3], minor: ["Minor cause", 1 / 3] };
+  const strengthWords = (s) => (STRENGTH[s] || [s || ""])[0];
+  const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+  // A price in dollars keeps its cents ($18.50); anything else as fmtUnit.
+  const money = (x, unit) => unit === "usd" && Math.abs(x) < 1e5
+    ? "$" + Number(x).toLocaleString("en-US", { minimumFractionDigits: Math.abs(x) < 1 ? 4 : 2, maximumFractionDigits: Math.abs(x) < 1 ? 6 : 2 }) : fmtUnit(x, unit);
+  // Round axis steps (1, 2, 2.5 or 5 times a power of ten).
+  const niceStep = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v))); return [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= v); };
+
+  /* ---- kind "price_with_causes": price, a numbered marker per dated cause */
+  function priceWithCausesChart(card, d) {
+    const { plot, sub, tableHost } = chrome(card);
+    const n = d.values.length, dates = Array.from({ length: n }, (_, i) => add(d.start, i));
+    const causes = [...d.causes].sort((a, b) => a.no - b.no);
+    const dated = causes.filter((c) => c.date && c.date >= d.start && c.date <= dates[n - 1]);
+    const undated = causes.filter((c) => !dated.includes(c));
+    const near = (i) => { for (let k = 0; k < n; k++) for (const j of [i - k, i + k]) if (j >= 0 && j < n && d.values[j] != null) return j; return -1; };
+    return () => {
+      plot.textContent = "";
+      const vs = d.values.filter((v) => v != null);
+      let lo = Math.min(...vs), hi = Math.max(...vs);
+      const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.05 || 1;
+      const step = niceStep((hi - lo + 2 * pad) / 4);
+      lo = Math.max(0, Math.floor((lo - pad) / step) * step); hi = Math.ceil((hi + pad) / step) * step;
+      const ticks = Math.round((hi - lo) / step);
+      const big = plot.classList.contains("rd-cc__plot--big");
+      const W = Math.max(280, plot.clientWidth || 600), H = big ? Math.max(320, Math.round(window.innerHeight * 0.5)) : (W < 520 ? 220 : 260);
+      const padL = 52, padR = 16, padT = 22, padB = 26, iw = W - padL - padR, ih = H - padT - padB;
+      const X = (i) => padL + (n > 1 ? i / (n - 1) : 0.5) * iw, Y = (v) => padT + ih - (v - lo) / (hi - lo) * ih;
+      const s = svg("svg", { class: "rd-cc__svg", viewBox: `0 0 ${W} ${H}`, width: W, height: H, "aria-hidden": "true", focusable: "false" });
+      for (let k = 0; k <= ticks; k++) {
+        const v = lo + step * k, y = Y(v);
+        s.append(svg("line", { class: "rd-cc__grid", x1: padL, x2: padL + iw, y1: y, y2: y }));
+        const t = svg("text", { class: "rd-cc__ylab", x: padL - 6, y: y + 4 }); t.textContent = axisU(v, d.unit); s.append(t);
+      }
+      let path = "", pen = false;
+      d.values.forEach((v, i) => { if (v == null) { pen = false; return; } path += `${pen ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; pen = true; });
+      s.append(svg("path", { class: "rd-cc__iline rd-cc__c1", d: path }));
+      const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 90))));
+      for (let i = 0; i < n; i += every) { const t = svg("text", { class: "rd-cc__xlab", x: X(i), y: H - 8 }); t.textContent = dayShort(dates[i]); s.append(t); }
+      dated.forEach((c) => {
+        const i = near(span(d.start, c.date) - 1);
+        if (i < 0) return;
+        const g = svg("g", { class: "rd-cc__pin " + dirTone(c.direction) });
+        g.append(svg("line", { class: "rd-cc__pinstem", x1: X(i), x2: X(i), y1: Y(d.values[i]), y2: padT + ih }));
+        g.append(svg("circle", { cx: X(i), cy: Y(d.values[i]), r: 9 }));
+        const t = svg("text", { class: "rd-cc__pinno", x: X(i), y: Y(d.values[i]) + 4 }); t.textContent = c.no; g.append(t);
+        s.append(g);
+      });
+      const cursor = svg("line", { class: "rd-cc__ev", x1: 0, x2: 0, y1: padT, y2: padT + ih, visibility: "hidden" });
+      s.append(cursor);
+      plot.append(s);
+      const tip = el("div", { cls: "rd-cc__tip", hidden: true }), live = el("p", { cls: "rd-cc__live", "aria-live": "polite" });
+      plot.append(tip, live);
+      plot.tabIndex = 0; plot.setAttribute("role", "application"); plot.setAttribute("aria-roledescription", "chart");
+      plot.setAttribute("aria-label", `${d.measure || "Price"}, ${dayName(d.start)} to ${dayName(dates[n - 1])}, with ${dated.length} numbered cause${dated.length === 1 ? "" : "s"}. Use the left and right arrow keys to read each day.`);
+      let at = -1;
+      const show = (i, say) => {
+        if (i < 0 || i >= n) return; at = i;
+        cursor.setAttribute("x1", X(i)); cursor.setAttribute("x2", X(i)); cursor.setAttribute("visibility", "visible");
+        const v = d.values[i], here = dated.filter((c) => c.date === dates[i]);
+        tip.textContent = "";
+        tip.append(el("p", { cls: "rd-cc__tiphead", text: dayName(dates[i]) }), el("p", {}, [el("span", { text: d.measure || "Price" }), el("strong", { text: v == null ? "No data" : money(v, d.unit) })]));
+        here.forEach((c) => tip.append(el("span", { cls: "rd-cc__tipnote", text: `${c.no}. ${c.label}` })));
+        tip.hidden = false;
+        const tw = tip.offsetWidth || 220; tip.style.left = Math.max(0, Math.min(W - tw, X(i) - tw / 2)) + "px";
+        if (say) live.textContent = `${dayName(dates[i])}. ${v == null ? "No data" : money(v, d.unit)}` + here.map((c) => `. Cause ${c.no}: ${c.label}`).join("");
+      };
+      const hide = () => { tip.hidden = true; cursor.setAttribute("visibility", "hidden"); };
+      const idx = (ev) => { const r = s.getBoundingClientRect(); return Math.round(((ev.clientX - r.left) * (W / r.width) - padL) / (iw / Math.max(1, n - 1))); };
+      plot.onpointermove = (ev) => show(idx(ev), false);
+      plot.onpointerdown = (ev) => show(idx(ev), false);
+      plot.onpointerleave = (ev) => { if (ev.pointerType === "mouse") hide(); };
+      plot.onkeydown = (ev) => {
+        const k = ev.key; if (!["ArrowLeft", "ArrowRight", "Home", "End", "Escape"].includes(k)) return;
+        ev.preventDefault(); if (k === "Escape") return hide();
+        show(k === "Home" ? 0 : k === "End" ? n - 1 : Math.max(0, Math.min(n - 1, (at < 0 ? n : at) + (k === "ArrowLeft" ? -1 : 1))), true);
+      };
+      plot.onblur = hide;
+      const item = (c) => el("li", { cls: "rd-cc__cause" }, [
+        el("span", { cls: "rd-cc__causeno " + dirTone(c.direction), text: String(c.no) }),
+        el("span", {}, [el("strong", { text: c.label }), document.createTextNode(` ${strengthWords(c.strength).toLowerCase()}, ${dirWords(c.direction)}` + (c.date ? `, ${dayName(c.date)}` : c.timeframe ? `, ${c.timeframe}` : ""))])]);
+      plot.append(el("ol", { cls: "rd-cc__causes", "aria-label": "Causes" }, dated.map(item)));
+      if (undated.length) plot.append(el("p", { cls: "rd-cc__lnote", text: "Not tied to one day:" }), el("ol", { cls: "rd-cc__causes" }, undated.map(item)));
+      sub.textContent = `${d.measure || "Price"}, ${dayName(d.start)} to ${dayName(dates[n - 1])}. Numbers mark the causes below; green pushed the price up, red pushed it down.`;
+      tableHost.textContent = "";
+      tableHost.append(dataTable("The causes", ["No.", "Cause", "Strength", "Direction", "When"],
+        causes.map((c) => [String(c.no), c.label, strengthWords(c.strength), cap(dirWords(c.direction)), c.date ? dayName(c.date) : c.timeframe || "Not tied to one day"])));
+      tableHost.append(dataTable(d.measure || "Price", ["Day", d.measure || "Price"], dates.map((x, i) => [dayName(x), d.values[i] == null ? "" : money(d.values[i], d.unit)])));
+    };
+  }
+
+  /* ---- kind "cause_ranking": the causes as bars, the main one longest ---- */
+  function causeRankingChart(card, d) {
+    const { plot, sub, tableHost } = chrome(card);
+    return () => {
+      plot.textContent = "";
+      const box = el("div", { cls: "rd-cc__q rd-cc__q--nolines rd-cc__rank" });
+      d.causes.forEach((c) => {
+        const desc = `${c.rank}. ${c.label}: ${strengthWords(c.strength).toLowerCase()}, ${dirWords(c.direction)}` + (c.timeframe ? `, ${c.timeframe}` : "");
+        box.append(el("div", { cls: "rd-cc__qrow", tabindex: "0", role: "img", "aria-label": desc, title: desc }, [
+          el("span", { cls: "rd-cc__qlab", text: `${c.rank}. ${c.label}` }),
+          el("span", { cls: "rd-cc__qtrack" }, el("span", { cls: "rd-cc__qbar " + dirTone(c.direction), style: "width:" + ((STRENGTH[c.strength] || [, 1 / 3])[1] * 100).toFixed(1) + "%" })),
+          el("span", { cls: "rd-cc__qval", text: `${strengthWords(c.strength)}, ${c.direction === "up" ? "up" : c.direction === "down" ? "down" : ""}` })
+        ]));
+      });
+      plot.append(box);
+      sub.textContent = "What moved the price, main cause first. Bar length is the cause's weight, not a measured amount; green pushed the price up, red pushed it down.";
+      setTable(tableHost, "What moved the price", ["Rank", "Cause", "Strength", "Direction", "Timeframe"],
+        d.causes.map((c) => [String(c.rank), c.label, strengthWords(c.strength), cap(dirWords(c.direction)), c.timeframe || ""]));
+    };
+  }
+
+  /* ---- kind "flags_scorecard": green and red flags side by side ---------- */
+  function flagsScorecardChart(card, d) {
+    const { plot, sub, tableHost } = chrome(card);
+    const SIDES = [["going_right", "What's going right", "good"], ["could_go_wrong", "What could go wrong", "bad"]];
+    return () => {
+      plot.textContent = "";
+      plot.append(el("div", { cls: "rd-cc__flags" }, SIDES.map(([k, title, m]) => el("section", { cls: "rd-cc__flagside rd-cc__flagside--" + m }, [
+        el("h4", { cls: "rd-cc__flaghead " + tone(m), text: title }),
+        (d[k] || []).length ? el("ul", { cls: "rd-cc__flaglist" }, d[k].map((f) => el("li", {}, [
+          el("strong", { text: f.label }), f.strength ? el("span", { cls: "rd-cc__flagtag", text: cap(f.strength) }) : null,
+          f.evidence ? el("p", { text: f.evidence }) : null]))) : el("p", { cls: "rd-cc__lnote", text: "None found." })]))));
+      sub.textContent = "Green flags and red flags, strongest first";
+      setTable(tableHost, "Flags", ["Side", "Flag", "Strength", "Evidence"],
+        SIDES.flatMap(([k, title]) => (d[k] || []).map((f) => [title, f.label, cap(f.strength || ""), f.evidence || ""])));
+    };
+  }
+
+  /* ---- kind "score_breakdown": the eight scores and the overall one ------ */
+  function scoreBreakdownChart(card, d) {
+    const { plot, sub, tableHost } = chrome(card);
+    const of = (v) => `${full(v, 2)} of ${full(d.max)}`;
+    return () => {
+      plot.textContent = "";
+      const at = (v) => (Math.max(0, Math.min(v, d.max)) / d.max * 100).toFixed(2) + "%";
+      const box = el("div", { cls: "rd-cc__q rd-cc__q--nolines rd-cc__scores" });
+      d.scores.forEach((s) => {
+        const desc = `${s.label}: ${of(s.value)}` + (s.weight != null ? `, weight ${full(s.weight, 2)}%` : "") + (s.line ? `. ${s.line}` : "");
+        box.append(el("div", { cls: "rd-cc__qrow", tabindex: "0", role: "img", "aria-label": desc, title: desc }, [
+          el("span", { cls: "rd-cc__qlab" }, [document.createTextNode(s.label), s.weight != null ? el("span", { cls: "rd-cc__qw", text: ` ${full(s.weight, 2)}%` }) : null]),
+          el("span", { cls: "rd-cc__qtrack" }, el("span", { cls: "rd-cc__qbar " + tone(s.meaning), style: "width:" + at(s.value) })),
+          el("span", { cls: "rd-cc__qval", text: of(s.value) })
+        ]));
+      });
+      const bands = (d.bands || []).filter((b) => b.from > 0 && b.from < d.max).sort((a, b) => a.from - b.from);
+      const track = el("span", { cls: "rd-cc__qtrack" }, el("span", { cls: "rd-cc__qbar rd-cc__c1", style: "width:" + at(d.score) }));
+      bands.forEach((b) => track.append(el("span", { cls: "rd-cc__tline", style: "left:" + at(b.from), "aria-hidden": "true" })));
+      const desc = `Overall: ${of(d.score)}, ${d.decision}` + (d.risk_tier ? `, risk ${d.risk_tier}` : "");
+      box.append(el("div", { cls: "rd-cc__qrow rd-cc__overall", tabindex: "0", role: "img", "aria-label": desc, title: desc }, [
+        el("span", { cls: "rd-cc__qlab", text: "Overall" }), track, el("span", { cls: "rd-cc__qval", text: of(d.score) })]));
+      plot.append(box);
+      plot.append(el("p", { cls: "rd-cc__lnote", text: `Overall ${of(d.score)}: ${d.decision}` + (d.risk_tier ? `, risk tier ${d.risk_tier}` : "") +
+        (bands.length ? `. Dashed lines on the overall bar: ${bands.map((b) => `${b.label} from ${full(b.from, 2)}`).join("; ")}.` : ".") }));
+      sub.textContent = `Each category scored from 0 to ${full(d.max)}, with its weight in the overall score`;
+      setTable(tableHost, "Scores", ["Category", "Weight", "Score"],
+        d.scores.map((s) => [s.label, s.weight != null ? full(s.weight, 2) + "%" : "", of(s.value)]).concat([["Overall", "", `${of(d.score)}, ${d.decision}`]]));
+    };
+  }
+
+  /* ---- kind "price_level_ladder": the levels around today's price ------- */
+  function priceLevelLadderChart(card, d) {
+    const { plot, sub, tableHost } = chrome(card);
+    const KIND = { support: "Support", resistance: "Resistance", reference: "Reference" };
+    const away = (p) => { const x = pct(p, d.now); return !isFinite(x) || Math.abs(x) < 0.005 ? "at today's price" : `${Math.abs(x).toFixed(2)}% ${x > 0 ? "above" : "below"} today`; };
+    return () => {
+      plot.textContent = "";
+      const rows = d.levels.map((l) => ({ ...l, today: false })).concat([{ price: d.now, today: true }]).sort((a, b) => b.price - a.price || (a.today ? 1 : -1));
+      plot.append(el("ol", { cls: "rd-cc__ladder", "aria-label": "Price levels, highest first" }, rows.map((r) => r.today
+        ? el("li", { cls: "rd-cc__rung rd-cc__rung--now" }, [el("span", { cls: "rd-cc__rungdot rd-cc__c1", "aria-hidden": "true" }),
+            el("span", { cls: "rd-cc__rungp", text: money(r.price, d.unit) }), el("span", {}, el("strong", { text: "Today" + (d.now_date ? `, ${dayName(d.now_date)}` : "") }))])
+        : el("li", { cls: "rd-cc__rung" }, [el("span", { cls: "rd-cc__rungdot", "aria-hidden": "true" }),
+            el("span", { cls: "rd-cc__rungp", text: money(r.price, d.unit) }),
+            el("span", {}, [el("strong", { text: r.label }), el("span", { cls: "rd-cc__flagtag", text: `${KIND[r.kind] || cap(r.kind || "")}, ${away(r.price)}` }),
+              r.tells ? el("p", { text: r.tells }) : null])]))));
+      sub.textContent = "The prices we're watching, highest first, with what reaching each would tell us. These are levels to watch, not advice to buy or sell.";
+      setTable(tableHost, "Price levels", ["Price", "Level", "Kind", "From today", "What it would tell us"],
+        rows.map((r) => r.today ? [money(r.price, d.unit), "Today", "", "", ""] : [money(r.price, d.unit), r.label, KIND[r.kind] || cap(r.kind || ""), away(r.price), r.tells || ""]));
+    };
+  }
+
+  /* ---- kind "what_holders_get": one tile per way a holder could gain ----- */
+  function whatHoldersGetChart(card, d) {
+    const { plot, sub, tableHost } = chrome(card);
+    return () => {
+      plot.textContent = "";
+      // A benefit that applies is good news (green); "the price only" is not a
+      // benefit, so it stays neutral whichever way it is answered.
+      const good = (t) => t.applies && t.key !== "price_only";
+      plot.append(el("ul", { cls: "rd-cc__tiles" }, d.tiles.map((t) => el("li", { cls: "rd-cc__tile" + (good(t) ? " rd-cc__tile--yes" : "") }, [
+        el("span", { cls: "rd-cc__tilelab", text: t.label }),
+        el("strong", { cls: "rd-cc__tileans" + (good(t) ? " rd-cc__good" : ""), text: t.applies ? "Yes" : "No" }),
+        t.note ? el("span", { cls: "rd-cc__tilenote", text: t.note }) : null]))));
+      sub.textContent = "Each way a holder could gain, and whether this token gives it";
+      setTable(tableHost, "What holders get", ["", "Holders get it", "Note"], d.tiles.map((t) => [t.label, t.applies ? "Yes" : "No", t.note || ""]));
+    };
+  }
+
+  /* ---- kind "timeline": the month's dated items in two lanes ------------- */
+  function timelineChart(card, d) {
+    const { plot, sub, tableHost } = chrome(card);
+    const LANES = [["project", "From the project"], ["news", "In the news"]];
+    const MARK = { good: ["+", "good for the project"], bad: ["−", "bad for the project"] };
+    const when = (it) => (it.date ? dayShort(it.date) : "Undated");
+    const order = (a, b) => (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : 0;
+    return () => {
+      plot.textContent = "";
+      plot.append(el("div", { cls: "rd-cc__lanes" }, LANES.map(([k, title]) => {
+        const items = d.items.filter((it) => it.lane === k).sort(order);
+        return el("section", { cls: "rd-cc__lane" }, [el("h4", { cls: "rd-cc__lanehead", text: title }),
+          items.length ? el("ol", { cls: "rd-cc__tl" }, items.map((it) => el("li", {}, [
+            el("span", { cls: "rd-cc__tlwhen", text: when(it) }),
+            el("span", {}, [MARK[it.meaning] ? el("span", { cls: "rd-cc__tlmark " + tone(it.meaning), title: MARK[it.meaning][1] }, [
+              el("span", { "aria-hidden": "true", text: MARK[it.meaning][0] }), el("span", { cls: "rd-cc__live", text: MARK[it.meaning][1] + ": " })]) : null,
+              document.createTextNode(it.label)])]))) : el("p", { cls: "rd-cc__lnote", text: "Nothing this month." })]);
+      })));
+      if (d.items.some((it) => MARK[it.meaning])) plot.append(el("p", { cls: "rd-cc__lnote", text: "+ good for the project; − bad for the project." }));
+      sub.textContent = (d.from && d.to ? `${dayName(d.from)} to ${dayName(d.to)}` : "This month") + ", from the project and in the news";
+      setTable(tableHost, "What happened", ["Date", "From", "What happened", "For the project"],
+        [...d.items].sort(order).map((it) => [it.date ? dayName(it.date) : "Undated", it.lane === "news" ? "In the news" : "From the project", it.label, MARK[it.meaning] ? cap(MARK[it.meaning][1].replace(" for the project", "")) : ""]));
+    };
+  }
+
+  /* ---- kind "how_it_works": boxes and the arrows between them ------------ */
+  function howItWorksChart(card, d) {
+    const { plot, sub, tableHost } = chrome(card);
+    const name = Object.fromEntries(d.boxes.map((b) => [b.id, b.label]));
+    return () => {
+      plot.textContent = "";
+      const next = (i) => d.arrows.filter((a) => a.from === d.boxes[i].id && d.boxes[i + 1] && a.to === d.boxes[i + 1].id);
+      const flow = el("ol", { cls: "rd-cc__flow" });
+      d.boxes.forEach((b, i) => {
+        flow.append(el("li", { cls: "rd-cc__box" }, el("span", { text: b.label })));
+        if (i < d.boxes.length - 1) {
+          const a = next(i);
+          flow.append(el("li", { cls: "rd-cc__arrow", "aria-hidden": a.length ? null : "true" }, [
+            el("span", { cls: "rd-cc__arrowhead", "aria-hidden": "true", text: "→" }),
+            a.length ? el("span", { cls: "rd-cc__arrowlab", text: a.map((x) => x.label).filter(Boolean).join("; ") || `${b.label} to ${d.boxes[i + 1].label}` }) : null]));
+        }
+      });
+      plot.append(flow);
+      const others = d.arrows.filter((a) => !d.boxes.some((b, i) => a.from === b.id && d.boxes[i + 1] && a.to === d.boxes[i + 1].id));
+      if (others.length) plot.append(el("p", { cls: "rd-cc__lnote", text: "Also: " + others.map((a) => `${name[a.from]} to ${name[a.to]}` + (a.label ? `, ${a.label}` : "")).join("; ") + "." }));
+      sub.textContent = "How it works, in the report's own words";
+      setTable(tableHost, "How it works", ["From", "To", "What passes"], d.arrows.map((a) => [name[a.from] || "", name[a.to] || "", a.label || ""]));
+    };
+  }
+
   /* ---- the card's chrome: tools, view data, expand ----------------------- */
   function chrome(card) {
     const q = (s) => card.querySelector(s);
@@ -804,7 +1095,20 @@
   }
 
   /* ---- loading ------------------------------------------------------------ */
-  const KINDS = { series: seriesChart, weekly: weeklyChart, periods: periodsChart, bars: barsChart, groups: groupsChart, gauge: gaugeChart, stacks: stacksChart, index: indexChart };
+  const KINDS = { series: seriesChart, weekly: weeklyChart, periods: periodsChart, bars: barsChart, groups: groupsChart, gauge: gaugeChart, stacks: stacksChart, index: indexChart,
+    price_with_causes: priceWithCausesChart, cause_ranking: causeRankingChart, flags_scorecard: flagsScorecardChart, score_breakdown: scoreBreakdownChart,
+    price_level_ladder: priceLevelLadderChart, what_holders_get: whatHoldersGetChart, timeline: timelineChart, how_it_works: howItWorksChart };
+  // Units as a reader writes them, wherever a kind keeps its `unit`: the
+  // research side's "pct" is "%", and the coin's own ticker is in capitals.
+  function plainUnits(x, slug) {
+    if (Array.isArray(x)) x.forEach((v) => plainUnits(v, slug));
+    else if (x && typeof x === "object") {
+      if (x.unit === "pct") x.unit = "%";
+      else if (typeof x.unit === "string" && x.unit === slug) x.unit = slug.toUpperCase();
+      Object.values(x).forEach((v) => plainUnits(v, slug));
+    }
+    return x;
+  }
   async function mount(card, slug, api) {
     if (card.__cc) return;
     card.__cc = true;
@@ -814,7 +1118,7 @@
       const url = (api || API + "?slug={slug}&id={id}").replace("{slug}", encodeURIComponent(slug)).replace("{id}", encodeURIComponent(card.dataset.cc));
       const r = await fetch(url, { credentials: "same-origin", headers: { accept: "application/json" } });
       if (!r.ok) throw new Error(String(r.status));
-      const d = await r.json();
+      const d = plainUnits(await r.json(), slug);
       const make = KINDS[d.kind];
       if (!make) throw new Error("kind");
       const draw = make(card, d);

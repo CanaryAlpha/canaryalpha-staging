@@ -60,13 +60,13 @@ window.CA_HERO_VISUALS = {
 
   // 2. Report verdict: a report card fills in. Scores, total and verdict
   // come from feature-visuals.config.js (scoring), so they match the
-  // "80-point scoring framework" visual further down the page.
+  // "Eight-area scoring framework" visual further down the page.
   verdict: {
     caption: "Example report",
     // Fictional tokens, one per run.
     tokens: ["Norvane (NRV)", "Quillon (QLN)", "Tessaro (TSR)", "Halvard (HLV)",
       "Orrisa (ORS)", "Kestrel Chain (KSC)", "Meridel (MRD)"],
-    totalLabel: "Total",
+    totalLabel: "Overall",
     verdictLabel: "Verdict"
   },
 

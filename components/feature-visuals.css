@@ -125,22 +125,29 @@
   transform-origin: left center;
   transform: scaleX(var(--fill));
 }
+/* Narrow: overall score left, verdict right, and the verdict drops below
+   when "7.03 / 10" and the widest badge no longer fit side by side. */
 .fv-score__summary {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
   gap: 0.25em 1em;
   padding-top: 1em;
   border-top: 1px solid var(--rule);
 }
-.fv-score__summary > .fv-eyebrow { grid-column: 1 / -1; }
-.fv-score__total { display: flex; align-items: baseline; gap: 0.25em; }
-.fv-score__num { min-width: 2ch; font-size: 3em; line-height: 1; letter-spacing: -0.02em; }
+.fv-score__summary > .fv-eyebrow { flex-basis: 100%; grid-column: 1 / -1; }
+.fv-score__total { display: flex; align-items: baseline; gap: 0.25em; white-space: nowrap; }
+/* Overall score out of 10, two decimals (Framework v6): the count-up runs
+   0.00 to the score, always four characters, so tabular figures keep the
+   "/ 10" beside it still. */
+.fv-score__num { flex: none; font-size: 3em; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fv-score__weight { color: var(--muted); }
 .fv-score__max { font-size: 1.125em; color: var(--muted); }
 .fv-score__verdict {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 0.35em;
 }
 .fv-badge {
@@ -162,6 +169,7 @@
 @container (min-width: 36rem) {
   .fv-score { grid-template-columns: 1.7fr 1fr; gap: 2.5em; align-items: center; }
   .fv-score__summary {
+    display: grid;
     grid-template-columns: 1fr;
     padding: 0 0 0 2.5em;
     border-top: 0;

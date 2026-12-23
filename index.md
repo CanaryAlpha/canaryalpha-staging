@@ -2,7 +2,7 @@
 
 In-depth cryptocurrency fundamental analysis, explained simply.
 
-Every token scored on an 80-point framework, backed by on-chain forensics.
+Every token scored in eight areas, backed by on-chain forensics.
 
 [Start free with Bitcoin and Ethereum](https://canaryalpha.co/signup/)
 
@@ -14,7 +14,7 @@ Already a member? [Log in](https://canaryalpha.co/login/).
 
 All reports follow a disciplined process, so you can compare tokens on equal terms and act with confidence instead of guesswork.
 
-- **80-point scoring framework.** Each token is scored across six weighted categories, ending in a clear verdict.
+- **Eight-area scoring framework.** Each token is scored from 1 to 10 in eight weighted areas, ending in a clear verdict. [How we rate](https://canaryalpha.co/how-we-rate/)
 - **On-chain forensics.** We trace whale wallets, treasury movements, and token flows to see what insiders are doing, not just what they're saying.
 - **Scam screening.** A six-point red-flag check catches warning signs early: inactive developers, silent teams, and sell pressure hidden behind rising prices.
 - **Built to revisit.** Quarterly updates track what changed since the last report, so your thesis stays current.
@@ -42,7 +42,7 @@ Our quarterly Bitcoin and Ethereum reports, free forever. The best way to see ho
 
 - Quarterly Bitcoin report
 - Quarterly Ethereum report
-- 80-point scored verdicts
+- Scored verdicts across eight areas
 - Whale-wallet forensics
 
 [Sign up](https://canaryalpha.co/signup/)
@@ -74,7 +74,7 @@ For funds, teams, and serious investors who need research on a specific token, d
 | Feature | Free | Pro | Enterprise |
 | --- | --- | --- | --- |
 | Quarterly Bitcoin and Ethereum reports | Yes | Yes | Yes |
-| 80-point scored verdicts | Yes | Yes | Yes |
+| Scored verdicts across eight areas | Yes | Yes | Yes |
 | Whale-wallet forensics | Yes | Yes | Yes |
 | Full report library | No | Yes | Yes |
 | New token reports every month | No | Yes | Yes |
@@ -92,9 +92,9 @@ For funds, teams, and serious investors who need research on a specific token, d
 
 We bring in-depth cryptocurrency fundamental analysis to everyday investors. Our reports are easy to read, free to start, and built for retail investors who want depth without the jargon or the price tag.
 
-### How does the 80-point scoring framework work?
+### How does your scoring work?
 
-Each report pulls together multiple data points, from fundamentals to on-chain activity, and scores them using our proprietary 80-point framework. The result is a clear, consistent verdict you can compare across tokens.
+We score each coin from 1 to 10 in eight areas, from security and coin supply to what holders get. Some areas count for more than others, and the weighted total is the overall score, out of 10. It sets one of four ratings, Deploy, Conditional Hold, Watch List or Avoid, so you can compare coins on equal terms. The whole method is public on our [How we rate](https://canaryalpha.co/how-we-rate/) page.
 
 ### What is whale-wallet forensics?
 

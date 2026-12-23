@@ -1,7 +1,7 @@
 /*
  * Hero option 2, "Report verdict": a minimal report card fills in for a
- * fictional token. Six category scores tick in, then the total out of 80,
- * then the verdict. Categories, scoring and verdict bands come from
+ * fictional token. Eight area scores (out of 10) tick in, then the overall
+ * score out of 10, then the verdict. Categories, scoring and verdict bands come from
  * feature-visuals.config.js (scoring), so results match the scoring visual
  * further down the page. Settings in hero-visuals.config.js ("verdict");
  * run by hero-visuals.js.
@@ -28,10 +28,10 @@
       row.appendChild(track);
       var value = u.el("span", "hv-card__value");
       var got = value.appendChild(u.el("span", "hv-card__got"));
-      value.appendChild(document.createTextNode(" / " + c.weight));
+      value.appendChild(document.createTextNode(" / " + u.maxScore));
       row.appendChild(value);
       list.appendChild(row);
-      return { row: row, fill: fillBar, got: got, value: value, weight: c.weight };
+      return { row: row, fill: fillBar, got: got, value: value, weight: u.maxScore };
     });
     card.appendChild(list);
 
@@ -70,12 +70,12 @@
         data = d;
         token.textContent = d.token;
         rows.forEach(function (r, i) { r.got.textContent = d.scores[i]; });
-        num.textContent = d.total;
+        num.textContent = d.total.toFixed(2);
         labels.forEach(function (l, i) { l.classList.toggle("is-shown", i === d.band); });
         badge.setAttribute("data-rank", d.band === 0 ? "best" : d.band === u.bands.length - 1 ? "worst" : "mid");
-        return "Illustration: an example report for a fictional token, " + d.token + ", scored " + d.total +
-          " out of " + u.maxScore + " across six categories: " +
-          S.categories.map(function (c, i) { return c.name + " " + d.scores[i] + " of " + c.weight; }).join(", ") +
+        return "Illustration: an example report for a fictional token, " + d.token + ", scored " + d.total.toFixed(2) +
+          " out of " + u.maxScore + " overall, from eight weighted areas each scored out of " + u.maxScore + ": " +
+          S.categories.map(function (c, i) { return c.name + " " + d.scores[i]; }).join(", ") +
           ". " + cfg.verdictLabel + ": " + u.bands[d.band].label + ".";
       },
 
