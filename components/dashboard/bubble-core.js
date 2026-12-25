@@ -159,8 +159,14 @@ window.CA_BUBBLES = (function () {
         var sub = svg("text", { class: "bubble__sub", "text-anchor": "middle", y: 13 }, g);
         // Assets with a logo (data layer) show it in the bubble: a unit
         // square, placed and sized by transform like the circles.
-        var img = UI.logoUrl(a) ? svg("image", { class: "bubble__logo", href: UI.logoUrl(a), x: -0.5, y: -0.5, width: 1, height: 1,
-          preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true" }, g) : null;
+        // A logo with a version for each theme gets both; dashboard.css
+        // shows the one that fits.
+        var url = UI.logoUrl(a), urlDark = UI.logoUrlDark(a), img = url ? svg("g", { class: "bubble__logo", "aria-hidden": "true" }, g) : null;
+        var draw = function (href, cls) {
+          svg("image", { class: cls, href: href, x: -0.5, y: -0.5, width: 1, height: 1, preserveAspectRatio: "xMidYMid meet" }, img);
+        };
+        if (url) draw(url, urlDark ? "logo-for-light" : "");
+        if (url && urlDark) draw(urlDark, "logo-for-dark");
         nodes[a.id] = { g: g, hit: hit, shape: shape, mark: mark, text: text, sub: sub, img: img, asset: a };
         g.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(a.id); });
         g.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
@@ -240,7 +246,7 @@ window.CA_BUBBLES = (function () {
     function show(assetId) {
       var n = nodes[assetId], s = current.nodes[assetId], a = n.asset, tf = current.tf;
       tip.dataset.id = assetId;
-      tip.innerHTML = '<p class="bubbles__tip-name">' + (a.logo ? UI.logo(a, "xs") : "") + UI.esc(a.name) + ' <span class="dash-muted">' + UI.esc(a.ticker) + "</span></p>" +
+      tip.innerHTML = '<p class="bubbles__tip-name">' + (UI.logoUrl(a) ? UI.logo(a, "xs") : "") + UI.esc(a.name) + ' <span class="dash-muted">' + UI.esc(a.ticker) + "</span></p>" +
         '<dl class="bubbles__tip-rows">' +
           "<div><dt>Price</dt><dd>" + UI.price(a.price) + "</dd></div>" +
           "<div><dt>Change (" + UI.tfLabel(tf) + ")</dt><dd>" + UI.changeUsd(a.priceChangeUsd[tf], a.priceChange[tf], "price") + "</dd></div>" +
