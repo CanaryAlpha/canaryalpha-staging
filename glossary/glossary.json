@@ -1310,7 +1310,7 @@
     {
       "term": "Q96 Fixed-Point",
       "slug": "q96-fixed-point",
-      "definition": "A way of storing fractional numbers as whole numbers, scaled by 2 to the power of 96. Uniswap-family contracts use it because Solidity has no decimal type; the real value is the stored integer divided by that scale.",
+      "definition": "A way of storing fractional numbers as whole numbers, scaled by 2 to the power of 96. Many exchange contracts use it because Solidity has no decimal type; the real value is the stored integer divided by that scale.",
       "example": "An auction contract that reports its clearing price in Q96 form needs the raw integer divided by 2**96 to give the real price.",
       "also": [
         "X96",
