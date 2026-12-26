@@ -794,13 +794,22 @@
   // Round axis steps (1, 2, 2.5 or 5 times a power of ten).
   const niceStep = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v))); return [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= v); };
 
+  /* The causes numbered 1, 2, 3 in date order, so the markers read left to
+   * right (owner, 2026-12-26). The data numbers them by weight, main cause
+   * first; that order settles two causes on one day and the undated ones,
+   * which follow the dated. The strength stays in words beside each cause. */
+  function causesByDate(list, first, last) {
+    const ranked = [...list].sort((a, b) => a.no - b.no), on = (c) => !!c.date && c.date >= first && c.date <= last;
+    const dated = ranked.filter(on).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const all = [...dated, ...ranked.filter((c) => !on(c))].map((c, i) => ({ ...c, no: i + 1 }));
+    return { dated: all.slice(0, dated.length), undated: all.slice(dated.length) };
+  }
+
   /* ---- kind "price_with_causes": price, a numbered marker per dated cause */
   function priceWithCausesChart(card, d) {
     const { plot, sub, tableHost } = chrome(card);
     const n = d.values.length, dates = Array.from({ length: n }, (_, i) => add(d.start, i));
-    const causes = [...d.causes].sort((a, b) => a.no - b.no);
-    const dated = causes.filter((c) => c.date && c.date >= d.start && c.date <= dates[n - 1]);
-    const undated = causes.filter((c) => !dated.includes(c));
+    const { dated, undated } = causesByDate(d.causes, d.start, dates[n - 1]), causes = [...dated, ...undated];
     const near = (i) => { for (let k = 0; k < n; k++) for (const j of [i - k, i + k]) if (j >= 0 && j < n && d.values[j] != null) return j; return -1; };
     return () => {
       plot.textContent = "";
@@ -869,7 +878,7 @@
         el("span", {}, [el("strong", { text: c.label }), document.createTextNode(` ${strengthWords(c.strength).toLowerCase()}, ${dirWords(c.direction)}` + (c.date ? `, ${dayName(c.date)}` : c.timeframe ? `, ${c.timeframe}` : ""))])]);
       plot.append(el("ol", { cls: "rd-cc__causes", "aria-label": "Causes" }, dated.map(item)));
       if (undated.length) plot.append(el("p", { cls: "rd-cc__lnote", text: "Not tied to one day:" }), el("ol", { cls: "rd-cc__causes" }, undated.map(item)));
-      sub.textContent = `${d.measure || "Price"}, ${dayName(d.start)} to ${dayName(dates[n - 1])}. Numbers mark the causes below; green pushed the price up, red pushed it down.`;
+      sub.textContent = `${d.measure || "Price"}, ${dayName(d.start)} to ${dayName(dates[n - 1])}. Numbers mark the causes below, in date order; green pushed the price up, red pushed it down.`;
       tableHost.textContent = "";
       tableHost.append(dataTable("The causes", ["No.", "Cause", "Strength", "Direction", "When"],
         causes.map((c) => [String(c.no), c.label, strengthWords(c.strength), cap(dirWords(c.direction)), c.date ? dayName(c.date) : c.timeframe || "Not tied to one day"])));
