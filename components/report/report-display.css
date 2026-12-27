@@ -226,6 +226,7 @@ html:has(body.rd-page), body.rd-page { overflow-x: clip; overflow-y: visible; }
 .rd-net__ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .rd-net__ring--dash { stroke-dasharray: 4 4; }
 .rd-net__l { font: 600 15px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 4px; pointer-events: none; }
+.rd-net__l--sm { font-size: 12px; stroke-width: 3px; }
 .rd-net__n:focus-visible > circle:first-of-type, .rd-net__n.is-on > circle:not(.rd-net__hit):not(.rd-net__ring) { stroke: var(--ink); stroke-width: 4; }
 .rd-net.is-focus .rd-net__n:not(.is-near), .rd-net.is-focus .rd-net__e:not(.is-near) { opacity: .15; }
 .rd-net__n.is-hidden, .rd-net__e.is-hidden { display: none; }

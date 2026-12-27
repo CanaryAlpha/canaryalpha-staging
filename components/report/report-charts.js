@@ -259,7 +259,9 @@
       }
     });
     const days = span(periods[0].start, periods[n - 1].end);
-    const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 90))));
+    // Room for the longest name a period gives itself ("To September 24, '26").
+    const room = Math.max(90, ...periods.map((p) => (p.xl ? p.xl.length * 5.8 + 10 : 0)));
+    const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / room))));
     for (let i = 0; i < n; i += every) {
       const t = svg("text", { class: "rd-cc__xlab", x: X(i) + bw / 2, y: H - 8 });
       t.textContent = periods[i].xl || (days > 400 ? monName(periods[i].start) : dayShort(periods[i].start));
@@ -627,7 +629,9 @@
     const { controls, plot, sub, tableHost } = chrome(card);
     const names = new Map();
     d.rows.forEach((r) => r.parts.forEach((p) => names.set(p.key, p.label)));
-    if (shared) controls.before(legend(keys.map((k) => [slot(k), names.get(k)])));
+    // The third part is hatched as well (report-charts.css): some tokens' first
+    // and third colours are close to each other.
+    if (shared) { const key = legend(keys.map((k) => [slot(k), names.get(k)])); key.classList.add("rd-cc__legend--parts"); controls.before(key); }
     if (units.length > 1) controls.append(choices("Show amounts in", units.map((k) => [k, UNITS[k].label]), st.unit, (v) => { st.unit = v; draw(); }));
     const detail = el("p", { cls: "rd-cc__detail", "aria-live": "polite" });
     const fmtRow = (x, r) => full(x, d.dp) + (r.unit === "%" ? "%" : " " + r.unit);
@@ -805,6 +809,27 @@
     return { dated: all.slice(0, dated.length), undated: all.slice(dated.length) };
   }
 
+  /* Causes a day or two apart would print their markers on top of each other
+   * (LINK, 17 and 18 December 2026). A marker that would touch an earlier one
+   * moves straight up or down, whichever is the shorter way; its day stays the
+   * same, and a small dot is left on the price line. pins: [{x, y}], in date
+   * order; top and bottom are the plot's edges; adds cy, where it is drawn. */
+  const PIN_R = 9, PIN_GAP = 2 * PIN_R + 3;
+  function placePins(pins, top, bottom) {
+    const set = [];
+    const free = (x, cy) => set.every((q) => Math.hypot(q.x - x, q.cy - cy) >= PIN_GAP - 0.01);
+    pins.forEach((p) => {
+      let cy = p.y;
+      for (let k = 1; !free(p.x, cy) && k <= 400; k++) {
+        const up = p.y - k, down = p.y + k;
+        if (up - PIN_R >= top - 12 && free(p.x, up)) cy = up;
+        else if (down + PIN_R <= bottom && free(p.x, down)) cy = down;
+      }
+      set.push({ ...p, cy });
+    });
+    return set;
+  }
+
   /* ---- kind "price_with_causes": price, a numbered marker per dated cause */
   function priceWithCausesChart(card, d) {
     const { plot, sub, tableHost } = chrome(card);
@@ -834,13 +859,20 @@
       s.append(svg("path", { class: "rd-cc__iline rd-cc__c1", d: path }));
       const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 90))));
       for (let i = 0; i < n; i += every) { const t = svg("text", { class: "rd-cc__xlab", x: X(i), y: H - 8 }); t.textContent = dayShort(dates[i]); s.append(t); }
-      dated.forEach((c) => {
-        const i = near(span(d.start, c.date) - 1);
-        if (i < 0) return;
-        const g = svg("g", { class: "rd-cc__pin " + dirTone(c.direction) });
-        g.append(svg("line", { class: "rd-cc__pinstem", x1: X(i), x2: X(i), y1: Y(d.values[i]), y2: padT + ih }));
-        g.append(svg("circle", { cx: X(i), cy: Y(d.values[i]), r: 9 }));
-        const t = svg("text", { class: "rd-cc__pinno", x: X(i), y: Y(d.values[i]) + 4 }); t.textContent = c.no; g.append(t);
+      const pins = placePins(dated.map((c) => ({ c, i: near(span(d.start, c.date) - 1) })).filter((p) => p.i >= 0)
+        .map((p) => ({ ...p, x: X(p.i), y: Y(d.values[p.i]) })), padT, padT + ih);
+      const pinG = (p) => svg("g", { class: "rd-cc__pin " + dirTone(p.c.direction) });
+      // Every stem first, so none is drawn across another cause's number.
+      pins.forEach((p) => {
+        const g = pinG(p);
+        g.append(svg("line", { class: "rd-cc__pinstem", x1: p.x, x2: p.x, y1: Math.min(p.y, p.cy), y2: padT + ih }));
+        if (p.cy !== p.y) g.append(svg("circle", { class: "rd-cc__pinat", cx: p.x, cy: p.y, r: 3 }));
+        s.append(g);
+      });
+      pins.forEach((p) => {
+        const g = pinG(p);
+        g.append(svg("circle", { cx: p.x, cy: p.cy, r: PIN_R }));
+        const t = svg("text", { class: "rd-cc__pinno", x: p.x, y: p.cy + 4 }); t.textContent = p.c.no; g.append(t);
         s.append(g);
       });
       const cursor = svg("line", { class: "rd-cc__ev", x1: 0, x2: 0, y1: padT, y2: padT + ih, visibility: "hidden" });
