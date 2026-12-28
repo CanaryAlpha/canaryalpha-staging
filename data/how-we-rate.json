@@ -33,7 +33,7 @@
       "name": "Technology",
       "technical": null,
       "weight": 15,
-      "looks_at": "How fast transactions go through and become final, how healthy the code is, whether more than one independent version of the software runs the network, how it has held up under attack, and how upgrades are made.",
+      "looks_at": "How fast transactions go through and become final, how healthy the code is, whether more than one independent version of the software runs the network, how it has held up under attack, and how upgrades are made. A project that runs on other blockchains relies on theirs to handle a lot of activity, so we do not count that for or against it.",
       "ten_needs": ["Actively developed", "Handles a lot of activity", "No single group controls the network"]
     },
     {
@@ -89,7 +89,7 @@
     "above": "Above 3, the score depends on how much actually reaches holders, measured against the coin's own economics."
   },
   "overall_score": {
-    "how": "Each area's score is multiplied by its weight. The results are added up and divided by 100. We write the result to two decimals and never round it to fit a rating, so anyone can check it.",
+    "how": "Each area's score is multiplied by its weight. The results are added up and divided by 100. We write the result to two decimals, with an exact half rounded up (3.425 becomes 3.43), and never round it to fit a rating, so anyone can check it.",
     "example": {
       "scores": {"security": 7, "tokenomics": 5, "technology": 7, "liquidity": 7, "moat": 7, "governance_team": 5, "adoption": 6, "value_accrual": 3},
       "result": 6.08,
