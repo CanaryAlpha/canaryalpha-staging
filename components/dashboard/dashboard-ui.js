@@ -69,7 +69,7 @@ window.CA_DASH_UI = (function () {
   function signedUsd(v) { return (v > 0 ? "+" : "") + usd(v); }
   function pct(v, decimals) {
     var d = decimals == null ? 2 : decimals;
-    return (v > 0 ? "+" : v < 0 ? MINUS : "") + Math.abs(v).toFixed(d) + "%";
+    return (v > 0 ? "+" : v < 0 ? MINUS : "") + group(Math.abs(v), d) + "%";   // with commas: +71,506%
   }
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   // Only a YYYY-MM-DD start is read, and only its digits are written

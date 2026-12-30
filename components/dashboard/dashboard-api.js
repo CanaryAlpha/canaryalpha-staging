@@ -22,6 +22,8 @@
  *       in one function, so the two always agree
  *   getAsset(id)     asset plus { ath, atl, about, website, whitepaper },
  *                    or null when the plan doesn't include it
+ *   getChart(id, range) { range, points [[ms, price, marketCap, volume24h]],
+ *                    low, high, sources }, or null; range: 24h 7d 1m 3m ytd 1y max
  *   getNews(id)      [{ headline, date, source, url }]   newest first
  *   getExchanges(id) [{ rank, exchange, pair, url, volume24h, sources }]
  *   getFearGreed()   { value, label, yesterday, lastWeek, lastMonth, bands }
@@ -79,6 +81,17 @@ window.CA_DASH_API = (function () {
     assetP[id].catch(function () { delete assetP[id]; });
     return assetP[id];
   }
+  // One chart range, kept for five minutes (a tab left open gets fresh
+  // points when a range is chosen again).
+  var chartP = {}, CHART_KEEP = 3e5;
+  function chart(id, range) {
+    var k = id + ":" + range, hit = chartP[k];
+    if (hit && Date.now() - hit.at < CHART_KEEP) return hit.p;
+    var p = get("dashboard/chart/?id=" + encodeURIComponent(id) + "&range=" + encodeURIComponent(range));
+    chartP[k] = { p: p, at: Date.now() };
+    p.catch(function () { delete chartP[k]; });
+    return p;
+  }
   function pick(key, fallback) {
     return function (id) { return asset(id).then(function (a) { return a && a[key] != null ? a[key] : fallback; }); };
   }
@@ -134,6 +147,7 @@ window.CA_DASH_API = (function () {
     },
     getAssets: function () { return dash().then(function (d) { return d.assets.filter(function (a) { return a.market; }).concat(d.assets.filter(function (a) { return !a.market; })); }); },
     getAsset: asset,
+    getChart: chart,
     getNews: pick("news", []),
     getExchanges: pick("exchanges", []),
     getIndicators: pick("indicators", null),

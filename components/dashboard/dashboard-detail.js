@@ -4,14 +4,14 @@
  *
  *   CA_DASH_DETAIL.render(container, id, { pro: false, back: "../", backLabel: "..." })
  *
- * Sections: price, market cap, volume, all-time high/low, indicators
- * (Bitcoin only: other coins get no Indicators section at all), key
- * information, top 10 exchanges, then for Pro the
- * whale-wallet forensics and what changed since the last report, then
- * "Learn about [asset]" and the report button. All data through
- * CA_DASH_API. When the page loads the education layer (components/learn/),
- * sections also get "Explain this" icons and Simple-mode summaries, and the
- * page gets Key takeaways and the Simple / Detailed toggle.
+ * This file fetches a coin's data, shows a line while it loads (or when it
+ * fails), and holds the parts with their own drawing: the Bitcoin indicators,
+ * the row of reports and the Pro sections. The page itself is laid out by
+ * coin-page.js, for every coin since 2026-12-30 (Bitcoin first, approved by
+ * the owner the same day). All data through CA_DASH_API. With the education
+ * layer loaded (components/learn/), sections also get "Explain this" icons
+ * and Simple-mode summaries, and the page gets Key takeaways and the
+ * Simple / Detailed toggle.
  */
 window.CA_DASH_DETAIL = (function () {
   var UI = window.CA_DASH_UI, api = window.CA_DASH_API;
@@ -26,14 +26,6 @@ window.CA_DASH_DETAIL = (function () {
   // Trading for the coin's size: 24h volume against market cap.
   function volCase(a) { var r = a.volume24h / a.marketCap; return r > 0.06 ? "busy" : r < 0.02 ? "quiet" : "normal"; }
 
-  // Simple mode (education layer) shows only 24h, 7d and 30d; Detailed shows every timeframe.
-  var SIMPLE_TFS = ["h24", "d7", "d30"];
-  function changeRow(changes, usd, kind, keys) {
-    return '<dl class="dash-changes">' + keys.map(function (k) {
-      return "<div" + (SIMPLE_TFS.indexOf(k) === -1 ? ' class="learn-detail-only"' : "") + '><dt class="dash-label">' + UI.tfLabel(k) + "</dt><dd>" +
-        UI.changeUsd(usd[k], changes[k], kind, { stack: true }) + "</dd></div>";
-    }).join("") + "</dl>";
-  }
   // "up 1.8%" / "down 1.8%" / "flat", for Simple-mode summaries.
   function moved(v) { return Math.abs(v) < 0.05 ? "flat" : (v > 0 ? "up " : "down ") + Math.abs(v).toFixed(1) + "%"; }
   function monthYear(iso) { var d = new Date(iso + "T00:00:00Z"); return ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][d.getUTCMonth()] + " " + d.getUTCFullYear(); }
@@ -202,70 +194,14 @@ window.CA_DASH_DETAIL = (function () {
           "Pro includes every token we research.</p>";
         return;
       }
-      var mk = !!a.market;
       document.title = a.name + " (" + a.ticker + ") — Canary Alpha Research";
-      var fromAth = mk && a.ath ? (a.price / a.ath.price - 1) * 100 : null, fromAtl = mk && a.atl ? (a.price / a.atl.price - 1) * 100 : null;
-      var html =
-        '<p class="dash-back"><a href="' + o.back + '">← ' + esc(o.backLabel) + "</a></p>" +
-        '<header class="dash-head dash-head--asset">' + UI.logo(a, "lg") +
-          '<div><h1 class="dash-title">' + esc(a.name) + ' <span class="dash-title__ticker">' + esc(a.ticker) + "</span></h1>" +
-          '<p class="dash-meta" data-sample-note></p></div>' +
-          (o.pro ? '<p class="dash-head__score"><span class="dash-label">Canary score' + UI.explain("canary-score") + '</span><span class="dash-head__total"><span class="dash-big">' +
-            window.CA_DASH_ASSETS.score(a) + '</span></span> <span class="dash-head__verdict">' + window.CA_DASH_ASSETS.verdictTag(a.verdict) +
-            UI.explain("verdict", "Verdict: " + a.verdict) + "</span></p>" : "") +
-          (L ? '<div class="dash-field dash-field--mode"><span class="dash-field__label">Explanations</span>' + L.modeToggle() + "</div>" : "") +
-        "</header>" +
-        reportRow(a) +
-        (L ? L.assetTakeaways(a) : "") +
-        (mk ? section("price-title", "Price" + UI.explain("price-change"), UI.summary("price", { name: a.name, day: moved(a.priceChange.h24), week: moved(a.priceChange.d7) }) +
-          '<p class="dash-big dash-big--price">' + UI.price(a.price) + "</p>" + changeRow(a.priceChange, a.priceChangeUsd, "price", ["h1", "h24", "d7", "d30", "d90", "y1"])) +
-        section("cap-title", "Market cap" + UI.explain("market-cap"), UI.summary("marketCap", { name: a.name, cap: UI.usd(a.marketCap) }) +
-          '<p class="dash-big">' + UI.usd(a.marketCap) + "</p>" + changeRow(a.marketCapChange, a.marketCapChangeUsd, "compact", ["h24", "d7", "d30", "d90", "y1"])) +
-        section("vol-title", "Volume" + UI.explain("volume"), UI.summary("volume", { name: a.name, volume: UI.usd(a.volume24h) }, volCase(a)) +
-          '<p class="dash-big">' + UI.usd(a.volume24h) + ' <span class="dash-muted">24h</span></p>' + changeRow(a.volumeChange, a.volumeChangeUsd, "compact", ["h24", "d7", "d30", "d90", "y1"])) : "") +
-        (mk && (a.ath || a.atl) ? section("ath-title", "All-time high and low" + UI.explain("ath-atl"),
-          (a.ath ? UI.summary("athAtl", { name: a.name, fromAth: Math.abs(fromAth).toFixed(0) + "%", athDate: monthYear(a.ath.date) }) : "") +
-          '<dl class="dash-extremes">' +
-            (a.ath ? '<div><dt class="dash-panel-title">All-time high</dt><dd><span class="dash-big">' + UI.price(a.ath.price) + '</span><span class="dash-muted">' +
-              UI.date(a.ath.date) + "</span>" + UI.change(fromAth) + ' <span class="dash-muted">from now</span></dd></div>' : "") +
-            (a.atl ? '<div><dt class="dash-panel-title">All-time low</dt><dd><span class="dash-big">' + UI.price(a.atl.price) + '</span><span class="dash-muted">' +
-              UI.date(a.atl.date) + "</span>" + UI.change(fromAtl, { decimals: fromAtl > 10000 ? 0 : 2 }) + ' <span class="dash-muted">from now</span></dd></div>' : "") +
-          "</dl>" + '<p class="dash-note">Sources: ' + ((a.ath && a.ath.sources) || (a.atl && a.atl.sources) || []).map(esc).join(" and ") + ".</p>") : "") +
-        indicators(a, ind) +
-        (a.about || a.website || a.whitepaper || news.length ? section("info-title", "Key information",
-          (a.about ? '<p class="dash-about">' + esc(a.about) + "</p>" : "") +
-          (a.website || a.whitepaper ? '<p class="dash-links">' + (a.website ? link(a.website, "Official website") : "") + (a.whitepaper ? link(a.whitepaper, "Whitepaper") : "") + "</p>" : "") +
-          (news.length ? '<h3 class="dash-panel-title">Recent news</h3><ul class="dash-news">' + news.filter(function (n) {
-            return /^https:\/\/[^\/\\]/i.test(String(n.url));
-          }).slice(0, 5).map(function (n) {
-            return '<li><a href="' + esc(n.url) + '" rel="noopener" target="_blank">' + esc(n.headline) + '</a><span class="dash-muted"><time datetime="' + n.date + '">' +
-              UI.date(n.date) + "</time> · " + esc(n.source) + "</span></li>";
-          }).join("") + "</ul>" : "")) : "") +
-        (exchanges.length ? section("ex-title", "Top 10 exchanges",
-          UI.summary("exchanges", { name: a.name }) +
-          '<div class="dash-table-wrap"><table class="dash-table dash-table--simple"><thead><tr><th scope="col" class="is-num">#</th><th scope="col">Exchange</th>' +
-          '<th scope="col">Pair</th><th scope="col"><span class="dash-sr">Link</span></th></tr></thead><tbody>' +
-          exchanges.map(function (x) {
-            return '<tr><td class="is-num">' + x.rank + '</td><th scope="row">' + esc(x.exchange) + "</th><td>" + esc(x.pair) +
-              '</td><td>' + (/^https:\/\/[^\/\\]/i.test(String(x.url)) ? UI.cta(x.url, 'Visit<span class="dash-sr"> ' + esc(x.exchange) + " (opens in a new tab)</span>", "", ' rel="noopener nofollow" target="_blank"') : "") + "</td></tr>";
-          }).join("") + "</tbody></table></div>" +
-          '<p class="dash-note">Listed for convenience. Not an endorsement or financial advice. Ranked by 24-hour trading volume on spot markets rated trustworthy by CoinGecko or CoinPaprika.</p>') : "") +
-        (proData ? proSections(a, proData) : "") +
-        (L ? L.learnAbout(a) : "");
-      container.innerHTML = html;
+      window.CA_COIN_PAGE.render(container, { asset: a, news: news, exchanges: exchanges, indicators: ind, pro: proData }, o,
+        { indicators: indicators, reportRow: reportRow, proSections: proSections, volCase: volCase, moved: moved, monthYear: monthYear }, L);
       UI.sampleNote(container.querySelector("[data-sample-note]"));
     }).catch(function (e) {
       if (window.console) console.error("coin page:", e);
       waiting(container, o, "We couldn&rsquo;t load this page&rsquo;s data just now.", function () { render(container, id, opts); });
     });
-  }
-
-  // Website and whitepaper: drawn only as https links (SEC-028; the server
-  // already drops anything else, this is the second look).
-  function link(url, label) {
-    if (!/^https:\/\/[^\/\\]/i.test(String(url))) return "";
-    var external = true;
-    return UI.cta(url, label + (external ? '<span class="dash-sr"> (opens in a new tab)</span>' : ""), "", external ? ' rel="noopener" target="_blank"' : "");
   }
 
   function proSections(a, p) {
