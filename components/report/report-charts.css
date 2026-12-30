@@ -190,6 +190,14 @@ body.rd-page { --cc-1: #262626; --cc-2: #8A8A8A; --cc-3: #000000; --cc-4: #2E6FB
     :is(.rd-cc__rank, .rd-cc__scores) .rd-cc__qrow { grid-column: 1 / -1; grid-template-columns: subgrid; margin: 0; }
   }
 }
+/* A half-width card at large text has no room for the three columns (the last
+   one ran into the next card): the row stacks, as it does on a phone. */
+.rd-cc__plot:has(> :is(.rd-cc__rank, .rd-cc__scores)) { container-type: inline-size; }
+@container (max-width: 17em) {
+  :is(.rd-cc__rank, .rd-cc__scores) { display: block; }
+  :is(.rd-cc__rank, .rd-cc__scores) .rd-cc__qrow { grid-template-columns: minmax(0, 1fr); gap: 3px; margin: 8px 0; }
+  :is(.rd-cc__rank, .rd-cc__scores) .rd-cc__qval { grid-column: 1; margin-top: 0; white-space: normal; }
+}
 .rd-cc__qw { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .rd-cc__overall { border-top: 1px solid color-mix(in srgb, var(--rule) 70%, transparent); padding-top: 8px; font-weight: 600; }
 .rd-cc__flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }

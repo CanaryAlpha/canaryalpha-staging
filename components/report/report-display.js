@@ -284,9 +284,10 @@
 
   /* ---- Wallet maps (the whale report's money map) ------------------------- */
   const ADDR = /^(bc1[a-z0-9]{25,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|0x[0-9a-fA-F]{40})$/;
-  // MegaETH's addresses open on Blockscout: Etherscan's MegaETH explorer closes on 2026-12-31.
+  // MegaETH's addresses open on Blockscout (Etherscan's MegaETH explorer closes on 2026-12-31), Monad's on MonadScan.
   const explorerOf = (chain) => (a) => (!a.startsWith("0x") ? "https://mempool.space/address/"
-    : chain === "megaeth" ? "https://megaeth.blockscout.com/address/" : "https://etherscan.io/address/") + a;
+    : chain === "megaeth" ? "https://megaeth.blockscout.com/address/"
+    : chain === "monad" ? "https://monadscan.com/address/" : "https://etherscan.io/address/") + a;
   qsa("[data-net]", main).forEach((fig) => {
     const explorer = explorerOf(fig.dataset.netChain);
     const panel = qs("[data-net-panel]", fig);
