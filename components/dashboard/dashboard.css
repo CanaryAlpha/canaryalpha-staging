@@ -459,34 +459,7 @@ th[aria-sort] .dash-sort { color: var(--ink); }
 .dash-assets [data-id].is-dragging { position: relative; z-index: 5; background: var(--ground); box-shadow: 0 10px 30px rgb(0 0 0 / 0.2); }
 .dash-col--order { width: 1%; white-space: nowrap; }
 .dash-col--order .dash-order__pos { display: none; }
-@media (max-width: 767px) {
-  .dash-assets--list .dash-row > .dash-col--order { grid-column: 1 / -1; grid-row: 1; justify-content: flex-start; }
-  .dash-assets--list .dash-row > .dash-col--order::before { content: none; }
-  .dash-assets--list .dash-row > .dash-col--order .dash-order__pos { display: inline; }
-  .dash-assets--list.is-ordering .dash-row > .dash-col--name, .dash-assets--list.is-ordering .dash-row > .dash-col--price { grid-row: 2; }
-}
-
-/* Phones: each table row becomes a compact stacked block. */
-@media (max-width: 767px) {
-  .dash-assets--list .dash-table thead .explain { display: none; }
-  .dash-assets--list .dash-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .dash-assets--list .dash-table, .dash-assets--list .dash-table tbody { display: block; }
-  .dash-assets--list .dash-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.125rem 1rem;
-    padding: 0.625rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .dash-assets--list .dash-row > * { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; height: auto; padding: 0; border: 0; font-size: 0.875rem; }
-  .dash-assets--list .dash-row > *::before { content: attr(data-label); color: var(--muted); font-size: 0.75rem; }
-  .dash-assets--list .dash-row > .dash-col--name { grid-column: 1; font-size: 1rem; }
-  .dash-assets--list .dash-row > .dash-col--price { grid-column: 2; grid-row: 1; font-size: 1rem; }
-  .dash-assets--list .dash-row > .dash-col--name::before, .dash-assets--list .dash-row > .dash-col--price::before { content: none; }
-  .dash-assets--list .dash-row > .dash-col--spark, .dash-assets--list .dash-row > .dash-col--report { display: none; }
-  /* The verdict tag gets the full row width, so the longest label fits. */
-  .dash-assets--list .dash-row > .dash-col--verdict { grid-column: 1 / -1; }
-}
+@media (max-width: 767px) { .dash-col--order .dash-order__pos { display: inline; } }
 
 /* ---- Detail page ----------------------------------------------------------- */
 .dash-head--asset { align-items: center; justify-content: flex-start; gap: 1rem 1.25rem; margin-bottom: 1.5rem; }

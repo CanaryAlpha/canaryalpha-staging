@@ -17,11 +17,12 @@ html:has(body.rd-page), body.rd-page { overflow-x: clip; overflow-y: visible; }
 /* verdict card */
 .rd-verdict { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 32px; padding: 8px 0 22px; margin-bottom: 24px; }
 .rd-kicker { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
-.rd-name { font-family: var(--font-heading); font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 0; overflow-wrap: break-word; }
+.rd-name { font-family: var(--font-heading); font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin: 0; overflow-wrap: break-word; }
 /* Report Format 1.0, rule A1: every report's head is the same - kicker,
    logo and name, category, dates, then (rule A4) its three reports. */
 .rd-nameline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .rd-nameline .rd-name { flex: 1 1 auto; }
+.rd-verdict { grid-template-columns: minmax(min-content, 1.2fr) minmax(0, 1fr); }
 .rd-nameline .report-logo, .rd-nameline .dash-logo { flex: none; }
 .rd-crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 14px; font-size: 14px; color: var(--muted); }
 .rd .rd-crumbs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 32px; }
@@ -61,7 +62,7 @@ html:has(body.rd-page), body.rd-page { overflow-x: clip; overflow-y: visible; }
 .rd-call dd { font-size: 28px; display: inline-block; background: var(--canary, #FFEF00); color: #000; padding: 2px 10px; }
 .rd-metrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); border-top: 1px solid var(--rule); padding-top: 14px; gap: 10px 18px; }
 .rd-metrics dd { margin: 0; font-size: 17px; font-variant-numeric: tabular-nums; }
-@media (max-width: 760px) { .rd-verdict { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .rd-verdict { grid-template-columns: minmax(0, 1fr); } }
 
 /* tools */
 .rd-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }

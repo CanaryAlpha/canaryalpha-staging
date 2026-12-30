@@ -172,14 +172,14 @@ window.CA_LEARN_VIDEOS = [
     captionsUrl: "",
     summary: "What each part of the dashboard shows, from the Fear & Greed gauge to the market map. Use the circled i on any metric for a quick explanation.",
     takeaways: [
-      "The top strip shows the market's mood and big-fund flows.",
+      "The list at the top shows your cryptocurrencies, with price, change and size.",
       "The market map shows every coin at a glance; bigger bubbles are bigger coins.",
       "Tap the circled i next to any metric for a plain-English explanation."
     ],
     transcript: [
-      "Your dashboard starts with the market strip: the Fear & Greed Index and spot ETF flows.",
+      "Your dashboard starts with your cryptocurrencies, as a list, cards or a carousel. Switch between them with the buttons above the list.",
       "Next is the market map. Each bubble is a coin. You can change what size and colour mean with the drop-downs.",
-      "Below that, your assets appear as cards or a list. Switch between them with the Cards and List buttons.",
+      "Below that is the market's mood: the Fear & Greed Index and spot ETF flows.",
       "Anywhere you see a small circled i, tap it for a short explanation of that number.",
       "Choose Simple to see one-line summaries, or Detailed for every figure."
     ],

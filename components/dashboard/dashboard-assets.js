@@ -1,7 +1,8 @@
 /*
- * Dashboard asset list: the control bar (Cards | List, Timeframe, Sort by
- * + direction, Columns, Search) and the two views. Shared by the Free and
- * Pro dashboards:
+ * The dashboards' "Cryptocurrencies" section, first on the page (owner,
+ * 2026-12-30): the control bar (List | Cards | Carousel, Search, Timeframe,
+ * Sort by + direction, Custom order, Columns) and the views. Shared by the
+ * Free, Pro and Enterprise dashboards; layout: dashboard-home.css:
  *
  *   CA_DASH_ASSETS.mount(container, {
  *     pro: false,               // Pro adds score/verdict, Columns, Search
@@ -12,8 +13,10 @@
  *     redacted: true,           // Free: add a locked row/card for each
  *                               //   researched token the plan hides (the
  *                               //   server sends only how many there are)
- *     customOrder: true         // Pro and Enterprise: the member's own
- *   })                          //   order (below)
+ *     customOrder: true,        // Pro and Enterprise: the member's own
+ *                               //   order (below)
+ *     modeSlot: element         // optional: where the Simple | Detailed
+ *   })                          //   switch goes, instead of the control bar
  *
  * Bitcoin and Ethereum stay pinned first whatever the sort, except in the
  * member's custom order. A token with no market data shows its score and
@@ -95,7 +98,6 @@ window.CA_DASH_ASSETS = (function () {
     // List columns. `always` columns can't be hidden.
     var COLUMNS = pro ? [
       { key: "name", label: "Name", sort: "name", always: true },
-      { key: "ticker", label: "Ticker" },
       { key: "price", label: "Price", sort: "price", num: true, always: true },
       // Pro shows 1h, 24h and 7d always; "Change" adds the 30d, 90d or 1y
       // column when one of those timeframes is picked.
@@ -128,24 +130,26 @@ window.CA_DASH_ASSETS = (function () {
     var bar = UI.el("div", "dash-controls");
     bar.innerHTML =
       '<div class="dash-seg" role="group" aria-label="View">' +
+        '<button type="button" class="dash-seg__btn" data-view="list" aria-pressed="false">' + ICONS.list + "List</button>" +
         '<button type="button" class="dash-seg__btn" data-view="cards" aria-pressed="false">' + ICONS.cards + "Cards</button>" +
         '<button type="button" class="dash-seg__btn" data-view="carousel" aria-pressed="false">' + ICONS.carousel + "Carousel</button>" +
-        '<button type="button" class="dash-seg__btn" data-view="list" aria-pressed="false">' + ICONS.list + "List</button>" +
       "</div>" +
-      (window.CA_LEARN ? '<div class="dash-field dash-field--mode"><span class="dash-field__label">Explanations</span>' + window.CA_LEARN.modeToggle() + "</div>" : "") +
+      (pro ? '<label class="dash-field dash-search"><span class="dash-field__label dash-sr">Search by name or ticker</span>' +
+        '<span class="dash-search__box">' + ICONS.search + '<input type="search" class="dash-input" placeholder="Search" autocomplete="off" data-control="search"></span></label>' : "") +
+      (window.CA_LEARN && !opts.modeSlot ? '<div class="dash-field dash-field--mode"><span class="dash-field__label">Explanations</span>' + window.CA_LEARN.modeToggle() + "</div>" : "") +
       '<label class="dash-field"><span class="dash-field__label">Timeframe</span><select class="dash-select" data-control="tf">' +
         UI.TIMEFRAMES.map(function (t) { return '<option value="' + t.key + '">' + t.label + "</option>"; }).join("") + "</select></label>" +
       '<div class="dash-field dash-field--sort"><label class="dash-field__label" for="' + id + '-sort">Sort by</label>' +
         '<div class="dash-field__row"><select class="dash-select" id="' + id + '-sort" data-control="sort">' +
           SORTS.map(function (s) { return '<option value="' + s.key + '">' + s.label + "</option>"; }).join("") + "</select>" +
         '<button type="button" class="dash-icon-btn" data-control="dir"></button></div></div>' +
-      (ordering ? '<div class="dash-field dash-order"><span class="dash-field__label" id="' + id + '-order-label">Your order</span>' +
+      (ordering ? '<div class="dash-field dash-order"><span class="dash-field__label dash-sr" id="' + id + '-order-label">Your order</span>' +
         '<div class="dash-field__row">' +
           '<button type="button" class="dash-select dash-order__btn" data-control="custom" aria-pressed="false" aria-describedby="' + id + '-order-label">' + ICONS.order + "Custom order</button>" +
           '<button type="button" class="dash-select dash-order__btn dash-order__done" data-control="done" hidden>Done</button>' +
           '<button type="button" class="dash-select dash-order__btn" data-control="reset" hidden>Reset to default</button>' +
         "</div></div>" : "") +
-      (pro ? '<div class="dash-field dash-columns"><span class="dash-field__label" id="' + id + '-cols-label">Columns</span>' +
+      (pro ? '<div class="dash-field dash-columns"><span class="dash-field__label dash-sr" id="' + id + '-cols-label">Choose columns:</span>' +
         '<button type="button" class="dash-select dash-columns__btn" aria-expanded="false" aria-controls="' + id + '-cols" aria-labelledby="' + id + '-cols-label ' + id + '-cols-btn" id="' + id + '-cols-btn">' +
           ICONS.columns + '<span class="dash-columns__count"></span></button>' +
         '<div class="dash-columns__panel" id="' + id + '-cols" role="group" aria-label="Columns to show" hidden>' +
@@ -154,12 +158,13 @@ window.CA_DASH_ASSETS = (function () {
               c.label + (c.always ? ' <span class="dash-check__note">(always shown)</span>' : "") + "</label>";
           }).join("") +
         "</div></div>" : "") +
-      (pro ? '<label class="dash-field dash-search"><span class="dash-field__label">Search</span>' +
-        '<span class="dash-search__box">' + ICONS.search + '<input type="search" class="dash-input" placeholder="Name or ticker" autocomplete="off" data-control="search"></span></label>' : "") +
       '<p class="dash-controls__note" aria-live="polite"></p>' +
       (ordering ? '<p class="dash-sr" aria-live="assertive" data-order-announce></p>' : "");
     container.insertAdjacentHTML("beforeend", UI.summary("assets"));
     container.appendChild(bar);
+    if (opts.modeSlot && window.CA_LEARN) {
+      opts.modeSlot.innerHTML = '<span class="dash-field__label">Explanations</span>' + window.CA_LEARN.modeToggle();
+    }
 
     var region = UI.el("div", "dash-assets");
     region.setAttribute("aria-live", "polite");
@@ -203,7 +208,7 @@ window.CA_DASH_ASSETS = (function () {
         bar.querySelector(".dash-columns").classList.toggle("is-inactive", state.view !== "list");
         colsBtn.disabled = state.view !== "list";
         var shown = COLUMNS.filter(function (c) { return !state.hidden[c.key]; }).length;
-        bar.querySelector(".dash-columns__count").textContent = shown + " of " + COLUMNS.length;
+        bar.querySelector(".dash-columns__count").textContent = shown === COLUMNS.length ? "Columns" : "Columns, " + shown + " of " + COLUMNS.length;
       }
     }
 
@@ -301,14 +306,13 @@ window.CA_DASH_ASSETS = (function () {
     /* ---- List ---- */
     function cell(c, a) {
       var tf = state.tf;
-      if (!a.market && !/^(name|ticker|score|verdict|reportDate|report)$/.test(c.key)) return c.key === "price" ? '<span class="dash-muted">No market data</span>' : "";
+      if (!a.market && !/^(name|score|verdict|reportDate|report)$/.test(c.key)) return c.key === "price" ? '<span class="dash-muted">No market data</span>' : "";
       switch (c.key) {
         case "name": return '<a class="dash-row__link" href="' + UI.esc(opts.href(a)) + '">' + UI.logo(a, "sm") + '<span class="dash-row__name">' + UI.esc(a.name) +
-          "</span>" + (pro ? "" : ' <span class="dash-muted">' + UI.esc(a.ticker) + "</span>") + "</a>";
-        case "ticker": return UI.esc(a.ticker);
+          '</span> <span class="dash-row__ticker dash-muted">' + UI.esc(a.ticker) + "</span></a>";
         case "price": return UI.price(a.price);
-        case "change": return UI.changeUsd(a.priceChangeUsd[tf], a.priceChange[tf], "price", { stack: true });
-        case "h1": case "h24": case "d7": return UI.changeUsd(a.priceChangeUsd[c.key], a.priceChange[c.key], "price", { stack: true });
+        case "change": return UI.changeUsd(a.priceChangeUsd[tf], a.priceChange[tf], "price", { stack: true, pctFirst: true });
+        case "h1": case "h24": case "d7": return UI.changeUsd(a.priceChangeUsd[c.key], a.priceChange[c.key], "price", { stack: true, pctFirst: true });
         case "marketCap": return UI.usd(a.marketCap);
         case "volume": return UI.usd(a.volume24h);
         case "spark": return UI.sparkline(a.sparkline7d, 96, 28);
@@ -338,7 +342,7 @@ window.CA_DASH_ASSETS = (function () {
       });
       var edit = state.editing;
       return '<div class="dash-table-wrap"><table class="dash-table' + (pro ? " dash-table--pro" : "") + '">' +
-        '<caption class="dash-sr">Assets, ' + (state.sort === "custom" ? "in your custom order" : "sorted by " + sortLabel() + ", " + (state.dir === "desc" ? "high to low" : "low to high")) + "</caption>" +
+        '<caption class="dash-sr">Cryptocurrencies, ' + (state.sort === "custom" ? "in your custom order" : "sorted by " + sortLabel() + ", " + (state.dir === "desc" ? "high to low" : "low to high")) + "</caption>" +
         "<thead><tr>" + (edit ? '<th scope="col" class="dash-col--order"><span class="dash-sr">Order</span></th>' : "") + cols.map(header).join("") + "</tr></thead><tbody>" +
         list.map(function (a) {
           return '<tr class="dash-row" data-id="' + UI.esc(a.id) + '" data-href="' + UI.esc(opts.href(a)) + '">' + (edit ? '<td class="dash-col--order">' + orderBar(a) + "</td>" : "") + cols.map(function (c) {
@@ -360,10 +364,10 @@ window.CA_DASH_ASSETS = (function () {
        buttons) and snaps each card to the centre; the cards either side
        turn away and fade, so the row reads as a wheel. No autoplay. */
     function carouselHtml(cards) {
-      return '<div class="dash-carousel dash-big" role="region" aria-roledescription="carousel" aria-label="Assets">' +
-        '<button type="button" class="dash-carousel__btn dash-carousel__btn--prev" aria-label="Previous asset">‹</button>' +
+      return '<div class="dash-carousel dash-big" role="region" aria-roledescription="carousel" aria-label="Cryptocurrencies">' +
+        '<button type="button" class="dash-carousel__btn dash-carousel__btn--prev" aria-label="Previous cryptocurrency">‹</button>' +
         '<div class="dash-cards" tabindex="0">' + cards + "</div>" +
-        '<button type="button" class="dash-carousel__btn dash-carousel__btn--next" aria-label="Next asset">›</button>' +
+        '<button type="button" class="dash-carousel__btn dash-carousel__btn--next" aria-label="Next cryptocurrency">›</button>' +
         '<p class="dash-carousel__count" aria-live="polite"></p></div>';
     }
     function carousel(root) {
@@ -592,7 +596,7 @@ window.CA_DASH_ASSETS = (function () {
       var cardsHtml = view === "list" ? "" : list.map(card).join("") + (opts.redacted ? locked(redactedCount, lockedCard) : "");
       region.innerHTML = list.length ? (view === "carousel" ? carouselHtml(cardsHtml)
         : view === "cards" ? '<div class="dash-big"><div class="dash-cards dash-cards--grid">' + cardsHtml + "</div></div>" : table(list))
-        : '<p class="dash-empty">No assets match “' + UI.esc(state.query) + "”.</p>";
+        : '<p class="dash-empty">No cryptocurrencies match “' + UI.esc(state.query) + "”.</p>";
       if (list.length && view === "carousel") carousel(region.querySelector(".dash-carousel"));
       if (state.editing) markPositions();
       // Keep the unfiltered height while a search narrows the list, so the
@@ -686,14 +690,20 @@ window.CA_DASH_ASSETS = (function () {
         if (readFlag(opts.storageKey + ":sort") !== "other") state.sort = "custom";
       }
       render();
+    }).catch(function () {
+      // This list is the top of the page: say so, never leave it blank.
+      bar.hidden = true;
+      region.innerHTML = '<p class="dash-empty">We couldn\u2019t load the cryptocurrencies. <button type="button" class="dash-retry" data-retry>Try again</button></p>';
+      region.querySelector("[data-retry]").addEventListener("click", function () { location.reload(); });
     });
   }
 
   var PINNED = ["btc", "eth"];
-  // Our score out of its scale (the research API rates out of 10).
+  // Our score out of its scale (the research API rates out of 10), always with
+  // two decimals, as the reports write it: 6.30, not 6.3.
   function score(a) {
     if (a.canaryScore == null) return '<span class="dash-muted">n/a</span>';
-    return (Math.round(a.canaryScore * 100) / 100) + ' <span class="dash-muted">/ ' + (a.scoreMax || 10) + "</span>";
+    return Number(a.canaryScore).toFixed(2) + ' <span class="dash-muted">/ ' + (a.scoreMax || 10) + "</span>";
   }
   // The full written report (/reports/<slug>/, item 407).
   function reportHref(a) { return "/reports/" + encodeURIComponent(a.id) + "/"; }

@@ -1,0 +1,178 @@
+/*
+ * The Free, Pro and Enterprise dashboards' home page (.dash--home), in the
+ * owner's order (2026-12-30): Cryptocurrencies, Market map, Fear & Greed
+ * Index, reviews. The look follows the coin pages (coin-page.css): wide
+ * page, thin rules, no filled panels. Theme tokens only. Load after
+ * dashboard.css, which holds the parts shared with the coin pages.
+ */
+.dash--home { max-width: 90rem; padding-top: calc(var(--site-header-h, 0px) + 1.5rem); }
+.dash--home .dash-title { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); font-weight: 700; }
+.dash--home .dash-title .dash-pro-tag { font-weight: 400; letter-spacing: 0.02em; }
+.dash--home .dash-sub { margin-top: 0.375rem; font-size: 1rem; }
+.dash--home .dash-section { padding: clamp(1.75rem, 3vw, 2.25rem) 0; }
+.dash--home .dash-section__title { margin-bottom: 1rem; font-size: 1.375rem; font-weight: 700; }
+.dash-head__side { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.dash-mode { display: flex; align-items: center; gap: 0.625rem; }
+.dash-mode .dash-field__label { font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+.dash-mode .learn-mode { border-color: var(--rule); }
+.dash-mode .learn-mode__btn { min-height: 34px; }
+
+/* ---- Cryptocurrencies: controls ------------------------------------------------ */
+.dash-crypto { padding: 1.25rem 0 clamp(1.75rem, 3vw, 2.25rem); }
+.dash--home .dash-controls { align-items: center; gap: 0.625rem 0.75rem; margin-bottom: 0.5rem; }
+.dash--home .dash-controls[hidden] { display: none; }
+.dash--home .dash-controls .dash-field { flex-direction: row; align-items: center; gap: 0.5rem; }
+.dash--home .dash-controls .dash-field__label { font-size: 0.875rem; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.dash--home .dash-controls .dash-seg,
+.dash--home .dash-controls .dash-select,
+.dash--home .dash-controls .dash-input,
+.dash--home .dash-controls .dash-icon-btn { border-color: var(--rule); }
+.dash--home .dash-controls .dash-select, .dash--home .dash-controls .dash-input { font-size: 0.9375rem; }
+.dash--home .dash-seg__btn { padding: 0 0.75rem; }
+.dash--home .dash-columns__btn { min-width: 0; padding: 0 0.875rem; }
+.dash--home .dash-columns__panel { left: auto; right: 0; }
+.dash--home .dash-search { flex: 1 1 8rem; max-width: 18rem; }
+.dash--home .dash-search__box { width: 100%; }
+/* Takes no room until there is something to say. */
+.dash--home .dash-controls__note { min-height: 0; }
+.dash--home .dash-controls__note:empty { display: none; }
+/* Room for the list while it loads, so the sections below don't jump. */
+.dash--home .dash-assets:empty { min-height: 34rem; }
+
+/* ---- Cryptocurrencies: table ----------------------------------------------------- */
+/* Borders on the cells (not the row), so the name that stays in view while
+   the table scrolls keeps its line. */
+.dash--home .dash-table { border-collapse: separate; border-spacing: 0; font-size: 0.9375rem; }
+.dash--home .dash-table th, .dash--home .dash-table td { padding: 0 0.5rem; }
+.dash--home .dash-table thead th { height: 2.75rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.dash--home .dash-sort { gap: 0.25rem; font-weight: inherit; }
+.dash--home .dash-table tbody th, .dash--home .dash-table tbody td { height: 3.75rem; border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, var(--ground)); }
+.dash--home .dash-row__name { font-weight: 600; }
+.dash--home .dash-row--locked .dash-row__name { font-weight: 400; }
+.dash--home .dash-row__ticker { font-size: 0.8125rem; }
+/* The % in front, the dollars small underneath. */
+.dash-change--pct { justify-items: end; }
+.dash--home .dash-change--pct .dash-change__sub { color: var(--muted); font-size: 0.75rem; }
+@media (min-width: 768px) {
+  /* A window too narrow for every column scrolls the table sideways; the
+     name stays in view. */
+  .dash--home .dash-table .dash-col--name { position: sticky; left: 0; z-index: 1; background: var(--ground); }
+  .dash--home .dash-row:hover .dash-col--name { background: color-mix(in srgb, var(--ink) 4%, var(--ground)); }
+}
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .dash--home { padding-left: 1.75rem; padding-right: 1.75rem; }
+  .dash--home .dash-table--pro .dash-spark { width: 72px; }
+  .dash--home .dash-table--pro .dash-row__link { gap: 0.5rem; }
+  .dash--home .dash-table--pro { font-size: 0.875rem; }
+  .dash--home .dash-table--pro th, .dash--home .dash-table--pro td { padding: 0 0.375rem; }
+}
+
+/* Phones: two short lines a token. Name and price, then our score and
+   verdict (Free: market cap) and the change over the chosen timeframe.
+   Everything else is in Cards and on the token's own page. */
+@media (max-width: 767px) {
+  .dash--home .dash-assets--list .dash-table, .dash--home .dash-assets--list .dash-table tbody { display: block; }
+  .dash--home .dash-assets--list .dash-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dash--home .dash-assets--list .dash-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+  }
+  .dash--home .dash-assets--list .dash-row > * { display: none; height: auto; padding: 0; background: none; border: 0; }
+  .dash--home .dash-assets--list .dash-row > *::before { content: none; }
+  .dash--home .dash-assets--list .dash-row > .dash-col--name { display: block; grid-area: 1 / 1 / 2 / 3; font-size: 1rem; }
+  .dash--home .dash-assets--list .dash-row > .dash-col--price { display: block; grid-area: 1 / 3; font-size: 1rem; font-weight: 600; text-align: right; }
+  .dash--home .dash-assets--list .dash-row > .dash-col--score { display: block; grid-area: 2 / 1; }
+  .dash--home .dash-assets--list .dash-row > .dash-col--verdict { display: block; grid-area: 2 / 2; min-width: 0; }
+  .dash--home .dash-assets--list .dash-table:not(.dash-table--pro) .dash-row > .dash-col--marketCap { display: block; grid-area: 2 / 1 / 3 / 3; color: var(--muted); text-align: left; }
+  .dash--home .dash-assets--list .dash-table:not(.dash-table--pro) .dash-row > .dash-col--marketCap:not(:empty)::before { content: "Market cap "; }
+  .dash--home .dash-assets--list .dash-row > .is-hl, .dash--home .dash-assets--list .dash-row > .dash-col--change { display: block; grid-area: 2 / 3; text-align: right; }
+  .dash--home .dash-assets--list .dash-row > .is-hl .dash-change__sub, .dash--home .dash-assets--list .dash-row > .dash-col--change .dash-change__sub { display: none; }
+  .dash--home .dash-assets--list .dash-row--locked > .dash-col--price { font-size: 0.875rem; font-weight: 400; }
+  .dash--home .dash-assets--list.is-ordering .dash-row > .dash-col--order { display: block; grid-area: 3 / 1 / 4 / 4; }
+  .dash--home .dash-assets--list.is-ordering .dash-row > .dash-col--name, .dash--home .dash-assets--list.is-ordering .dash-row > .dash-col--price { grid-row: 1; }
+  .dash--home .dash-row__link { max-width: 100%; }
+
+  .dash--home .dash-controls .dash-seg { flex: 1 1 100%; }
+  .dash--home .dash-controls .dash-seg__btn { flex: 1; justify-content: center; }
+  /* Three rows: the views; search and timeframe; sort and custom order. */
+  .dash--home .dash-controls { gap: 0.625rem 0.5rem; }
+  .dash--home .dash-controls > .dash-field { flex: 0 0 auto; }
+  .dash--home .dash-controls > .dash-search { flex: 1 1 8rem; max-width: none; }
+  .dash--home .dash-controls > .dash-field--sort { flex: 1 1 11rem; min-width: 0; }
+  .dash--home .dash-field--sort .dash-field__row { flex: 1; min-width: 0; }
+  .dash--home .dash-field--sort .dash-select { flex: 1; min-width: 0; }
+  .dash--home .dash-controls .dash-field__label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0);
+  }
+  .dash--home .dash-order__btn { padding: 0 0.625rem; gap: 0.375rem; font-size: 0.875rem; }
+  .dash--home .dash-columns { display: none; }   /* the phone list has no columns */
+}
+
+/* ---- Cryptocurrencies: cards ------------------------------------------------------- */
+.dash--home .dash-cards--grid { grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
+.dash--home .dash-cards--grid .dash-card.dash-card { min-height: 0; padding: 1.25rem; border-radius: 8px; }
+.dash--home .dash-cards--grid .dash-card__name { font-size: 1.125rem; font-weight: 600; }
+.dash--home .dash-cards--grid .dash-card__price { margin-top: 0.75rem; font-size: 1.75rem; font-weight: 600; }
+.dash--home .dash-cards--grid .dash-card__spark .dash-spark { height: 44px; }
+.dash--home .dash-cards--grid .dash-card__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem 1rem; margin-top: 1rem; }
+.dash--home .dash-cards--grid .dash-card__stats div { gap: 0.25rem; font-size: 0.8125rem; }
+.dash--home .dash-cards--grid .dash-card__stats dd { flex-wrap: wrap; gap: 0.125rem 0.5rem; font-size: 0.9375rem; white-space: normal; }
+.dash--home .dash-cards--grid .dash-card__stats .dash-change--stack { justify-items: start; }
+.dash--home .dash-cards--grid .dash-card__report { margin-top: 0.75rem; }
+.dash--home .dash-upsell { margin-top: 1.25rem; }
+
+/* ---- Enterprise: bespoke reports ---------------------------------------------------- */
+.dash--home .dash-section--reports { border-top: 1px solid var(--rule); }
+
+/* ---- Market map ----------------------------------------------------------------------- */
+/* The map style sits in one row with the map's own drop-downs. */
+.dash-map { position: relative; }
+.dash--home .dash-map .dash-select { border-color: var(--rule); font-size: 0.9375rem; }
+@media (min-width: 640px) {
+  .dash-map .dash-map-style { position: absolute; z-index: 1; top: 0; left: 0; margin: 0; }
+  .dash-map .dash-map-style .dash-select { min-width: 13rem; }
+  .dash-map .bubbles__controls { padding-left: 14rem; }
+}
+@media (max-width: 639px) { .dash-map .dash-map-style { display: flex; margin-bottom: 0.75rem; } }
+.dash--home .bubbles__chart { margin-top: 0.25rem; }
+@media (min-width: 1024px) { .dash--home .bubbles__chart { height: 430px; } }
+.dash--home .bubbles__callout:empty { display: none; }
+.dash--home .bubbles__legend { min-height: 0; }
+
+/* ---- Fear & Greed Index, with the ETF flows beside it ------------------------------------ */
+.dash--home .dash-strip { margin-top: 0; }
+@media (min-width: 1024px) {
+  .dash--home .dash-strip { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 0; }
+  .dash--home .dash-strip__item + .dash-strip__item { margin-left: 2rem; padding-left: 2rem; border-left: 1px solid var(--rule); }
+}
+/* Earlier readings: one a line, value on the right. */
+.dash--home .dash-fg__history { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 1rem; }
+.dash--home .dash-fg__history div { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.5rem; border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+.dash--home .dash-fg__history div:last-child { border-bottom: 0; }
+.dash--home .dash-fg__history .dash-label { font-size: 0.9375rem; letter-spacing: 0; text-transform: none; }
+.dash--home .dash-fg__history dd { margin: 0; font-size: 0.9375rem; }
+.dash--home .dash-fg__past { font-size: inherit; font-weight: 600; }
+.dash--home .dash-fg__value { font-weight: 700; }
+.dash--home .dash-etf__chart { max-width: 26rem; height: auto; }
+
+/* ---- Leave a review: what it is on the left, the form in its own window ------------------ */
+.dash-review .rv-form { max-width: none; margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 8px; }
+@media (min-width: 1024px) {
+  .dash-review { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .dash-review .rv-form { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 1rem 2rem; min-height: 0; margin-top: 0; padding: 1.5rem; }
+  .dash-review .rv-form > * { grid-column: 1 / -1; }
+  .dash-review .rv-form > fieldset { grid-column: 1; }
+  .dash-review .rv-form > div:not(.rv-actions) { grid-column: 2; grid-row: 2 / span 2; }
+  .dash-review .rv-form > .rv-form__status { grid-row: 1; }
+  .dash-review .rv-form > fieldset:first-of-type { grid-row: 2; }
+  .dash-review .rv-form > fieldset ~ fieldset { grid-row: 3; }
+  .dash-review .rv-form > .rv-consent { grid-row: 4; }
+  .dash-review .rv-form > .rv-form__error { grid-row: 5; }
+  .dash-review .rv-form > .rv-form__ok { grid-row: 6; }
+  .dash-review .rv-form > .rv-actions { grid-row: 7; }
+  .dash-review .rv-form textarea { min-height: 11rem; }
+}

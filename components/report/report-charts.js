@@ -19,6 +19,7 @@
  *   bars     amounts on one scale, with levels that matter marked; a unit
  *            switch (ETH, % of supply, USD) where the data allows
  *   groups   a few measures, each on its own scale, against earlier windows
+ *            (a fall is drawn to the left of zero, and then one unit is one scale)
  *   gauge    one share against the lines that score it
  *   stacks   how a whole splits, on a shared scale or each row as its whole
  * Report Format 2.0 (research Framework v6, work package 8c) adds eight:
@@ -526,16 +527,31 @@
   /* ---- kind "groups": measures against earlier windows ------------------- */
   function groupsChart(card, d) {
     const { plot, sub, tableHost } = chrome(card);
+    // "changes" compares three dated windows: now, 30 days before, a year
+    // earlier. Data that sets it on anything else is drawn as plain bars
+    // (HYPE, 2026-12-29: two bars a group, and the whole chart failed to load).
+    const windows = d.changes && d.groups.every((g) => g.bars.length === 3 && g.bars.every((b) => b.when));
     // A value as text: dollars short on the bar ($30.82B), in full in the
     // label and the table.
     const onBar = (v, unit) => unit === "usd" ? "$" + short(v) : unit === "%" ? full(v, 2) + "%" : full(v);
     return () => {
       plot.textContent = "";
       const box = el("div", { cls: "rd-cc__groups" });
+      // A fall is a bar to the left of zero. Groups in one unit then share one
+      // scale, so a fall of 45% is never drawn shorter than one of 43%.
+      const falls = d.groups.some((g) => g.bars.some((b) => b.value < 0));
+      const oneScale = falls && d.groups.every((g) => g.unit === d.groups[0].unit);
+      const scaleOf = (g) => {
+        const vals = (oneScale ? d.groups : [g]).flatMap((x) => x.bars.map((b) => b.value));
+        const top = Math.max(...vals), low = Math.min(...vals);
+        return { max: g.max || d.max || (top > 0 || !falls ? niceMax(top * 1.02) : 0), min: low < 0 ? -niceMax(-low * 1.02) : 0 };
+      };
       d.groups.forEach((g, gi) => {
         // a group may fix its own scale (a share of a whole runs to 100), and a
         // line may belong to one group only (its `group` index)
-        const max = g.max || d.max || niceMax(Math.max(...g.bars.map((b) => b.value)) * 1.02);
+        const { max, min } = scaleOf(g);
+        const at = (v) => (Math.max(min, Math.min(v, max)) - min) / (max - min) * 100;
+        const zero = at(0);
         const glines = (d.lines || []).filter((l) => l.group == null || l.group === gi);
         const cur = g.bars[0].value;
         const marked = g.bars.some((b) => b.highlight);
@@ -543,23 +559,26 @@
         const long = g.bars.some((b) => String(b.label).length > 14);
         const sec = el("div", { cls: "rd-cc__group" + (long ? " rd-cc__group--long" : "") }, el("p", { cls: "rd-cc__glab", text: g.label }));
         g.bars.forEach((b, k) => {
-          const ch = d.changes && k ? ` (now ${signed(pct(cur, b.value))})` : "";
+          const ch = windows && k ? ` (now ${signed(pct(cur, b.value))})` : "";
           const desc = `${g.label}, ${b.label}${b.when ? " (" + b.when + ")" : ""}: ${fmtUnit(b.value, g.unit)}${ch}`;
           const on = marked ? b.highlight : k === 0;
-          const track = el("span", { cls: "rd-cc__qtrack" }, el("span", { cls: "rd-cc__qbar " + (on ? "rd-cc__c1" : "rd-cc__qbar--then"), style: "width:" + (Math.min(b.value, max) / max * 100).toFixed(2) + "%" }));
-          glines.forEach((l) => track.append(el("span", { cls: "rd-cc__tline", style: "left:" + (l.at / max * 100).toFixed(2) + "%", "aria-hidden": "true" })));
+          const down = b.value < 0;
+          const place = min < 0 ? "left:" + Math.min(zero, at(b.value)).toFixed(2) + "%;" : "";
+          const track = el("span", { cls: "rd-cc__qtrack" }, el("span", { cls: "rd-cc__qbar " + (down ? "rd-cc__qbar--down " : "") + (on ? "rd-cc__c1" : "rd-cc__qbar--then"), style: place + "width:" + Math.abs(at(b.value) - zero).toFixed(2) + "%" }));
+          if (min < 0) track.append(el("span", { cls: "rd-cc__qzero", style: "left:" + zero.toFixed(2) + "%", "aria-hidden": "true" }));
+          glines.forEach((l) => track.append(el("span", { cls: "rd-cc__tline", style: "left:" + at(l.at).toFixed(2) + "%", "aria-hidden": "true" })));
           sec.append(el("div", { cls: "rd-cc__qrow", tabindex: "0", role: "img", "aria-label": desc, title: desc }, [
             el("span", { cls: "rd-cc__qlab", text: b.label }), track,
             el("span", { cls: "rd-cc__qval", text: onBar(b.value, g.unit) })
           ]));
         });
-        const note = d.changes ? `Last 30 days: ${signed(pct(cur, g.bars[1].value))} on the 30 days before, ${signed(pct(cur, g.bars[2].value))} on a year earlier` : g.note;
+        const note = windows ? `Last 30 days: ${signed(pct(cur, g.bars[1].value))} on the 30 days before, ${signed(pct(cur, g.bars[2].value))} on a year earlier` : g.note;
         if (note) sec.append(el("p", { cls: "rd-cc__gnote", text: note }));
         box.append(sec);
       });
       plot.append(box);
       if (d.lines && d.lines.length) plot.append(el("p", { cls: "rd-cc__lnote", text: "Dashed lines: " + d.lines.map((l) => l.label).join("; ") + "." }));
-      if (d.changes) {
+      if (windows) {
         sub.textContent = `30-day daily means. Last 30 days: ${d.groups[0].bars[0].when}; 30 days before: ${d.groups[0].bars[1].when}; a year earlier: ${d.groups[0].bars[2].when}. Each measure has its own scale, from zero.`;
         setTable(tableHost, "30-day daily means", ["Measure", ...d.groups[0].bars.map((b) => `${b.label} (${b.when})`), "Change on 30 days before", "Change on a year earlier"],
           d.groups.map((g) => [g.label, ...g.bars.map((b) => full(b.value)), signed(pct(g.bars[0].value, g.bars[1].value)), signed(pct(g.bars[0].value, g.bars[2].value))]));

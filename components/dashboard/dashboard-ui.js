@@ -99,7 +99,8 @@ window.CA_DASH_UI = (function () {
   // Dollar and % change together: "▼ −$1,284.50 (−1.87%)". kind "price"
   // shows dollars and cents; "compact" (market cap, volume) shows $2.31B.
   // opts.stack puts the dollar on top and the % below in smaller text
-  // (list view); opts.big for the card headline.
+  // (list view), or the other way round with opts.pctFirst; opts.big for the
+  // card headline.
   function changeUsd(usdValue, pctValue, kind, opts) {
     if (missing(pctValue) || missing(usdValue)) return NA;
     var o = opts || {};
@@ -107,6 +108,10 @@ window.CA_DASH_UI = (function () {
     var arrow = '<span class="dash-change__arrow" aria-hidden="true">' + (dir === "up" ? "▲" : dir === "down" ? "▼" : "–") + "</span>";
     var money = kind === "compact" ? signedUsd(usdValue) : signedPrice(usdValue);
     var cls = "dash-change dash-change--usd dash-change--" + dir + (o.big ? " dash-change--big" : "") + (o.stack ? " dash-change--stack" : "");
+    if (o.stack && o.pctFirst) {
+      return '<span class="' + cls + ' dash-change--pct"><span class="dash-change__main">' + arrow + pct(pctValue, o.decimals) + "</span>" +
+        '<span class="dash-change__sub">' + money + "</span></span>";
+    }
     if (o.stack) {
       return '<span class="' + cls + '"><span class="dash-change__usd">' + arrow + money + "</span>" +
         '<span class="dash-change__pct">' + arrow + pct(pctValue, o.decimals) + "</span></span>";
@@ -197,7 +202,7 @@ window.CA_DASH_UI = (function () {
       return '<div><dt class="dash-label">' + label + "</dt><dd><span class=\"dash-fg__past\">" + p.value + "</span> " + esc(p.label) + "</dd></div>";
     }
     return '<div class="dash-fg">' +
-      '<h3 class="dash-panel-title">Fear &amp; Greed Index' + explain("fear-greed") + "</h3>" +
+      '<h2 class="dash-section__title">Fear &amp; Greed Index' + explain("fear-greed") + "</h2>" +
       '<div class="dash-fg__main">' + gauge(fg) +
         '<p class="dash-fg__now"><span class="dash-fg__value">' + fg.value + '</span><span class="dash-fg__label">' + esc(fg.label) + "</span></p></div>" +
       '<dl class="dash-fg__history">' + past("Yesterday", fg.yesterday) + past("Last week", fg.lastWeek) + past("Last month", fg.lastMonth) + "</dl>" +
@@ -208,7 +213,7 @@ window.CA_DASH_UI = (function () {
       "</div>";
   }
 
-  // Market-wide strip: Fear & Greed, then BTC and ETH ETF flows.
+  // The Fear & Greed Index section, with the BTC and ETH ETF flows beside it.
   function marketStrip(container) {
     var api = window.CA_DASH_API;
     return Promise.all([api.getFearGreed(), api.getEtfFlows()]).then(function (r) {
@@ -219,7 +224,7 @@ window.CA_DASH_UI = (function () {
       // A panel whose sources are all down is left out, never filled in.
       container.innerHTML =
         (fg ? '<div class="dash-strip__item">' + fearGreedPanel(fg) + "</div>" : "") +
-        (btc || eth ? '<div class="dash-strip__item"><h3 class="dash-panel-title">Spot ETF flows' + explain("etf-flows") + '</h3><div class="dash-etfs">' +
+        (btc || eth ? '<div class="dash-strip__item"><h2 class="dash-section__title">Spot ETF flows' + explain("etf-flows") + '</h2><div class="dash-etfs">' +
           etfPanel(btc) + etfPanel(eth) + "</div>" +
           (btc && eth ? summary("etfFlows", { btcDir: b7 >= 0 ? "inflows" : "outflows", ethDir: e7 >= 0 ? "inflows" : "outflows" }, flows) : "") + "</div>" : "");
       container.hidden = !fg && !btc && !eth;

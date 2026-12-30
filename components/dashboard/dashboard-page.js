@@ -1,10 +1,11 @@
 /*
  * Starts whichever dashboard page this is, from <main data-dash-page="...">:
- *   free     Free dashboard: market strip, Bitcoin and Ethereum, market map
- *            of Bitcoin and Ethereum
- *   pro      Pro dashboard: market strip, market map (3 styles), all assets
+ *   free     Free dashboard, in the owner's order (2026-12-30):
+ *            Cryptocurrencies (Bitcoin and Ethereum), Market map, Fear &
+ *            Greed Index with the ETF flows, Leave a review
+ *   pro      Pro dashboard: the same order, with every token we cover
  *   enterprise  Enterprise dashboard: the Pro dashboard plus "Your bespoke
- *            reports" (dashboard-reports.js) at the top
+ *            reports" (dashboard-reports.js) after Cryptocurrencies
  *   detail   Asset detail: data-asset="btc" (Free pages) or ?id=... (Pro)
  *   bubbles  The three bubble map variations, for comparison
  * data-pro marks Pro pages; the Free BTC/ETH pages also show the Pro
@@ -39,7 +40,7 @@ function caDashStart(main, user) {
   // shows one at a time. only: the asset ids to show (all when left out).
   function mapSwitcher(href, only) {
     var styles = q("[data-map-style]"), maps = {};
-    styles.closest("label").insertAdjacentHTML("beforebegin", UI.summary("marketMap"));
+    styles.closest(".dash-map").insertAdjacentHTML("beforebegin", UI.summary("marketMap"));
     Array.prototype.forEach.call(main.querySelectorAll("[data-map]"), function (box) {
       maps[box.getAttribute("data-map")] = box;
       window.CA_BUBBLES.mount(box, box.getAttribute("data-map"), { href: href, only: only });
@@ -53,7 +54,7 @@ function caDashStart(main, user) {
 
   if (page === "free") {
     window.CA_DASH_ASSETS.mount(q("[data-assets]"), {
-      pro: false, storageKey: "ca-dash-view-free", defaultView: "cards",
+      pro: false, storageKey: "ca-dash-view-free", defaultView: "list", modeSlot: q("[data-mode-slot]"),
       href: function (a) { return encodeURIComponent(a.id) + "/"; },
       only: ["btc", "eth"],
       redacted: true
@@ -71,7 +72,7 @@ function caDashStart(main, user) {
   if (page === "pro" || page === "enterprise") {
     mapSwitcher(function (a) { return "asset/?id=" + encodeURIComponent(a.id); });
     window.CA_DASH_ASSETS.mount(q("[data-assets]"), {
-      pro: true, storageKey: "ca-dash-view-" + page, defaultView: "list", customOrder: true,
+      pro: true, storageKey: "ca-dash-view-" + page, defaultView: "list", customOrder: true, modeSlot: q("[data-mode-slot]"),
       href: function (a) { return "asset/?id=" + encodeURIComponent(a.id); }
     });
   }

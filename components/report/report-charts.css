@@ -127,6 +127,9 @@ body.rd-page { --cc-1: #262626; --cc-2: #8A8A8A; --cc-3: #000000; --cc-4: #2E6FB
 .rd-cc__qlab { text-align: right; }
 .rd-cc__qtrack { position: relative; height: 20px; }
 .rd-cc__qbar { position: absolute; left: 0; top: 0; bottom: 0; background: currentColor; border-radius: 0 4px 4px 0; }
+/* A fall: its bar ends to the left of the zero line. */
+.rd-cc__qbar--down { border-radius: 4px 0 0 4px; }
+.rd-cc__qzero { position: absolute; top: -5px; bottom: -5px; border-left: 1px solid var(--muted); }
 .rd-cc__qbar--then { color: color-mix(in srgb, var(--muted) 55%, transparent); }
 .rd-cc__q--nolines { padding-top: 6px; }
 .rd-cc__groups { display: grid; gap: 14px; }
