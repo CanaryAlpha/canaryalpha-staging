@@ -14,34 +14,29 @@
 window.CA_SITE_LINKS = {
   // Menu drop-down, top to bottom. loggedOut: only shown when logged out;
   // a logged-in user gets the My account group (below) in their place.
-  // loggedIn: only shown when logged in. (Suggestions shows to everyone:
-  // the page itself sends logged-out visitors to /login/.)
-  // Home ("./", the root) comes first here.
+  // loggedIn: only shown when logged in.
+  // Kept short (2026-12-30, the owner's request): one link per destination.
+  // The logo is the way home; Our process and Why us are on the home page
+  // around How it works; How we rate and the Glossary are reached from Learn;
+  // the footer lists them all, with Reviews and Suggestions.
   menu: [
-    { label: "Home", href: "./" },
-    { label: "Our process", href: "#our-process" },
     { label: "How it works", href: "#how-it-works" },
-    { label: "Why us", href: "#why-us" },
     { label: "Pricing", href: "#pricing" },
     { label: "FAQ", href: "#faq" },
     { label: "Learn", href: "learn/" },
-    { label: "How we rate", href: "how-we-rate/" },
     { label: "Sign up", href: "signup/", loggedOut: true },
     { label: "Log in", href: "login/", loggedOut: true },
-    { label: "Contact Us", href: "contact/" },
-    { label: "Reviews", href: "reviews/" },
-    { label: "Suggestions", href: "suggestions/" },
-    { label: "Glossary", href: "learn/glossary/" }
+    { label: "Contact Us", href: "contact/" }
   ],
 
   // The menu's My account group when logged in (site-header.js). An entry
   // with a tier shows only to members on that tier or higher; one marked
-  // admin only to admins.
+  // admin only to admins. Dashboard opens each plan's own dashboard, and an
+  // Enterprise member's has their bespoke reports at the top.
   dashboards: [
     { label: "Dashboard", href: "dashboard/" },
     { label: "Reports", href: "reports/" },
     { label: "Suggestions", href: "suggestions/" },
-    { label: "Bespoke reports", href: "dashboard/enterprise/", tier: "enterprise" },
     { label: "Settings", href: "account/" },
     // Admins only (publicMetadata.role "admin"). Hiding it is for display;
     // the admin pages and their API check the role on the server.

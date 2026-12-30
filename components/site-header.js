@@ -30,7 +30,7 @@
  *
  * Logged in or out comes ONLY from CA_AUTH (components/auth.js, loaded in
  * <head>). Logged out, the menu shows Log in and Sign up. Logged in, they
- * give way to a My account group (Dashboard, Reports, Settings)
+ * give way to a My account group (Dashboard, Reports, Suggestions, Settings)
  * and the bar gets an account button (name, plan, Log out).
  */
 (function () {
