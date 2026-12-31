@@ -36,7 +36,7 @@ window.CA_COIN_PAGE = (function () {
       // Always there, as the same call adds the sources line at the page's foot.
       '<p class="dash-meta" data-sample-note' + (c.mk ? "" : " hidden") + '></p>' +
       (c.pro ? '<p class="coin-id__score"><span class="dash-label">Canary score' + UI.explain("canary-score") + '</span><span class="coin-id__total">' +
-        window.CA_DASH_ASSETS.score(a) + "</span> " + window.CA_DASH_ASSETS.verdictTag(a.verdict) + UI.explain("verdict", "Verdict: " + a.verdict) + "</p>" : "") +
+        window.CA_DASH_ASSETS.score(a) + "</span> " + window.CA_DASH_ASSETS.verdictTag(a) + UI.explain("verdict", "Verdict: " + (a.grade || a.verdict)) + "</p>" : "") +
       '<div class="coin-reports"><h2 class="coin-side__title">Our research</h2>' + c.parts.reportRow(a) + "</div></header>";
   }
   // The day's low and high with the price between them, from the chart's own

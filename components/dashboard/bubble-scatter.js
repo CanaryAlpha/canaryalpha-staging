@@ -46,7 +46,7 @@
       var rs = B.radii(assets.map(function (a) { return v.size === "volume" ? a.volume24h : a.marketCap; }), rMin, rMax);
       var nodes = {};
       assets.forEach(function (a, i) {
-        var c = v.color === "verdict" ? B.verdictColor(a.verdict) : B.directionColor(a.priceChange[tf]);
+        var c = v.color === "verdict" ? B.verdictColor(a.grade || a.verdict) : B.directionColor(a.priceChange[tf]);
         nodes[a.id] = { x: x(xs[i]), y: y(ys[i]), r: rs[i], fill: c.fill, stroke: c.stroke, text: a.ticker, sub: "" };
       });
 

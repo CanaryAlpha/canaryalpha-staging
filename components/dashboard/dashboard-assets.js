@@ -269,7 +269,7 @@ window.CA_DASH_ASSETS = (function () {
           "<div><dt>Market cap" + UI.explain("market-cap") + "</dt><dd>" + UI.usd(a.marketCap) + " " + UI.changeUsd(a.marketCapChangeUsd[ctf], a.marketCapChange[ctf], "compact", { stack: true }) + "</dd></div>" +
           "<div><dt>24h volume" + UI.explain("volume") + "</dt><dd>" + UI.usd(a.volume24h) + " " + UI.changeUsd(a.volumeChangeUsd[ctf], a.volumeChange[ctf], "compact", { stack: true }) + "</dd></div>" +
           (pro ? "<div><dt>Canary score" + UI.explain("canary-score") + "</dt><dd>" + score(a) + "</dd></div>" +
-            "<div><dt>Verdict" + UI.explain("verdict") + "</dt><dd>" + verdictTag(a.verdict) + "</dd></div>" : "") +
+            "<div><dt>Verdict" + UI.explain("verdict") + "</dt><dd>" + verdictTag(a) + "</dd></div>" : "") +
         "</dl>" +
         UI.cta(reportHref(a), "Read report", "dash-card__report") +
         "</article>";
@@ -283,7 +283,7 @@ window.CA_DASH_ASSETS = (function () {
         '<p class="dash-card__change"><span class="dash-label">Not listed on a tracked market yet</span></p>' +
         '<div class="dash-card__spark"></div>' +
         '<dl class="dash-card__stats">' +
-          (pro ? "<div><dt>Canary score</dt><dd>" + score(a) + "</dd></div><div><dt>Verdict</dt><dd>" + verdictTag(a.verdict) + "</dd></div>" : "") +
+          (pro ? "<div><dt>Canary score</dt><dd>" + score(a) + "</dd></div><div><dt>Verdict</dt><dd>" + verdictTag(a) + "</dd></div>" : "") +
         "</dl>" + UI.cta(reportHref(a), "Read report", "dash-card__report") + "</article>";
     }
     // A researched token the Free plan doesn't include: no name, no data.
@@ -318,7 +318,7 @@ window.CA_DASH_ASSETS = (function () {
         case "volume": return UI.usd(a.volume24h);
         case "spark": return UI.sparkline(a.sparkline7d, 96, 28);
         case "score": return score(a);
-        case "verdict": return verdictTag(a.verdict);
+        case "verdict": return verdictTag(a);
         case "reportDate": return UI.date(a.reportDate);
         case "report": return UI.cta(reportHref(a), "Read report");
       }
@@ -754,14 +754,18 @@ window.CA_DASH_ASSETS = (function () {
   // Verdict colour by family: deploy, hold (incl. staged DCA), watch, avoid.
   function verdictFamily(v) {
     var d = String(v || "").toLowerCase();
+    var letter = { a: "deploy-investment", b: "deploy-investment", c: "conditional-hold", d: "watch-list", f: "avoid" }[d];
+    if (letter) return letter;
     if (/avoid/.test(d)) return "avoid";
     if (/watch/.test(d)) return "watch-list";
     if (/deploy|buy|accumulate/.test(d)) return "deploy-investment";
     if (/hold|dca/.test(d)) return "conditional-hold";
     return "watch-list";
   }
-  function verdictTag(v) {
-    return '<span class="dash-verdict dash-verdict--' + verdictFamily(v) + '" title="' + UI.esc(v) + '">' + UI.esc(v) + "</span>";
+  // The grade (Framework 7.0), or the verdict of a report from before it.
+  function verdictTag(a) {
+    var v = a.grade || a.verdict;
+    return '<span class="dash-verdict dash-verdict--' + verdictFamily(v) + '" title="' + UI.esc(a.gradeLabel || v) + '">' + UI.esc(v) + "</span>";
   }
 
   return { mount: mount, verdictTag: verdictTag, score: score, scoresFirst: scoresFirst, reportHref: reportHref, reportLinks: reportLinks };

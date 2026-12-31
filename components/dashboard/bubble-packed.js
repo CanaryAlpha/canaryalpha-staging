@@ -81,7 +81,7 @@
       var ox = box.w / 2 - (minX + maxX) / 2 * k, oy = box.h / 2 - (minY + maxY) / 2 * k;
       var nodes = {};
       assets.forEach(function (a, i) {
-        var c = v.color === "verdict" ? B.verdictColor(a.verdict) : B.changeColor(a.priceChange[tf], tf);
+        var c = v.color === "verdict" ? B.verdictColor(a.grade || a.verdict) : B.changeColor(a.priceChange[tf], tf);
         nodes[a.id] = {
           x: ox + pos[i].x * k, y: oy + pos[i].y * k, r: rs[i] * k - 1.5, fill: c.fill, stroke: c.stroke,
           text: a.ticker, sub: UI.pct(a.priceChange[tf], 1)

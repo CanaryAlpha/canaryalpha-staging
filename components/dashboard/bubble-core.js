@@ -54,6 +54,8 @@ window.CA_BUBBLES = (function () {
   };
   function family(v) {
     var d = String(v || "").toLowerCase();
+    var letter = { a: "Deploy", b: "Deploy", c: "Hold / staged DCA", d: "Watch List", f: "Avoid" }[d];
+    if (letter) return letter;
     if (VERDICT_TOKENS[v]) return v;
     if (/avoid/.test(d)) return "Avoid";
     if (/watch/.test(d)) return "Watch List";
@@ -240,7 +242,7 @@ window.CA_BUBBLES = (function () {
     function label(a) {
       var tf = current.tf;
       return a.name + " (" + a.ticker + "): " + UI.price(a.price) + ", " + UI.tfLabel(tf) + " " + UI.signedPrice(a.priceChangeUsd[tf]) + " (" + UI.pct(a.priceChange[tf]) + ")" +
-        ", market cap " + UI.usd(a.marketCap) + ", Canary score " + (a.canaryScore == null ? "n/a" : Number(a.canaryScore).toFixed(2)) + " of " + (a.scoreMax || 10) + ", " + a.verdict + ". Press Enter for details.";
+        ", market cap " + UI.usd(a.marketCap) + ", Canary score " + (a.canaryScore == null ? "n/a" : Number(a.canaryScore).toFixed(2)) + " of " + (a.scoreMax || 10) + ", " + (a.grade || a.verdict) + ". Press Enter for details.";
     }
 
     function show(assetId) {
@@ -253,7 +255,7 @@ window.CA_BUBBLES = (function () {
           "<div><dt>Market cap</dt><dd>" + UI.usd(a.marketCap) + "</dd></div>" +
           "<div><dt>24h volume</dt><dd>" + UI.usd(a.volume24h) + "</dd></div>" +
           (current.extra ? current.extra(a) : "") +
-          "<div><dt>Canary score</dt><dd>" + UI.esc(a.canaryScore == null ? "n/a" : Number(a.canaryScore).toFixed(2)) + " / " + UI.esc(a.scoreMax || 10) + " · " + UI.esc(a.verdict) + "</dd></div>" +
+          "<div><dt>Canary score</dt><dd>" + UI.esc(a.canaryScore == null ? "n/a" : Number(a.canaryScore).toFixed(2)) + " / " + UI.esc(a.scoreMax || 10) + " · " + UI.esc(a.grade || a.verdict) + "</dd></div>" +
         "</dl>" +
         '<a class="bubbles__tip-open" href="' + UI.esc(opts.href(a)) + '">Open details</a>';
       tip.hidden = false;
