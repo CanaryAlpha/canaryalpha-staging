@@ -79,7 +79,14 @@ function caDashStart(main, user) {
 
   if (page === "detail") {
     var id = main.getAttribute("data-asset") || new URLSearchParams(location.search).get("id") || "";
+    // "Switch token": the Free pages have a folder each for Bitcoin and
+    // Ethereum; a paid member there is taken to their own plan's pages.
+    var tokenHref = function (t) {
+      var ask = "?id=" + encodeURIComponent(t.id);
+      return pro ? ask : tier === "pro" || tier === "enterprise" ? "../" + tier + "/asset/" + ask : "../" + encodeURIComponent(t.id) + "/";
+    };
     window.CA_DASH_DETAIL.render(q("[data-detail]"), id.toLowerCase(), {
+      tokenHref: tokenHref,
       pro: pro || tier === "pro" || tier === "enterprise", back: "../", backLabel: main.getAttribute("data-back-label") || (pro ? "Pro dashboard" : "Your dashboard")
     });
   }

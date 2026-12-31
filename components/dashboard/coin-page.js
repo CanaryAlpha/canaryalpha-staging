@@ -11,6 +11,10 @@
  * On a phone it is one column: name and price, tabs, chart, statistics,
  * then the rest.
  *
+ * "Switch token" at the top lists every token on the member's plan, so
+ * nobody has to go back to the dashboard for the next one (owner,
+ * 2026-12-30).
+ *
  * dashboard-detail.js fetches the data and hands it here, for every coin.
  * A part with no data (a coin with no market data, indicators, news or
  * education content) is left out with its tab.
@@ -174,6 +178,8 @@ window.CA_COIN_PAGE = (function () {
 
     container.innerHTML =
       '<div class="coin-top"><p class="dash-back"><a href="' + o.back + '">← ' + esc(o.backLabel) + "</a></p>" +
+        (o.tokenHref ? '<nav class="coin-switch" aria-label="Tokens"><button type="button" class="coin-switch__btn" aria-expanded="false" aria-controls="coin-switch-list">Switch token' +
+          '<svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg></button><ul id="coin-switch-list" hidden></ul></nav>' : "") +
         (L ? '<div class="coin-top__mode"><span class="dash-field__label">Explanations</span>' + L.modeToggle() + "</div>" : "") + "</div>" +
       '<div class="coin">' +
         '<div class="coin-side">' + identity(a, c) + '<div class="coin-facts">' + (mk ? stats(a) : "") + links(a) + (mk ? converter(a) + extremes(a) : "") + "</div></div>" +
@@ -189,7 +195,44 @@ window.CA_COIN_PAGE = (function () {
       });
       wireConverter(container, a.price);
     }
+    if (o.tokenHref) wireSwitch(container.querySelector(".coin-switch"), a.id, o.tokenHref);
     watchTabs(container);
+  }
+
+  /* ---- Switch token ------------------------------------------------------------ */
+  // The list: links, biggest market cap first, as the dashboard opens.
+  // Tokens with no market data come last. The server sends only the tokens
+  // the member's plan includes.
+  function tokenLinks(assets, current, href) {
+    return assets.slice().sort(function (x, y) { return (y.marketCap || 0) - (x.marketCap || 0); }).map(function (t) {
+      return '<li><a href="' + esc(href(t)) + '"' + (t.id === current ? ' aria-current="page"' : "") + ">" + UI.logo(t, "sm") +
+        '<span class="coin-switch__name">' + esc(t.name) + ' <span class="dash-muted">' + esc(t.ticker) + "</span></span>" +
+        (t.market ? '<span class="coin-switch__day">' + UI.change(t.priceChange.h24) + '<span class="dash-sr"> in 24 hours</span></span>' : "") + "</a></li>";
+    }).join("");
+  }
+  function wireSwitch(box, id, href) {
+    var btn = box.querySelector("button"), list = box.querySelector("ul");
+    window.CA_DASH_API.getAssets().then(function (assets) {
+      if (assets.length < 2) return;
+      list.innerHTML = tokenLinks(assets, id, href);
+      box.classList.add("is-ready");
+    }, function () {});   // no list, no button; the page itself is fine
+    function outside(e) { if (!box.contains(e.target)) open(false); }
+    function open(yes) {
+      list.hidden = !yes;
+      btn.setAttribute("aria-expanded", String(yes));
+      document[yes ? "addEventListener" : "removeEventListener"]("pointerdown", outside);
+    }
+    btn.addEventListener("click", function () { open(list.hidden); });
+    box.addEventListener("focusout", function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) open(false); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !list.hidden) { open(false); btn.focus(); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      if (list.hidden) open(true);
+      var as = [].slice.call(list.querySelectorAll("a")), at = as.indexOf(document.activeElement), step = e.key === "ArrowDown" ? 1 : -1;
+      as[at < 0 ? (step > 0 ? 0 : as.length - 1) : (at + step + as.length) % as.length].focus();
+    });
   }
 
   // The tab of the section being read is marked, and kept in view in the
@@ -212,5 +255,5 @@ window.CA_COIN_PAGE = (function () {
     window.addEventListener("scroll", function () { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
   }
 
-  return { render: render, read: read };
+  return { render: render, read: read, tokenLinks: tokenLinks };
 })();
