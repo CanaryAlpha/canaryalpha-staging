@@ -374,11 +374,18 @@
       return out;
     }
     // A period's value: every day present, or nothing (gaps stay gaps).
+    // One exception, a daily average with days missing (a coin that some days
+    // does not trade: DIP, 2026-12-30): see gapMean below.
     function value(dates, map) {
       const xs = dates.map((q) => map.get(q));
       if (!xs.length || xs.some((v) => v == null)) return null;
       const t = xs.reduce((a, b) => a + b, 0);
       return sum ? t : t / xs.length;
+    }
+    // The average of the days that have a figure, and how many they are.
+    function gapMean(dates, map) {
+      const xs = dates.map((q) => map.get(q)).filter((v) => v != null);
+      return { n: xs.length, v: xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null };
     }
     function total(dates) {
       const parts = maps.map((m) => value(dates, m));
@@ -391,7 +398,11 @@
         const want = p.step === "week" ? 7 : p.step === "month" ? span(p.start, p.end) : 1;
         if (stacked) { p.parts = maps.map((m) => value(p.dates, m)); p.value = p.parts.some((v) => v == null) ? null : p.parts.reduce((a, b) => a + b, 0); }
         else p.value = value(p.dates, maps[0]);
-        if (p.dates.length < want) { p.partial = true; p.note = `${p.dates.length} of ${want} days in this view` + (sum ? ", so the total is part of the period" : ""); }
+        if (!sum && !stacked && p.step !== "day" && p.value == null) {
+          const g = gapMean(p.dates, maps[0]);
+          if (g.n) { p.value = g.v; p.gaps = `${g.n} of ${p.dates.length} days`; p.note = `Average of the ${g.n} day${g.n === 1 ? "" : "s"} with a figure, of ${p.dates.length}`; }
+        }
+        if (p.dates.length < want) { p.partial = true; p.note = `${p.dates.length} of ${want} days in this view` + (sum ? ", so the total is part of the period" : p.gaps ? `, ${p.gaps.split(" ")[0]} with a figure` : ""); }
       });
       const avg = st.gran === "day" && st.avg && avgBy ? ps.map((p) => avgBy.get(p.start) ?? null) : null;
       const back = (q, p) => p.step === "week" ? add(q, -364) : yearBack(q);
@@ -403,7 +414,7 @@
       columns(plot, { periods: ps, avg, compare: cmp, events: st.events ? d.events : null, marks, unit: d.unit, measure: label, perLabel: per, partsLabels: layers.map((l) => l.label) });
       setTable(tableHost, `${d.measure}, ${per}, ${RANGE_WORDS[st.range]}`,
         ["Period"].concat(stacked ? layers.map((l) => l.label).concat(["Total"]) : [label], avg ? ["7-day average"] : [], cmp ? ["A year earlier"] : []),
-        ps.map((p, i) => [p.label + (p.partial ? " (part)" : "")]
+        ps.map((p, i) => [p.label + (p.partial ? " (part)" : "") + (p.gaps ? ` (${p.gaps})` : "")]
           .concat(stacked ? p.parts.map((v) => v == null ? "No data" : fmtUnit(v, d.unit)) : [], [p.value == null ? "No data" : fmtUnit(p.value, d.unit)],
             avg ? [avg[i] == null ? "" : fmtUnit(avg[i], d.unit)] : [], cmp ? [cmp[i] == null ? "No data" : fmtUnit(cmp[i], d.unit)] : [])));
       // A toggle with nothing to show in this range is hidden, not left idle.
