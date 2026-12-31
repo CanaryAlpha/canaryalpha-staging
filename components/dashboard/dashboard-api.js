@@ -12,7 +12,7 @@
  *   getMeta()        { lastUpdated, sample: false, hidden, attribution
  *                      [{name,url,what}] }
  *   getAssets()      [asset]   what this plan includes, BTC and ETH first
- *     asset: { id, name, ticker, canaryScore, scoreMax, verdict, risk,
+ *     asset: { id, name, ticker, canaryScore, scoreMax, grade, gradeLabel, risk,
  *       category, thesis, reportDate, logo, market (false: no market data),
  *       price, priceChange {h1,h24,d7,d30,d90,y1}, marketCap,
  *       marketCapChange {h24,d7,d30,d90,y1}, volume24h,
@@ -31,7 +31,6 @@
  *                      sources,disagree}], latest, total7d, total30d, sources }
  *   getIndicators(id) { puell, rainbow } for Bitcoin; null otherwise
  *   getProDetail(id) null (no licensed source yet: the panel stays hidden)
- *   getVerdictBands() [{min,label}] highest first
  *
  * Custom order (Pro and Enterprise; api/dashboard/order/):
  *   getCustomOrder()   the member's saved order of the asset list (slugs),
@@ -49,8 +48,6 @@
  */
 window.CA_DASH_API = (function () {
   var auth = window.CA_AUTH;
-  var SCORING = (window.CA_FEATURE_VISUALS || {}).scoring;
-  var BANDS = (SCORING ? SCORING.bands : []).slice().sort(function (a, b) { return b.min - a.min; });
   var POLL = 30000;
 
   function get(path) {
@@ -154,7 +151,6 @@ window.CA_DASH_API = (function () {
     getFearGreed: function () { return dash().then(function (d) { return d.fearGreed; }); },
     getEtfFlows: function () { return dash().then(function (d) { return d.etfFlows; }); },
     getProDetail: function () { return Promise.resolve(null); },
-    getVerdictBands: function () { return Promise.resolve(BANDS); },
     getReportStages: function () { return Promise.resolve(STAGES); },
     getReports: function () { return reportList(false); },
     getAllowance: function () { return orders(false).then(function (d) { return (d && d.allowance) || null; }); },

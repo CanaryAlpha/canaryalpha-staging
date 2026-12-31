@@ -2,7 +2,7 @@
  * Members' pages: login/ and signup/ (Clerk's forms), account/, and the
  * dashboard (dashboard/, dashboard/enterprise/) and the report pages
  * (/reports/, rendered by api/_lib/report-html.js). Theme
- * tokens from styles.css, so Light and Dark both work; the verdict colours
+ * tokens from styles.css, so Light and Dark both work; the grade colours
  * come from components/dashboard/dashboard.css. Same look as the rest of
  * the site: no panels, sections divided by thin rules.
  */
@@ -64,12 +64,13 @@
 .members__button:disabled { opacity: 0.6; cursor: progress; }
 .members__link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
 
-/* ---- Verdict label ---------------------------------------------------------- */
-.verdict { font-weight: 600; font-size: 0.875rem; letter-spacing: 0.02em; text-transform: uppercase; }
-.verdict--deploy { color: var(--dash-v-deploy); }
-.verdict--hold { color: var(--dash-v-hold); }
-.verdict--watch { color: var(--dash-v-watch); }
-.verdict--avoid { color: var(--dash-v-avoid); }
+/* ---- Grade ------------------------------------------------------------------ */
+.grade { font-weight: 600; font-size: 0.875rem; }
+.grade--a { color: var(--grade-a); }
+.grade--b { color: var(--grade-b); }
+.grade--c { color: var(--grade-c); }
+.grade--d { color: var(--grade-d); }
+.grade--f { color: var(--grade-f); }
 
 /* ---- Report list (/reports/) -------------------------------------------------- */
 .reports { list-style: none; margin: 0; padding: 0; }

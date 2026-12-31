@@ -135,19 +135,19 @@ window.CA_LEARN_ARTICLES = {
       title: "How to read our reports",
       minutes: 5,
       level: "Beginner",
-      summary: "Where to look first in a Canary Alpha report, and what the score and verdict mean.",
+      summary: "Where to look first in a Canary Alpha report, and what the score and grade mean.",
       takeaways: [
-        "Start with the overall score, out of 10, and the rating.",
+        "Start with the overall score, out of 10, and the grade.",
         "Eight areas each have their own score and evidence.",
         "Read the risks as carefully as the strengths."
       ],
       sections: [
         {
-          heading: "Score and verdict",
+          heading: "Score and grade",
           body: [
             "Every report scores a coin from 1 to 10 in eight areas. Some areas count for more than others, and the weighted total is the overall score, out of 10.",
-            "The overall score sets one of four ratings: Deploy, Conditional Hold, Watch List or Avoid. Separately, each report gives a risk tier.",
-            "A rating summarizes our research. It is not a personal recommendation to buy or sell. Our How we rate page sets out the whole method."
+            "The overall score sets a letter grade: A, B, C, D or F. Separately, each report gives a risk tier.",
+            "A grade describes what our research found. It is not a personal recommendation to buy or sell. Our How we rate page sets out the whole method."
           ]
         },
         {
@@ -167,7 +167,7 @@ window.CA_LEARN_ARTICLES = {
         }
       ],
       video: "read-report",
-      terms: ["canary-score", "verdict", "risk-tier", "quarterly-updates"]
+      terms: ["canary-score", "grade", "risk-tier", "quarterly-updates"]
     },
     {
       id: "common-scams",

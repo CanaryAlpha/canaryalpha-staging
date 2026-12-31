@@ -1,15 +1,15 @@
 {
-  "_comment": "Framework v6, work package 7: the site's How we rate page, written once from Agent 8's contract (.claude/agents/08-expert-rater.md). This file is the single source: the site renders it (work package 8), the Learn page's 'Our method' explainers are rewritten from it (package 8; owner, 2026-12-20), the reports' category names come from it (owner, 2026-12-20: plain names everywhere), and docs/how-we-rate.md is rendered from it for review (how_we_rate.py --markdown). tools/test_how_we_rate.py ties every number here to the code that scores: the weights and bands to ingest_docx.py, the risk tiers to qa_web.py and number_lock.py. Change the method in Agent 8's contract first, then here.",
+  "_comment": "Framework v6, work package 7: the site's How we rate page, written once from Agent 8's contract (.claude/agents/08-expert-rater.md). Framework v7.0 (2026-12-31) replaced the four verdict labels with letter grades; the grade table's code source is grades.py. This file is the single source: the site renders it (work package 8), the Learn page's 'Our method' explainers are rewritten from it (package 8; owner, 2026-12-20), the reports' category names come from it (owner, 2026-12-20: plain names everywhere), and docs/how-we-rate.md is rendered from it for review (how_we_rate.py --markdown). tools/test_how_we_rate.py ties every number here to the code that scores: the weights and bands to ingest_docx.py, the risk tiers to qa_web.py and number_lock.py. Change the method in Agent 8's contract first, then here.",
   "version": 1,
   "title": "How we rate",
   "href": "/how-we-rate",
-  "intro": "Every report ends in one rating. This page explains how we get there, so you can check any report's score yourself. The method is the same for every coin.",
+  "intro": "Every report ends in one letter grade. This page explains how we get there, so you can check any report's score yourself. The method is the same for every coin.",
   "short_version": [
     "We score each coin from 1 to 10 in eight areas.",
     "Some areas count for more than others. The weighted total is the coin's overall score, out of 10.",
-    "The overall score sets one of four ratings: Deploy, Conditional Hold, Watch List or Avoid.",
+    "The overall score sets a letter grade: A, B, C, D or F.",
     "Separately, we give a risk tier: how badly things could go wrong, or whether we could measure that at all.",
-    "A rating describes what our research found. It is not advice to buy or sell."
+    "A grade describes what our research found about a project's fundamentals. It is not advice to buy or sell."
   ],
   "categories": [
     {
@@ -89,11 +89,11 @@
     "above": "Above 3, the score depends on how much actually reaches holders, measured against the coin's own economics."
   },
   "overall_score": {
-    "how": "Each area's score is multiplied by its weight. The results are added up and divided by 100. We write the result to two decimals, with an exact half rounded up (3.425 becomes 3.43), and never round it to fit a rating, so anyone can check it.",
+    "how": "Each area's score is multiplied by its weight. The results are added up and divided by 100. We write the result to two decimals, with an exact half rounded up (3.425 becomes 3.43), and never round it to fit a grade, so anyone can check it.",
     "example": {
       "scores": {"security": 7, "tokenomics": 5, "technology": 7, "liquidity": 7, "moat": 7, "governance_team": 5, "adoption": 6, "value_accrual": 3},
       "result": 6.08,
-      "rating": "Conditional Hold"
+      "grade": "C"
     }
   },
   "ten": {
@@ -105,28 +105,29 @@
     ]
   },
   "ratings": {
-    "intro": "The overall score sets the rating.",
+    "intro": "The overall score sets the grade.",
     "bands": [
-      {"label": "Deploy", "from": 7.0, "to": null, "range": "7.0 and above", "means": "The strongest evidence across the eight areas, with the fewest weaknesses."},
-      {"label": "Conditional Hold", "from": 5.5, "to": 7.0, "range": "5.5 to under 7.0", "means": "A solid picture with named weak spots. The report says what would move the score up or down."},
-      {"label": "Watch List", "from": 4.0, "to": 5.5, "range": "4.0 to under 5.5", "means": "Real concerns alongside some strengths. The evidence could change in either direction."},
-      {"label": "Avoid", "from": null, "to": 4.0, "range": "Below 4.0", "means": "Serious weaknesses or red flags outweigh the strengths."}
+      {"grade": "A", "label": "Exceptional fundamentals", "from": 8.5, "to": null, "range": "8.5 and above", "means": "Strong evidence in almost every area, with very few weaknesses."},
+      {"grade": "B", "label": "Strong fundamentals", "from": 7.0, "to": 8.5, "range": "7.0 to under 8.5", "means": "Strong evidence in most areas. The report names the weak spots."},
+      {"grade": "C", "label": "Mixed: strengths and real concerns", "from": 5.5, "to": 7.0, "range": "5.5 to under 7.0", "means": "Real strengths beside named weak spots. The report says what would move the score up or down."},
+      {"grade": "D", "label": "Weak: significant gaps", "from": 4.0, "to": 5.5, "range": "4.0 to under 5.5", "means": "Some strengths, but significant gaps. The evidence could change in either direction."},
+      {"grade": "F", "label": "Failing: serious weaknesses or red flags", "from": null, "to": 4.0, "range": "Below 4.0", "means": "Serious weaknesses or red flags outweigh the strengths."}
     ],
-    "close_calls": "When an overall score lands within 0.5 of the line between two ratings, we review it before publishing instead of letting a small difference pick the rating. Nothing is published until that review is settled.",
+    "close_calls": "When an overall score lands within 0.5 of the line between two grades, we check the evidence again before publishing. That review can correct a score, but the grade always follows the score. Nothing is published until the review is settled.",
     "boundary": 0.5,
     "outlook": {
-      "intro": "Each rating also carries an outlook, so a report can show direction without moving the score:",
+      "intro": "Each grade also carries an outlook, so a report can show direction without moving the score:",
       "values": [
         {"label": "Improving", "means": "The evidence is moving in the coin's favor."},
         {"label": "Stable", "means": "No clear change in direction."},
         {"label": "Deteriorating", "means": "The evidence is moving against the coin."}
       ]
     },
-    "older_reports": "This scale applies to every report scored from August 19, 2026. Reports scored before then used older scales and keep the ratings they were published with; their labels are not directly comparable with today's.",
-    "not_advice": "A rating describes what our research found. It is not a recommendation to buy, sell or hold, and it is not a prediction of the price."
+    "older_reports": "Letter grades replaced our earlier rating names at the end of 2026, because the old names read like trading instructions. The scores did not change, and neither did the lines between the old ratings; the top one was split into A and B. Reports published before the change were relabeled, not rescored, and each one says so with a date.",
+    "not_advice": "A grade describes what our research found about a project's fundamentals. It is not a recommendation to buy, sell or hold, and it is not a prediction of the price."
   },
   "risk_tiers": {
-    "intro": "The risk tier is separate from the rating. It is one of five, and the report says what drove it.",
+    "intro": "The risk tier is separate from the grade. It is one of five, and the report says what drove it.",
     "tiers": [
       {"label": "Low", "means": "The ways to lose money are known, limited, and each one survivable. Nothing needs watching between updates."},
       {"label": "Moderate", "means": "The ways to lose money are known. At least one is serious, but none is close at hand."},
@@ -136,7 +137,7 @@
     ]
   },
   "rules": {
-    "title": "Rules every rating follows",
+    "title": "Rules every grade follows",
     "items": [
       {"title": "We score the coin itself", "text": "Every area scores the coin you would hold, never the company or platform behind it. When the two differ, the report says so."},
       {"title": "No area is skipped", "text": "Every coin is scored in all eight areas. If we cannot score one for lack of data, the report says so instead of guessing a middle number."},

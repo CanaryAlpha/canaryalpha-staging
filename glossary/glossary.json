@@ -213,7 +213,7 @@
       "term": "Boundary Review",
       "slug": "boundary-review",
       "definition": "A Canary Alpha control that sends a rating to human review before publication when the composite lands close to a band boundary. The label is not assigned automatically, and a reader is told that the arithmetic, not a judgment, put it in the band it is in.",
-      "example": "A composite of 3.98 sits 0.025 below the 4.00 Watch List floor, so boundary review is triggered.",
+      "example": "A composite of 3.98 sits 0.02 below the 4.00 floor for a D, so boundary review is triggered.",
       "also": [
         "boundary_review",
         "pre-publication review"

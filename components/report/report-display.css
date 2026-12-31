@@ -58,6 +58,8 @@ html:has(body.rd-page), body.rd-page { overflow-x: clip; overflow-y: visible; }
 .rd-verdict dt { font-size: 13px; color: var(--muted); }
 .rd-verdict dd { margin: 2px 0 0; font-family: var(--font-heading); font-weight: 700; font-size: 20px; }
 .rd-verdict dd small { font-size: 13px; font-weight: 500; color: var(--muted); }
+/* What the grade says sits on the yellow box: the letter's own dark ink in both themes. */
+.rd-verdict .rd-call dd small { color: inherit; }
 .rd-call { grid-column: 1 / -1; }
 .rd-call dd { font-size: 28px; display: inline-block; background: var(--canary, #FFEF00); color: #000; padding: 2px 10px; }
 .rd-metrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); border-top: 1px solid var(--rule); padding-top: 14px; gap: 10px 18px; }

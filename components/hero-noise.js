@@ -25,7 +25,7 @@
     for (var i = 0; i < MAX; i++) dots.push(u.svg("circle", { class: "hv-noise__dot", r: 1.8 }, dotsGroup));
     var marker = u.svg("circle", { class: "hv-noise__marker", r: 6 }, svg);
     var eyebrow = u.svg("text", { class: "hv-eyebrow", "text-anchor": "end" }, svg);
-    eyebrow.textContent = cfg.verdictLabel;
+    eyebrow.textContent = cfg.gradeLabel;
     var verdict = u.svg("text", { class: "hv-noise__verdict", "text-anchor": "end" }, svg);
 
     var data = null, box = { w: 0, h: 0 }, n = MAX, end = null;
@@ -57,7 +57,7 @@
       verdict.setAttribute("y", ty);
       eyebrow.setAttribute("x", end.x + 6);
       eyebrow.setAttribute("y", ty - 18);
-      verdict.textContent = u.bands[data.band].label + " · " + data.total.toFixed(2) + " / " + u.maxScore;
+      verdict.textContent = "Grade " + u.bands[data.band].label + " · " + data.total.toFixed(2) + " / " + u.maxScore;
     }
 
     return {
@@ -88,7 +88,7 @@
       apply: function (d) {
         data = d;
         if (box.w) place();
-        return "Illustration: scattered data points slowly gather into one clear line that ends at a verdict: " +
+        return "Illustration: scattered data points slowly gather into one clear line that ends at a grade: " +
           u.bands[d.band].label + ", " + d.total.toFixed(2) + " out of " + u.maxScore + " (fictional).";
       },
 

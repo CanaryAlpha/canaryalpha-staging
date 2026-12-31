@@ -5,7 +5,7 @@
  * Free, Pro and Enterprise dashboards; layout: dashboard-home.css:
  *
  *   CA_DASH_ASSETS.mount(container, {
- *     pro: false,               // Pro adds score/verdict, Columns, Search
+ *     pro: false,               // Pro adds score/grade, Columns, Search
  *     storageKey: "...",        // where the Cards/List choice is remembered
  *     defaultView: "cards",     // "cards", "carousel" or "list"
  *     href: function (asset),   // the asset's detail page
@@ -20,7 +20,7 @@
  *
  * Bitcoin and Ethereum stay pinned first whatever the sort, except in the
  * member's custom order. A token with no market data shows its score and
- * verdict, and "No market data".
+ * grade, and "No market data".
  *
  * Custom order: "Custom order" in the control bar (and in Sort by, kept in
  * step) arranges the list: each card or row gets a drag handle (mouse,
@@ -110,7 +110,7 @@ window.CA_DASH_ASSETS = (function () {
       { key: "volume", label: "24h volume", sort: "volume", num: true },
       { key: "spark", label: "7d chart" },
       { key: "score", label: "Canary score", sort: "score", num: true },
-      { key: "verdict", label: "Verdict" },
+      { key: "grade", label: "Grade" },
       { key: "reportDate", label: "Report date" }
     ] : [
       { key: "name", label: "Name", sort: "name", always: true },
@@ -269,7 +269,7 @@ window.CA_DASH_ASSETS = (function () {
           "<div><dt>Market cap" + UI.explain("market-cap") + "</dt><dd>" + UI.usd(a.marketCap) + " " + UI.changeUsd(a.marketCapChangeUsd[ctf], a.marketCapChange[ctf], "compact", { stack: true }) + "</dd></div>" +
           "<div><dt>24h volume" + UI.explain("volume") + "</dt><dd>" + UI.usd(a.volume24h) + " " + UI.changeUsd(a.volumeChangeUsd[ctf], a.volumeChange[ctf], "compact", { stack: true }) + "</dd></div>" +
           (pro ? "<div><dt>Canary score" + UI.explain("canary-score") + "</dt><dd>" + score(a) + "</dd></div>" +
-            "<div><dt>Verdict" + UI.explain("verdict") + "</dt><dd>" + verdictTag(a) + "</dd></div>" : "") +
+            "<div><dt>Grade" + UI.explain("grade") + "</dt><dd class=\"dash-card__grade\">" + gradeTag(a, true) + "</dd></div>" : "") +
         "</dl>" +
         UI.cta(reportHref(a), "Read report", "dash-card__report") +
         "</article>";
@@ -283,7 +283,7 @@ window.CA_DASH_ASSETS = (function () {
         '<p class="dash-card__change"><span class="dash-label">Not listed on a tracked market yet</span></p>' +
         '<div class="dash-card__spark"></div>' +
         '<dl class="dash-card__stats">' +
-          (pro ? "<div><dt>Canary score</dt><dd>" + score(a) + "</dd></div><div><dt>Verdict</dt><dd>" + verdictTag(a) + "</dd></div>" : "") +
+          (pro ? "<div><dt>Canary score</dt><dd>" + score(a) + "</dd></div><div><dt>Grade</dt><dd class=\"dash-card__grade\">" + gradeTag(a, true) + "</dd></div>" : "") +
         "</dl>" + UI.cta(reportHref(a), "Read report", "dash-card__report") + "</article>";
     }
     // A researched token the Free plan doesn't include: no name, no data.
@@ -307,7 +307,7 @@ window.CA_DASH_ASSETS = (function () {
     /* ---- List ---- */
     function cell(c, a) {
       var tf = state.tf;
-      if (!a.market && !/^(name|score|verdict|reportDate|report)$/.test(c.key)) return c.key === "price" ? '<span class="dash-muted">No market data</span>' : "";
+      if (!a.market && !/^(name|score|grade|reportDate|report)$/.test(c.key)) return c.key === "price" ? '<span class="dash-muted">No market data</span>' : "";
       switch (c.key) {
         case "name": return '<a class="dash-row__link" href="' + UI.esc(opts.href(a)) + '">' + UI.logo(a, "sm") + '<span class="dash-row__name">' + UI.esc(a.name) +
           '</span> <span class="dash-row__ticker dash-muted">' + UI.esc(a.ticker) + "</span></a>";
@@ -318,14 +318,14 @@ window.CA_DASH_ASSETS = (function () {
         case "volume": return UI.usd(a.volume24h);
         case "spark": return UI.sparkline(a.sparkline7d, 96, 28);
         case "score": return score(a);
-        case "verdict": return verdictTag(a);
+        case "grade": return gradeTag(a);
         case "reportDate": return UI.date(a.reportDate);
         case "report": return UI.cta(reportHref(a), "Read report");
       }
       return "";
     }
     // Column headers with an "Explain this" icon (outside the sort button).
-    var EXPLAIN = { change: "price-change", marketCap: "market-cap", volume: "volume", score: "canary-score", verdict: "verdict" };
+    var EXPLAIN = { change: "price-change", marketCap: "market-cap", volume: "volume", score: "canary-score", grade: "grade" };
     function header(c) {
       var label = c.key === "change" ? "Change (" + UI.tfLabel(state.tf) + ")" : c.label;
       var info = EXPLAIN[c.key] ? UI.explain(EXPLAIN[c.key], label) : "";
@@ -354,7 +354,7 @@ window.CA_DASH_ASSETS = (function () {
         }).join("") + (opts.redacted && !state.query ? locked(redactedCount, function () { return lockedRow(cols); }) : "") +
         "</tbody></table></div>";
     }
-    // Too little room for every column: our score and verdict move up, right
+    // Too little room for every column: our score and grade move up, right
     // after the price, so they are never the part that is scrolled out of
     // view (owner, 2026-12-30). Measured rather than set at one width, as the
     // timeframe and the chosen columns change how much room the table needs.
@@ -718,9 +718,9 @@ window.CA_DASH_ASSETS = (function () {
   }
 
   var PINNED = ["btc", "eth"];
-  // The columns with the score and verdict moved to right after the price.
+  // The columns with the score and grade moved to right after the price.
   function scoresFirst(cols) {
-    var ours = cols.filter(function (c) { return c.key === "score" || c.key === "verdict"; });
+    var ours = cols.filter(function (c) { return c.key === "score" || c.key === "grade"; });
     return cols.reduce(function (out, c) {
       if (ours.indexOf(c) !== -1) return out;
       return out.concat(c, c.key === "price" ? ours : []);
@@ -751,22 +751,16 @@ window.CA_DASH_ASSETS = (function () {
       return { label: d.label, href: reportHref(a) + d.path, ready: have.indexOf(d.key) !== -1 };
     });
   }
-  // Verdict colour by family: deploy, hold (incl. staged DCA), watch, avoid.
-  function verdictFamily(v) {
-    var d = String(v || "").toLowerCase();
-    var letter = { a: "deploy-investment", b: "deploy-investment", c: "conditional-hold", d: "watch-list", f: "avoid" }[d];
-    if (letter) return letter;
-    if (/avoid/.test(d)) return "avoid";
-    if (/watch/.test(d)) return "watch-list";
-    if (/deploy|buy|accumulate/.test(d)) return "deploy-investment";
-    if (/hold|dca/.test(d)) return "conditional-hold";
-    return "watch-list";
-  }
-  // The grade (Framework 7.0), or the verdict of a report from before it.
-  function verdictTag(a) {
-    var v = a.grade || a.verdict;
-    return '<span class="dash-verdict dash-verdict--' + verdictFamily(v) + '" title="' + UI.esc(a.gradeLabel || v) + '">' + UI.esc(v) + "</span>";
+  // Our grade, A to F, in its colour. The words after it are for the places
+  // with room (cards, a coin's page); the list gives them to a hover and to
+  // screen readers.
+  function gradeTag(a, words) {
+    if (!a.grade) return '<span class="dash-muted">n/a</span>';
+    var key = /^[ABCDF]$/.test(a.grade) ? " dash-grade--" + a.grade.toLowerCase() : "", label = a.gradeLabel || "";
+    return '<span class="dash-grade' + key + '"' + (label ? ' title="' + UI.esc(label) + '"' : "") + ">" + UI.esc(a.grade) +
+      (label && !words ? '<span class="dash-sr">: ' + UI.esc(label) + "</span>" : "") + "</span>" +
+      (label && words ? ' <span class="dash-grade__label">' + UI.esc(label) + "</span>" : "");
   }
 
-  return { mount: mount, verdictTag: verdictTag, score: score, scoresFirst: scoresFirst, reportHref: reportHref, reportLinks: reportLinks };
+  return { mount: mount, gradeTag: gradeTag, score: score, scoresFirst: scoresFirst, reportHref: reportHref, reportLinks: reportLinks };
 })();

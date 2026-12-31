@@ -135,7 +135,7 @@
     return copy;
   }
 
-  // Score bands (the verdicts), highest first, and the rank (0 = best) a
+  // Score bands (the grades), highest first, and the rank (0 = best) a
   // score falls in. Shared by the scoring badge and the update cards.
   var BANDS = CONFIG.scoring.bands.slice().sort(function (a, b) { return b.min - a.min; });
   function bandRank(score) {
@@ -223,8 +223,8 @@
       summary.appendChild(el("span", "fv-eyebrow", "Overall"));
       summary.appendChild(totalBox);
       var verdict = el("div", "fv-score__verdict");
-      verdict.appendChild(el("span", "fv-eyebrow", cfg.verdictLabel));
-      // Every verdict sits in the badge, stacked; only the current one
+      verdict.appendChild(el("span", "fv-eyebrow", cfg.gradeLabel));
+      // Every grade sits in the badge, stacked; only the current one
       // shows, so the badge is always as wide as the longest.
       var badge = el("span", "fv-badge");
       var labels = BANDS.map(function (b) { return badge.appendChild(el("span", null, b.label)); });
@@ -251,7 +251,7 @@
           return cfg.asset + " scores " + d.total.toFixed(2) + " out of " + max + " overall, from " +
             cfg.categories.length + " weighted areas each scored out of " + max + ": " +
             cfg.categories.map(function (c, i) { return c.name + " (" + c.weight + "%) " + d.scores[i]; })
-              .join(", ") + ". " + cfg.verdictLabel + ": " + BANDS[d.band].label + ".";
+              .join(", ") + ". " + cfg.gradeLabel + ": " + BANDS[d.band].label + ", " + BANDS[d.band].means + ".";
         },
         arm: function () { stopCount(num); num.textContent = "0.00"; },
         // Counts while the bars fill: the first starts at 0.2 s, the last
@@ -545,7 +545,7 @@
     },
 
     build: function (stage, cfg) {
-      var names = [cfg.score.name, cfg.verdictName].concat(cfg.metrics.map(function (m) { return m.name; }));
+      var names = [cfg.score.name, cfg.gradeName].concat(cfg.metrics.map(function (m) { return m.name; }));
 
       function card(which) {
         var current = which === "current";

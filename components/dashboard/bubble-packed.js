@@ -1,7 +1,7 @@
 /*
  * Bubble map 1, "Packed bubbles" (market overview): circles packed
  * together, no axes. Size by market cap, 24h volume or Canary score;
- * colour by % change (any timeframe, red - neutral - green) or by verdict.
+ * colour by % change (any timeframe, red - neutral - green) or by grade.
  * Ticker and % change print inside bubbles big enough to hold them.
  * Uses bubble-core.js; packs the circles itself (no library).
  */
@@ -57,17 +57,17 @@
   B.register("packed", {
     describe: function (v) {
       return "Packed bubble map. Bubble size shows " + SIZE[v.size].toLowerCase() + "; colour shows " +
-        (v.color === "verdict" ? "the verdict" : UI.tfLabel(v.color) + " price change") + ".";
+        (v.color === "grade" ? "the grade" : UI.tfLabel(v.color) + " price change") + ".";
     },
     controls: [
       { key: "size", label: "Size by", value: "marketCap", options: [
         { value: "marketCap", label: "Market cap" }, { value: "volume", label: "24h volume" }, { value: "score", label: "Canary score" }] },
       { key: "color", label: "Color by", value: "h24", options: UI.TIMEFRAMES.map(function (t) {
         return { value: t.key, label: "% change, " + t.label };
-      }).concat([{ value: "verdict", label: "Verdict" }]) }
+      }).concat([{ value: "grade", label: "Grade" }]) }
     ],
     layout: function (assets, v, box) {
-      var tf = v.color === "verdict" ? "h24" : v.color;
+      var tf = v.color === "grade" ? "h24" : v.color;
       var vals = assets.map(function (a) { return sizeValue(a, v.size); });
       // Sizes are relative, then the whole cluster is scaled to fit.
       var rs = B.radii(vals, 0.16, 1);
@@ -81,10 +81,10 @@
       var ox = box.w / 2 - (minX + maxX) / 2 * k, oy = box.h / 2 - (minY + maxY) / 2 * k;
       var nodes = {};
       assets.forEach(function (a, i) {
-        var c = v.color === "verdict" ? B.verdictColor(a.grade || a.verdict) : B.changeColor(a.priceChange[tf], tf);
+        var c = v.color === "grade" ? B.gradeColor(a.grade) : B.changeColor(a.priceChange[tf], tf);
         nodes[a.id] = {
           x: ox + pos[i].x * k, y: oy + pos[i].y * k, r: rs[i] * k - 1.5, fill: c.fill, stroke: c.stroke,
-          text: a.ticker, sub: UI.pct(a.priceChange[tf], 1)
+          text: a.ticker, sub: v.color === "grade" ? a.grade || "" : UI.pct(a.priceChange[tf], 1)
         };
       });
       var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
@@ -94,7 +94,7 @@
         legend: '<p class="bubbles__legend-row"><span class="dash-label">Size</span>' + SIZE[v.size] + ": " +
           B.sizeLegend(SIZE[v.size], fmt(minV), fmt(maxV)) + "</p>" +
           '<div class="bubbles__legend-row"><span class="dash-label">Color</span>' +
-          (v.color === "verdict" ? B.verdictLegend() : "Price change, " + UI.tfLabel(tf) + B.changeLegend(tf)) + "</div>"
+          (v.color === "grade" ? B.gradeLegend() : "Price change, " + UI.tfLabel(tf) + B.changeLegend(tf)) + "</div>"
       };
     }
   });

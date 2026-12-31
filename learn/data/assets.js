@@ -60,7 +60,7 @@ window.CA_LEARN_ASSETS = {
   norvane: {
     teaser: "Solid fundamentals in the sample report.",
     takeaways: [
-      "Norvane is a fictional token in our Conditional Hold band.",
+      "Norvane is a fictional token we graded C.",
       "Large holders moved coins onto exchanges this month.",
       "Its score slipped slightly since the last report."
     ],
@@ -78,7 +78,7 @@ window.CA_LEARN_ASSETS = {
   tessaro: {
     teaser: "Improving tokenomics in the latest sample report.",
     takeaways: [
-      "Tessaro is a fictional token in our Conditional Hold band.",
+      "Tessaro is a fictional token we graded C.",
       "Large holders moved coins off exchanges this month.",
       "Its score rose since the last report."
     ],
@@ -87,7 +87,7 @@ window.CA_LEARN_ASSETS = {
   vantis: {
     teaser: "An established product in the sample data.",
     takeaways: [
-      "Vantis is a fictional token in our Conditional Hold band.",
+      "Vantis is a fictional token we graded C.",
       "Large holders moved coins onto exchanges this month.",
       "Its score fell since the last report."
     ],
@@ -96,7 +96,7 @@ window.CA_LEARN_ASSETS = {
   calder: {
     teaser: "Some recovery in the latest sample score.",
     takeaways: [
-      "Calder is a fictional token on our Watch List.",
+      "Calder is a fictional token we graded D.",
       "Large holders moved coins onto exchanges this month.",
       "Its score rose a little since the last report."
     ],
@@ -105,7 +105,7 @@ window.CA_LEARN_ASSETS = {
   meridel: {
     teaser: "Reasonable market structure in the sample data.",
     takeaways: [
-      "Meridel is a fictional token in our Conditional Hold band.",
+      "Meridel is a fictional token we graded C.",
       "Large holders moved coins onto exchanges this month.",
       "Its score fell since the last report."
     ],
@@ -114,7 +114,7 @@ window.CA_LEARN_ASSETS = {
   quillon: {
     teaser: "Strong interest from traders in the sample data.",
     takeaways: [
-      "Quillon is a fictional token on our Watch List.",
+      "Quillon is a fictional token we graded D.",
       "Trading is unusually busy for its size.",
       "Large holders moved coins onto exchanges this month."
     ],

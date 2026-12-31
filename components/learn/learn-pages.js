@@ -140,7 +140,7 @@
 
     // Glossary teaser
     var gbox = q("[data-glossary]");
-    var picks = ["canary-score", "verdict", "whale-wallet", "hidden-sell-pressure", "liquidity-depth", "token-unlock", "fear-greed", "puell-multiple"];
+    var picks = ["canary-score", "grade", "whale-wallet", "hidden-sell-pressure", "liquidity-depth", "token-unlock", "fear-greed", "puell-multiple"];
     gbox.innerHTML = L.summary("glossary") +
       '<p class="learn-section__intro">' + Object.keys(TERMS).length + " terms, each explained in plain English. Tap the circled i for a quick look.</p>" +
       '<ul class="learn-terms">' + picks.filter(function (t) { return TERMS[t]; }).map(function (t) {

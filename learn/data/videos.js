@@ -147,20 +147,20 @@ window.CA_LEARN_VIDEOS = [
     length: "6:40",
     videoUrl: "",
     captionsUrl: "",
-    summary: "A walk through one report from top to bottom: the score, the verdict, the evidence and the risks. You'll know where to look first.",
+    summary: "A walk through one report from top to bottom: the score, the grade, the evidence and the risks. You'll know where to look first.",
     takeaways: [
-      "Start with the overall score, out of 10, and the rating, then read why.",
+      "Start with the overall score, out of 10, and the grade, then read why.",
       "Each of the eight areas has its own score and evidence.",
       "The risks section matters as much as the strengths."
     ],
     transcript: [
       "Every Canary Alpha report follows the same structure, so once you've read one, you can read them all.",
-      "At the top is the overall score, out of 10, and a rating: Deploy, Conditional Hold, Watch List or Avoid, with a separate risk tier.",
+      "At the top is the overall score, out of 10, and a letter grade: A, B, C, D or F, with a separate risk tier.",
       "Below that, eight areas each get a score from 1 to 10: security, coin supply, technology, ease of trading, edge over rivals, team and governance, use, and what holders get.",
       "Each score links to the evidence behind it: wallet traces, code activity, liquidity data and more.",
-      "Finally, read the risks. A verdict is a summary of research, not personal advice, and every coin carries risk."
+      "Finally, read the risks. A grade is a summary of research, not personal advice, and every coin carries risk."
     ],
-    terms: ["canary-score", "verdict", "cat-security", "cat-tokenomics", "cat-technology", "cat-liquidity", "cat-moat", "cat-team-governance", "cat-adoption", "cat-value-accrual"]
+    terms: ["canary-score", "grade", "cat-security", "cat-tokenomics", "cat-technology", "cat-liquidity", "cat-moat", "cat-team-governance", "cat-adoption", "cat-value-accrual"]
   },
   {
     id: "read-dashboard",

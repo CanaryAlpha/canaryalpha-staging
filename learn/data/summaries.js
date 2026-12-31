@@ -30,17 +30,18 @@ window.CA_LEARN_SUMMARIES = {
       mixed: "Over the past week, bitcoin funds had net {btcDir} while ether funds had net {ethDir}."
     }
   },
-  marketMap: "Each bubble is a coin. Bigger bubbles are bigger coins; colour shows how the price moved or our verdict.",
+  marketMap: "Each bubble is a coin. Bigger bubbles are bigger coins; colour shows how the price moved or our grade.",
   assets: "Each coin shows its price, how it moved, and its size. Open a coin to see its full page.",
 
   /* ---- Asset pages ------------------------------------------------------ */
-  // {score} out of 10 (How we rate); case: the rating.
+  // {score} out of 10 (How we rate); case: the grade.
   score: {
     cases: {
-      "Deploy": "{name} scores {score} out of 10, our highest rating. The evidence we found is strong across most areas.",
-      "Conditional Hold": "{name} scores {score} out of 10: a solid result with some weak spots to keep an eye on.",
-      "Watch List": "{name} scores {score} out of 10: real concerns sit alongside some strengths.",
-      "Avoid": "{name} scores {score} out of 10, our lowest rating. Our research found serious weaknesses."
+      "A": "{name} scores {score} out of 10, an A. The evidence we found is strong in almost every area.",
+      "B": "{name} scores {score} out of 10, a B. The evidence we found is strong in most areas.",
+      "C": "{name} scores {score} out of 10, a C: real strengths beside real concerns.",
+      "D": "{name} scores {score} out of 10, a D: some strengths, but significant gaps.",
+      "F": "{name} scores {score} out of 10, an F. Our research found serious weaknesses or red flags."
     }
   },
   price: "{name} is {day} in the last day and {week} over the past week.",

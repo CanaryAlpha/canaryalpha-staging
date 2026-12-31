@@ -44,7 +44,7 @@
     totalBox.appendChild(totalNum);
     foot.appendChild(totalBox);
     var verdict = u.el("div", "hv-card__verdict");
-    verdict.appendChild(u.el("span", "hv-eyebrow", cfg.verdictLabel));
+    verdict.appendChild(u.el("span", "hv-eyebrow", cfg.gradeLabel));
     // Every verdict sits in the badge, stacked; only the current one shows,
     // so the badge is always as wide as the longest (like the scoring visual).
     var badge = u.el("span", "hv-badge");
@@ -76,7 +76,7 @@
         return "Illustration: an example report for a fictional token, " + d.token + ", scored " + d.total.toFixed(2) +
           " out of " + u.maxScore + " overall, from eight weighted areas each scored out of " + u.maxScore + ": " +
           S.categories.map(function (c, i) { return c.name + " " + d.scores[i]; }).join(", ") +
-          ". " + cfg.verdictLabel + ": " + u.bands[d.band].label + ".";
+          ". " + cfg.gradeLabel + ": " + u.bands[d.band].label + ", " + u.bands[d.band].means + ".";
       },
 
       // The card's size comes from CSS (font scales with the box).

@@ -1,6 +1,6 @@
 /*
  * Shared bits for the members' pages (dashboard/, account/): escaping,
- * dates, plan names, verdict colours, and the billing actions. Data
+ * dates, plan names, and the billing actions. Data
  * always comes from the site's api/ through CA_AUTH.fetch, which checks the
  * plan on the server.
  */
@@ -16,17 +16,6 @@ window.CA_MEMBERS = (function () {
     var d = new Date(iso);
     if (isNaN(d)) return "";
     return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-  }
-
-  // The research decision labels vary ("Avoid", "AVOID", "STAGED DCA — ...");
-  // the colour follows the first word that matters.
-  function verdictClass(decision) {
-    var d = String(decision || "").toLowerCase();
-    if (/avoid/.test(d)) return "avoid";
-    if (/watch/.test(d)) return "watch";
-    if (/hold|dca/.test(d)) return "hold";
-    if (/deploy|buy|accumulate/.test(d)) return "deploy";
-    return "watch";
   }
 
   // JSON from the site's api/, or an Error with the server's message.
@@ -83,7 +72,7 @@ window.CA_MEMBERS = (function () {
   }
 
   return {
-    NAMES: NAMES, esc: esc, date: date, verdictClass: verdictClass,
+    NAMES: NAMES, esc: esc, date: date,
     api: api, checkout: checkout, portal: portal, upgrade: upgrade, wire: wire, errorBox: errorBox,
     ready: window.CA_ACCESS ? window.CA_ACCESS.ready : auth.ready
   };

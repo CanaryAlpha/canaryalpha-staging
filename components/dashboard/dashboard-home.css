@@ -68,7 +68,7 @@
 }
 
 /* Phones: two short lines a token. Name and price, then our score and
-   verdict (Free: market cap) and the change over the chosen timeframe.
+   grade (Free: market cap) and the change over the chosen timeframe.
    Everything else is in Cards and on the token's own page. */
 @media (max-width: 767px) {
   .dash--home .dash-assets--list .dash-table, .dash--home .dash-assets--list .dash-table tbody { display: block; }
@@ -86,7 +86,7 @@
   .dash--home .dash-assets--list .dash-row > .dash-col--name { display: block; grid-area: 1 / 1 / 2 / 3; font-size: 1rem; }
   .dash--home .dash-assets--list .dash-row > .dash-col--price { display: block; grid-area: 1 / 3; font-size: 1rem; font-weight: 600; text-align: right; }
   .dash--home .dash-assets--list .dash-row > .dash-col--score { display: block; grid-area: 2 / 1; }
-  .dash--home .dash-assets--list .dash-row > .dash-col--verdict { display: block; grid-area: 2 / 2; min-width: 0; }
+  .dash--home .dash-assets--list .dash-row > .dash-col--grade { display: block; grid-area: 2 / 2; min-width: 0; }
   .dash--home .dash-assets--list .dash-table:not(.dash-table--pro) .dash-row > .dash-col--marketCap { display: block; grid-area: 2 / 1 / 3 / 3; color: var(--muted); text-align: left; }
   .dash--home .dash-assets--list .dash-table:not(.dash-table--pro) .dash-row > .dash-col--marketCap:not(:empty)::before { content: "Market cap "; }
   .dash--home .dash-assets--list .dash-row > .is-hl, .dash--home .dash-assets--list .dash-row > .dash-col--change { display: block; grid-area: 2 / 3; text-align: right; }

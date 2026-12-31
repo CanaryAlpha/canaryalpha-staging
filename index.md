@@ -14,7 +14,7 @@ Already a member? [Log in](https://canaryalpha.co/login/).
 
 All reports follow a disciplined process, so you can compare tokens on equal terms and act with confidence instead of guesswork.
 
-- **Eight-area scoring framework.** Each token is scored from 1 to 10 in eight weighted areas, ending in a clear verdict. [How we rate](https://canaryalpha.co/how-we-rate/)
+- **Eight-area scoring framework.** Each token is scored from 1 to 10 in eight weighted areas, ending in a letter grade. [How we rate](https://canaryalpha.co/how-we-rate/)
 - **On-chain forensics.** We trace whale wallets, treasury movements, and token flows to see what insiders are doing, not just what they're saying.
 - **Scam screening.** A six-point red-flag check catches warning signs early: inactive developers, silent teams, and sell pressure hidden behind rising prices.
 - **Built to revisit.** Quarterly updates track what changed since the last report, so your thesis stays current.
@@ -32,7 +32,7 @@ Crypto research tends to be hype or surface-level data. We read the code, trace 
 - **Independent.** No paid placements and no sponsored coverage. Ratings reflect the evidence only.
 - **Consistent.** Every token goes through the same framework, so a 7.2 means the same thing every time.
 - **Evidence-first.** Every claim traces back to on-chain data, code activity, or primary sources.
-- **Built for decisions.** Each report ends in a clear verdict, not a pile of charts to interpret yourself.
+- **Built for decisions.** Each report ends in a clear grade, not a pile of charts to interpret yourself.
 
 ## Serious research, simple pricing.
 
@@ -42,7 +42,7 @@ Our quarterly Bitcoin and Ethereum reports, free forever. The best way to see ho
 
 - Quarterly Bitcoin report
 - Quarterly Ethereum report
-- Scored verdicts across eight areas
+- Scores and a letter grade across eight areas
 - Whale-wallet forensics
 
 [Sign up](https://canaryalpha.co/signup/)
@@ -74,7 +74,7 @@ For funds, teams, and serious investors who need research on a specific token, d
 | Feature | Free | Pro | Enterprise |
 | --- | --- | --- | --- |
 | Quarterly Bitcoin and Ethereum reports | Yes | Yes | Yes |
-| Scored verdicts across eight areas | Yes | Yes | Yes |
+| Scores and a letter grade across eight areas | Yes | Yes | Yes |
 | Whale-wallet forensics | Yes | Yes | Yes |
 | Full report library | No | Yes | Yes |
 | New token reports every month | No | Yes | Yes |
@@ -94,7 +94,7 @@ We bring in-depth cryptocurrency fundamental analysis to everyday investors. Our
 
 ### How does your scoring work?
 
-We score each coin from 1 to 10 in eight areas, from security and coin supply to what holders get. Some areas count for more than others, and the weighted total is the overall score, out of 10. It sets one of four ratings, Deploy, Conditional Hold, Watch List or Avoid, so you can compare coins on equal terms. The whole method is public on our [How we rate](https://canaryalpha.co/how-we-rate/) page.
+We score each coin from 1 to 10 in eight areas, from security and coin supply to what holders get. Some areas count for more than others, and the weighted total is the overall score, out of 10. It sets a letter grade, A, B, C, D or F, so you can compare coins on equal terms. A grade describes what our research found about a project's fundamentals; it is not advice to buy or sell. The whole method is public on our [How we rate](https://canaryalpha.co/how-we-rate/) page.
 
 ### What is whale-wallet forensics?
 

@@ -2,7 +2,7 @@
  * Bubble map 2, "Scatter" (relationships): bubbles on two axes.
  * X: market cap, 24h volume or volume-to-market-cap ratio (log scales);
  * Y: % change (any timeframe) or Canary score; size: market cap or 24h
- * volume; colour: verdict or direction of the % change. Faint quadrant
+ * volume; colour: grade or direction of the % change. Faint quadrant
  * labels name each corner. Uses bubble-core.js.
  */
 (function () {
@@ -27,8 +27,8 @@
       }).concat([{ value: "score", label: "Canary score" }]) },
       { key: "size", label: "Size", value: "marketCap", options: [
         { value: "marketCap", label: "Market cap" }, { value: "volume", label: "24h volume" }] },
-      { key: "color", label: "Color", value: "verdict", options: [
-        { value: "verdict", label: "Verdict" }, { value: "direction", label: "% change direction" }] }
+      { key: "color", label: "Color", value: "grade", options: [
+        { value: "grade", label: "Grade" }, { value: "direction", label: "% change direction" }] }
     ],
     layout: function (assets, v, box) {
       var m = box.mobile ? { l: 48, r: 14, t: 14, b: 34 } : { l: 64, r: 24, t: 16, b: 40 };
@@ -46,12 +46,12 @@
       var rs = B.radii(assets.map(function (a) { return v.size === "volume" ? a.volume24h : a.marketCap; }), rMin, rMax);
       var nodes = {};
       assets.forEach(function (a, i) {
-        var c = v.color === "verdict" ? B.verdictColor(a.grade || a.verdict) : B.directionColor(a.priceChange[tf]);
-        nodes[a.id] = { x: x(xs[i]), y: y(ys[i]), r: rs[i], fill: c.fill, stroke: c.stroke, text: a.ticker, sub: "" };
+        var c = v.color === "grade" ? B.gradeColor(a.grade) : B.directionColor(a.priceChange[tf]);
+        nodes[a.id] = { x: x(xs[i]), y: y(ys[i]), r: rs[i], fill: c.fill, stroke: c.stroke, text: a.ticker, sub: v.color === "grade" ? a.grade || "" : "" };
       });
 
-      // Axes, ticks, and quadrant dividers (median across, 0% or the
-      // Conditional Hold line up).
+      // Axes, ticks, and quadrant dividers (median across, 0% or the line
+      // where a C starts, 5.5, up).
       var ax = "", L = m.l, R = box.w - m.r, T = m.t, Bm = box.h - m.b;
       x.ticks().forEach(function (t) {
         var px = x(t);
@@ -65,7 +65,7 @@
         ax += '<line class="dash-chart__grid" x1="' + L + '" x2="' + R + '" y1="' + py.toFixed(1) + '" y2="' + py.toFixed(1) + '"/>' +
           '<text class="dash-chart__tick" x="' + (L - 8) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end">' + (v.y === "score" ? t : UI.pct(t, 0)) + "</text>";
       });
-      var splitX = x(B.median(xs)), splitY = y(v.y === "score" ? 52 : 0);
+      var splitX = x(B.median(xs)), splitY = y(v.y === "score" ? 5.5 : 0);
       ax += '<line class="bubbles__divider" x1="' + splitX.toFixed(1) + '" x2="' + splitX.toFixed(1) + '" y1="' + T + '" y2="' + Bm + '"/>' +
         '<line class="bubbles__divider" x1="' + L + '" x2="' + R + '" y1="' + splitY.toFixed(1) + '" y2="' + splitY.toFixed(1) + '"/>';
       var up = v.y === "score" ? "high score" : "rising", down = v.y === "score" ? "low score" : "falling";
@@ -84,7 +84,7 @@
         extra: v.x === "ratio" ? function (a) { return "<div><dt>Volume / market cap</dt><dd>" + X.ratio.fmt(a.volume24h / a.marketCap) + "</dd></div>"; } : null,
         legend: '<p class="bubbles__legend-row"><span class="dash-label">Size</span>' + (v.size === "volume" ? "24h volume" : "Market cap") + ": " +
           B.sizeLegend("", UI.usd(Math.min.apply(null, sizes)), UI.usd(Math.max.apply(null, sizes))) + "</p>" +
-          '<div class="bubbles__legend-row"><span class="dash-label">Color</span>' + (v.color === "verdict" ? B.verdictLegend() :
+          '<div class="bubbles__legend-row"><span class="dash-label">Color</span>' + (v.color === "grade" ? B.gradeLegend() :
             '<ul class="bubbles__keys"><li><span class="bubbles__swatch" style="background:' + B.directionColor(1).fill + ";border-color:" + B.directionColor(1).stroke +
             '"></span>Rising (' + UI.tfLabel(tf) + ')</li><li><span class="bubbles__swatch" style="background:' + B.directionColor(-1).fill + ";border-color:" +
             B.directionColor(-1).stroke + '"></span>Falling (' + UI.tfLabel(tf) + ")</li></ul>") + "</div>"

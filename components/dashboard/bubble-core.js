@@ -46,35 +46,21 @@ window.CA_BUBBLES = (function () {
     var token = v > 0 ? "var(--success)" : "var(--danger)";
     return { fill: "color-mix(in srgb, " + token + " " + Math.round(12 + 46 * t) + "%, var(--ground))", stroke: token };
   }
-  // Verdict families (the research reports word verdicts freely, e.g.
-  // "Staged DCA — Speculative"): the legend names the family.
-  var VERDICT_TOKENS = {
-    "Deploy": "var(--dash-v-deploy)", "Hold / staged DCA": "var(--dash-v-hold)",
-    "Watch List": "var(--dash-v-watch)", "Avoid": "var(--dash-v-avoid)"
-  };
-  function family(v) {
-    var d = String(v || "").toLowerCase();
-    var letter = { a: "Deploy", b: "Deploy", c: "Hold / staged DCA", d: "Watch List", f: "Avoid" }[d];
-    if (letter) return letter;
-    if (VERDICT_TOKENS[v]) return v;
-    if (/avoid/.test(d)) return "Avoid";
-    if (/watch/.test(d)) return "Watch List";
-    if (/deploy|buy|accumulate/.test(d)) return "Deploy";
-    if (/hold|dca/.test(d)) return "Hold / staged DCA";
-    return "Watch List";
-  }
-  function verdictColor(v) {
-    var token = VERDICT_TOKENS[family(v)] || "var(--muted)";
-    return { fill: "color-mix(in srgb, " + token + " 30%, var(--ground))", stroke: token };
+  // Grades, best first. A and B are both green, so every place that colours
+  // by grade also writes the letter.
+  var GRADES = ["A", "B", "C", "D", "F"];
+  function gradeColor(g) {
+    var token = GRADES.indexOf(g) === -1 ? "var(--muted)" : "var(--grade-" + g.toLowerCase() + ")";
+    return { fill: "color-mix(in srgb, " + token + " " + (g === "A" ? 48 : 26) + "%, var(--ground))", stroke: token };
   }
   function directionColor(v) {
     var token = v > 0 ? "var(--success)" : v < 0 ? "var(--danger)" : "var(--muted)";
     return { fill: "color-mix(in srgb, " + token + " 30%, var(--ground))", stroke: token };
   }
-  function verdictLegend() {
-    return '<ul class="bubbles__keys">' + Object.keys(VERDICT_TOKENS).map(function (v) {
-      var c = verdictColor(v);
-      return '<li><span class="bubbles__swatch" style="background:' + c.fill + ";border-color:" + c.stroke + '"></span>' + v + "</li>";
+  function gradeLegend() {
+    return '<ul class="bubbles__keys">' + GRADES.map(function (g) {
+      var c = gradeColor(g);
+      return '<li><span class="bubbles__swatch" style="background:' + c.fill + ";border-color:" + c.stroke + '"></span>' + g + "</li>";
     }).join("") + "</ul>";
   }
   function changeLegend(tf) {
@@ -242,7 +228,7 @@ window.CA_BUBBLES = (function () {
     function label(a) {
       var tf = current.tf;
       return a.name + " (" + a.ticker + "): " + UI.price(a.price) + ", " + UI.tfLabel(tf) + " " + UI.signedPrice(a.priceChangeUsd[tf]) + " (" + UI.pct(a.priceChange[tf]) + ")" +
-        ", market cap " + UI.usd(a.marketCap) + ", Canary score " + (a.canaryScore == null ? "n/a" : Number(a.canaryScore).toFixed(2)) + " of " + (a.scoreMax || 10) + ", " + (a.grade || a.verdict) + ". Press Enter for details.";
+        ", market cap " + UI.usd(a.marketCap) + ", Canary score " + (a.canaryScore == null ? "n/a" : Number(a.canaryScore).toFixed(2)) + " of " + (a.scoreMax || 10) + ", grade " + (a.grade || "n/a") + ". Press Enter for details.";
     }
 
     function show(assetId) {
@@ -255,7 +241,7 @@ window.CA_BUBBLES = (function () {
           "<div><dt>Market cap</dt><dd>" + UI.usd(a.marketCap) + "</dd></div>" +
           "<div><dt>24h volume</dt><dd>" + UI.usd(a.volume24h) + "</dd></div>" +
           (current.extra ? current.extra(a) : "") +
-          "<div><dt>Canary score</dt><dd>" + UI.esc(a.canaryScore == null ? "n/a" : Number(a.canaryScore).toFixed(2)) + " / " + UI.esc(a.scoreMax || 10) + " · " + UI.esc(a.grade || a.verdict) + "</dd></div>" +
+          "<div><dt>Canary score</dt><dd>" + UI.esc(a.canaryScore == null ? "n/a" : Number(a.canaryScore).toFixed(2)) + " / " + UI.esc(a.scoreMax || 10) + " · Grade " + UI.esc(a.grade || "n/a") + "</dd></div>" +
         "</dl>" +
         '<a class="bubbles__tip-open" href="' + UI.esc(opts.href(a)) + '">Open details</a>';
       tip.hidden = false;
@@ -309,8 +295,8 @@ window.CA_BUBBLES = (function () {
   return {
     register: function (name, variation) { VARIATIONS[name] = variation; },
     mount: mount,
-    changeColor: changeColor, verdictColor: verdictColor, directionColor: directionColor,
-    verdictLegend: verdictLegend, changeLegend: changeLegend, sizeLegend: sizeLegend,
+    changeColor: changeColor, gradeColor: gradeColor, directionColor: directionColor,
+    gradeLegend: gradeLegend, changeLegend: changeLegend, sizeLegend: sizeLegend,
     radii: radii, logScale: logScale, linearScale: linearScale, median: median, CAPS: CAPS
   };
 })();

@@ -5,7 +5,7 @@
  * this. All data is fictional.
  *
  * Load order on a page: feature-visuals.config.js (the verdict option reuses
- * its scoring categories and verdict bands), this file, the option files,
+ * its scoring categories and grades), this file, the option files,
  * then hero-visuals.js.
  */
 window.CA_HERO_VISUALS = {
@@ -67,7 +67,7 @@ window.CA_HERO_VISUALS = {
     tokens: ["Norvane (NRV)", "Quillon (QLN)", "Tessaro (TSR)", "Halvard (HLV)",
       "Orrisa (ORS)", "Kestrel Chain (KSC)", "Meridel (MRD)"],
     totalLabel: "Overall",
-    verdictLabel: "Verdict"
+    gradeLabel: "Grade"
   },
 
   // 3. Signal from noise: scattered points gather into one line that ends
@@ -78,6 +78,6 @@ window.CA_HERO_VISUALS = {
     // then the points scatter (2 s) and the next run gathers.
     duration: 6200,
     points: { phone: 70, desktop: 130 },
-    verdictLabel: "Verdict"
+    gradeLabel: "Grade"
   }
 };

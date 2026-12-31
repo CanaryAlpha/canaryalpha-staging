@@ -58,14 +58,16 @@ window.CA_FEATURE_VISUALS = {
     center: 0.68,
     spread: 1.2,
     floor: 0.2,
-    verdictLabel: "Verdict",
-    // The verdict comes from the overall score: the first band whose `min`
-    // it reaches. Highest first. The update cards (4) use these verdicts too.
+    gradeLabel: "Grade",
+    // The grade comes from the overall score: the first band whose `min` it
+    // reaches. Highest first; `means` is what the grade says (How we rate).
+    // The update cards (4) use these grades too.
     bands: [
-      { min: 7.0, label: "Deploy" },
-      { min: 5.5, label: "Conditional Hold" },
-      { min: 4.0, label: "Watch List" },
-      { min: 0,   label: "Avoid" }
+      { min: 8.5, label: "A", means: "Exceptional fundamentals" },
+      { min: 7.0, label: "B", means: "Strong fundamentals" },
+      { min: 5.5, label: "C", means: "Mixed: strengths and real concerns" },
+      { min: 4.0, label: "D", means: "Weak: significant gaps" },
+      { min: 0,   label: "F", means: "Failing: serious weaknesses or red flags" }
     ]
   },
 
@@ -157,8 +159,8 @@ window.CA_FEATURE_VISUALS = {
     // Each run, every value is nudged back toward its start by this share of
     // the gap, so values wander but don't get stuck at a limit.
     pull: 0.25,
-    // The verdict comes from the score, using scoring.bands above.
-    verdictName: "Verdict",
+    // The grade comes from the score, using scoring.bands above.
+    gradeName: "Grade",
     upgraded: "Upgraded",
     downgraded: "Downgraded",
     // Other metrics: each changes on a run with probability `chance`, by an

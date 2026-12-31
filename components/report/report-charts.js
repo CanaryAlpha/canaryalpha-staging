@@ -1005,17 +1005,16 @@
       const bands = (d.bands || []).filter((b) => b.from > 0 && b.from < d.max).sort((a, b) => a.from - b.from);
       const track = el("span", { cls: "rd-cc__qtrack" }, el("span", { cls: "rd-cc__qbar rd-cc__c1", style: "width:" + at(d.score) }));
       bands.forEach((b) => track.append(el("span", { cls: "rd-cc__tline", style: "left:" + at(b.from), "aria-hidden": "true" })));
-      // Framework 7.0 grades the score; a chart from before it carries a decision.
-      const verdict = d.grade ? `grade ${d.grade}` + (d.grade_label ? ` (${d.grade_label})` : "") : d.decision;
-      const desc = `Overall: ${of(d.score)}, ${verdict}` + (d.risk_tier ? `, risk ${d.risk_tier}` : "");
+      const grade = `grade ${d.grade}` + (d.grade_label ? ` (${d.grade_label})` : "");
+      const desc = `Overall: ${of(d.score)}, ${grade}` + (d.risk_tier ? `, risk ${d.risk_tier}` : "");
       box.append(el("div", { cls: "rd-cc__qrow rd-cc__overall", tabindex: "0", role: "img", "aria-label": desc, title: desc }, [
         el("span", { cls: "rd-cc__qlab", text: "Overall" }), track, el("span", { cls: "rd-cc__qval", text: of(d.score) })]));
       plot.append(box);
-      plot.append(el("p", { cls: "rd-cc__lnote", text: `Overall ${of(d.score)}: ${verdict}` + (d.risk_tier ? `, risk tier ${d.risk_tier}` : "") +
+      plot.append(el("p", { cls: "rd-cc__lnote", text: `Overall ${of(d.score)}: ${grade}` + (d.risk_tier ? `, risk tier ${d.risk_tier}` : "") +
         (bands.length ? `. Dashed lines on the overall bar: ${bands.map((b) => `${b.label} from ${full(b.from, 2)}`).join("; ")}.` : ".") }));
       sub.textContent = `Each category scored from 0 to ${full(d.max)}, with its weight in the overall score`;
       setTable(tableHost, "Scores", ["Category", "Weight", "Score"],
-        d.scores.map((s) => [s.label, s.weight != null ? full(s.weight, 2) + "%" : "", of(s.value)]).concat([["Overall", "", `${of(d.score)}, ${verdict}`]]));
+        d.scores.map((s) => [s.label, s.weight != null ? full(s.weight, 2) + "%" : "", of(s.value)]).concat([["Overall", "", `${of(d.score)}, ${grade}`]]));
     };
   }
 

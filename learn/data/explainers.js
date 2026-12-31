@@ -75,7 +75,7 @@ window.CA_LEARN_EXPLAINERS = {
   "market-map": {
     term: "Market map",
     group: "Market data",
-    means: "A bubble chart of the coins we cover. Bigger bubbles are bigger coins; colour shows the price change or our verdict.",
+    means: "A bubble chart of the coins we cover. Bigger bubbles are bigger coins; colour shows the price change or our grade.",
     does: "It lets you see the whole market at a glance and spot outliers quickly.",
     matters: "Patterns are easier to see in a picture than in a long table.",
     learnMore: { video: "read-dashboard" }
@@ -252,31 +252,36 @@ window.CA_LEARN_EXPLAINERS = {
     does: "Whether the money the project earns reaches the people who hold the coin. We score what happens today, not what is promised. It is the one area scored from 0, on fixed steps set out on How we rate.",
     matters: "A project can succeed while its coin's holders get nothing from it."
   },
-  "verdict": {
-    term: "Verdict",
+  "grade": {
+    term: "Grade",
     group: "Our method",
-    means: "The rating a report ends in: Deploy, Conditional Hold, Watch List or Avoid.",
-    does: "It turns the overall score, out of 10, into one of four ratings, so findings are easy to compare.",
-    matters: "A rating describes what our research found. It is not a recommendation to buy, sell or hold, and it is not a prediction of the price.",
+    means: "The letter a report ends in: A, B, C, D or F.",
+    does: "It turns the overall score, out of 10, into a letter, so findings are easy to compare. The grade always follows the score.",
+    matters: "A grade describes what our research found about a project's fundamentals. It is not a recommendation to buy, sell or hold, and it is not a prediction of the price.",
     learnMore: { video: "read-report" }
   },
-  "verdict-deploy": {
-    term: "Deploy (7.0 and above)",
+  "grade-a": {
+    term: "A: Exceptional fundamentals (8.5 and above)",
     group: "Our method",
-    means: "The strongest evidence across the eight areas, with the fewest weaknesses."
+    means: "Strong evidence in almost every area, with very few weaknesses."
   },
-  "verdict-conditional-hold": {
-    term: "Conditional Hold (5.5 to under 7.0)",
+  "grade-b": {
+    term: "B: Strong fundamentals (7.0 to under 8.5)",
     group: "Our method",
-    means: "A solid picture with named weak spots. The report says what would move the score up or down."
+    means: "Strong evidence in most areas. The report names the weak spots."
   },
-  "verdict-watch-list": {
-    term: "Watch List (4.0 to under 5.5)",
+  "grade-c": {
+    term: "C: Mixed: strengths and real concerns (5.5 to under 7.0)",
     group: "Our method",
-    means: "Real concerns alongside some strengths. The evidence could change in either direction."
+    means: "Real strengths beside named weak spots. The report says what would move the score up or down."
   },
-  "verdict-avoid": {
-    term: "Avoid (below 4.0)",
+  "grade-d": {
+    term: "D: Weak: significant gaps (4.0 to under 5.5)",
+    group: "Our method",
+    means: "Some strengths, but significant gaps. The evidence could change in either direction."
+  },
+  "grade-f": {
+    term: "F: Failing: serious weaknesses or red flags (below 4.0)",
     group: "Our method",
     means: "Serious weaknesses or red flags outweigh the strengths."
   },
@@ -284,14 +289,14 @@ window.CA_LEARN_EXPLAINERS = {
     term: "Risk tier",
     group: "Our method",
     means: "A separate label for how badly things could go wrong: Low, Moderate, Moderate-High, High or Speculative.",
-    does: "The risk tier is separate from the rating. It is one of five, and the report says what drove it.",
+    does: "The risk tier is separate from the grade. It is one of five, and the report says what drove it.",
     matters: "Speculative is not a step above High: it says the thing that matters most could not be measured."
   },
   "outlook": {
     term: "Outlook",
     group: "Our method",
     means: "Which way the evidence is moving: Improving, Stable or Deteriorating.",
-    does: "It sits beside the rating, so a report can show direction without moving the score."
+    does: "It sits beside the grade, so a report can show direction without moving the score."
   },
   "on-chain-forensics": {
     term: "On-chain forensics",
@@ -350,7 +355,7 @@ window.CA_LEARN_EXPLAINERS = {
     term: "Report writing",
     group: "Report stages",
     means: "Findings are written up in plain English, with charts and sources.",
-    does: "The draft explains the score, the verdict and the key risks.",
+    does: "The draft explains the score, the grade and the key risks.",
     matters: "Clear writing turns raw data into something you can act on with confidence."
   },
   "stage-review": {

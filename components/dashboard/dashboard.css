@@ -6,19 +6,20 @@
  * never moves the page. Animation only in the bubble maps (transform and
  * opacity), and none with reduced motion.
  *
- * Extra colour tokens, for the four verdicts (each meets 3:1 as a mark and
+ * Extra colour tokens, for the five grades (each meets 3:1 as a mark and
  * 4.5:1 as text on its theme's page colour).
  */
 :root, :root[data-theme="light"] {
-  --dash-v-deploy: var(--success);
-  --dash-v-hold: #1d4ed8;
-  --dash-v-watch: #b45309;
-  --dash-v-avoid: var(--danger);
+  --grade-a: var(--success);
+  --grade-b: var(--success);
+  --grade-c: #1d4ed8;
+  --grade-d: #b45309;
+  --grade-f: var(--danger);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { --dash-v-hold: #60a5fa; --dash-v-watch: #fbbf24; }
+  :root:not([data-theme]) { --grade-c: #60a5fa; --grade-d: #fbbf24; }
 }
-:root[data-theme="dark"] { --dash-v-hold: #60a5fa; --dash-v-watch: #fbbf24; }
+:root[data-theme="dark"] { --grade-c: #60a5fa; --grade-d: #fbbf24; }
 
 /* ---- Page frame ---------------------------------------------------------- */
 .dash {
@@ -300,7 +301,7 @@ select.dash-select:focus-visible { background-image: var(--canary-halo-arrow); b
    its label. */
 .dash-big .dash-card__stats div { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.375rem; font-size: 0.9375rem; }
 .dash-big .dash-card__stats dd { justify-content: flex-start; font-size: 1.0625rem; }
-.dash-big .dash-card__stats .dash-verdict { text-align: left; }
+.dash-big .dash-card__stats .dash-card__grade { text-align: left; }
 .dash-big .dash-card__report { margin-top: 1.5rem; }
 .dash-card:hover { border-color: var(--muted); }
 .dash-card__head { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
@@ -320,10 +321,10 @@ select.dash-select:focus-visible { background-image: var(--canary-halo-arrow); b
 .dash-card__stats dt { white-space: nowrap; }
 .dash-card__stats dt { color: var(--muted); }
 .dash-card__stats dd { margin: 0; display: flex; gap: 0.5rem; align-items: baseline; white-space: nowrap; }
-/* A long verdict ("Staged DCA — core holding, no holder economics") wraps
-   inside its card instead of running into the next one. */
+/* What a grade says wraps inside its card instead of running into the next. */
 .dash-card__stats dd { min-width: 0; justify-content: flex-end; }
-.dash-card__stats .dash-verdict { white-space: normal; overflow: visible; text-align: right; line-height: 1.3; border-radius: 0.75rem; }
+.dash-card__stats .dash-card__grade { white-space: normal; text-align: right; line-height: 1.3; }
+.dash-card__stats .dash-grade { flex: none; }
 .dash-card__report { position: relative; z-index: 1; justify-self: center; }
 .dash-spark { display: block; flex: none; }
 .dash-spark polyline { fill: none; stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -366,22 +367,24 @@ select.dash-select:focus-visible { background-image: var(--canary-halo-arrow); b
    label and with no left padding so the label lines up with the text. */
 .button.button--ghost.dash-cta { width: auto; padding: 0 0.25rem 0 0; white-space: nowrap; }
 
-/* Verdict tags: tinted with the verdict colour, text in --ink. */
-.dash-verdict {
+/* Grade tags: a letter tinted with the grade's colour. */
+.dash-grade {
   display: inline-block;
+  min-width: 1.75rem;
   padding: 0.125rem 0.5rem;
   border: 1px solid currentColor;
   border-radius: 999px;
   font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
   white-space: nowrap;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
-.dash-verdict--deploy-investment { color: var(--dash-v-deploy); background: color-mix(in srgb, var(--dash-v-deploy) 10%, var(--ground)); }
-.dash-verdict--conditional-hold { color: var(--dash-v-hold); background: color-mix(in srgb, var(--dash-v-hold) 10%, var(--ground)); }
-.dash-verdict--watch-list { color: var(--dash-v-watch); background: color-mix(in srgb, var(--dash-v-watch) 10%, var(--ground)); }
-.dash-verdict--avoid { color: var(--dash-v-avoid); background: color-mix(in srgb, var(--dash-v-avoid) 10%, var(--ground)); }
+.dash-grade__label { color: var(--muted); font-size: 0.8125rem; }
+.dash-grade--a { color: var(--grade-a); background: color-mix(in srgb, var(--grade-a) 10%, var(--ground)); }
+.dash-grade--b { color: var(--grade-b); background: color-mix(in srgb, var(--grade-b) 10%, var(--ground)); }
+.dash-grade--c { color: var(--grade-c); background: color-mix(in srgb, var(--grade-c) 10%, var(--ground)); }
+.dash-grade--d { color: var(--grade-d); background: color-mix(in srgb, var(--grade-d) 10%, var(--ground)); }
+.dash-grade--f { color: var(--grade-f); background: color-mix(in srgb, var(--grade-f) 10%, var(--ground)); }
 .dash-pro-tag {
   display: inline-block;
   vertical-align: middle;
@@ -640,7 +643,6 @@ path[class*="dash-rainbow__band--"] { opacity: 0.32; }
    in the control bar and asset header, and header icons. */
 .dash-head--asset .dash-field--mode { margin-left: auto; }
 .dash-head__score + .dash-field--mode { margin-left: 0; }
-.dash-head__verdict { display: inline-flex; align-items: center; }
 /* Score and "/ 80" on one line. */
 .dash-head__total { display: inline-flex; align-items: baseline; gap: 0.375rem; white-space: nowrap; }
 .dash-table thead .explain { vertical-align: -0.2em; }
