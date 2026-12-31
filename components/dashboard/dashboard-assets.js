@@ -92,7 +92,8 @@ window.CA_DASH_ASSETS = (function () {
       query: "",
       hidden: {},
       custom: null,     // the member's order (asset ids), or null
-      editing: false    // arranging the custom order
+      editing: false,   // arranging the custom order
+      narrow: false     // the table is wider than its room (overflowing)
     };
 
     // List columns. `always` columns can't be hidden.
@@ -340,6 +341,7 @@ window.CA_DASH_ASSETS = (function () {
         if (pro && c.key === "change" && /^(h1|h24|d7)$/.test(state.tf)) return false;
         return !state.hidden[c.key];
       });
+      if (state.narrow) cols = scoresFirst(cols);
       var edit = state.editing;
       return '<div class="dash-table-wrap"><table class="dash-table' + (pro ? " dash-table--pro" : "") + '">' +
         '<caption class="dash-sr">Cryptocurrencies, ' + (state.sort === "custom" ? "in your custom order" : "sorted by " + sortLabel() + ", " + (state.dir === "desc" ? "high to low" : "low to high")) + "</caption>" +
@@ -351,6 +353,19 @@ window.CA_DASH_ASSETS = (function () {
           }).join("") + "</tr>";
         }).join("") + (opts.redacted && !state.query ? locked(redactedCount, function () { return lockedRow(cols); }) : "") +
         "</tbody></table></div>";
+    }
+    // Too little room for every column: our score and verdict move up, right
+    // after the price, so they are never the part that is scrolled out of
+    // view (owner, 2026-12-30). Measured rather than set at one width, as the
+    // timeframe and the chosen columns change how much room the table needs.
+    // The columns stay put while the member is arranging or searching.
+    function overflowing() {
+      var wrap = region.querySelector(".dash-table-wrap");
+      return !!wrap && wrap.scrollWidth > wrap.clientWidth + 1;
+    }
+    function measures() { return pro && state.view === "list" && !state.editing && !state.query; }
+    function refit() {
+      if (measures() && overflowing() !== state.narrow) render();
     }
     // The column for the chosen timeframe is highlighted.
     function hl(c) { return c.key === state.tf || (c.key === "change" && !pro) ? " is-hl" : ""; }
@@ -589,6 +604,7 @@ window.CA_DASH_ASSETS = (function () {
     var fullHeight = {};
     function render() {
       syncControls();
+      if (measures()) state.narrow = false;   // measured again below
       var list = sorted();
       // Arranging shows the carousel as cards, so every card can be moved.
       var view = state.editing && state.view === "carousel" ? "cards" : state.view;
@@ -597,6 +613,7 @@ window.CA_DASH_ASSETS = (function () {
       region.innerHTML = list.length ? (view === "carousel" ? carouselHtml(cardsHtml)
         : view === "cards" ? '<div class="dash-big"><div class="dash-cards dash-cards--grid">' + cardsHtml + "</div></div>" : table(list))
         : '<p class="dash-empty">No cryptocurrencies match “' + UI.esc(state.query) + "”.</p>";
+      if (measures() && (state.narrow = overflowing())) region.innerHTML = table(list);
       if (list.length && view === "carousel") carousel(region.querySelector(".dash-carousel"));
       if (state.editing) markPositions();
       // Keep the unfiltered height while a search narrows the list, so the
@@ -675,7 +692,9 @@ window.CA_DASH_ASSETS = (function () {
       var to = row && row.getAttribute("data-href");
       if (row && !state.editing && !e.target.closest("a, button") && to && !/^\s*([a-z][a-z0-9+.-]*:|\/\/|\\)/i.test(to)) location.href = to;
     });
-    window.addEventListener("resize", function () { if (!state.query) region.style.minHeight = ""; });
+    window.addEventListener("resize", function () { if (!state.query) region.style.minHeight = ""; refit(); });
+    // The site's fonts can arrive after the first drawing and change the widths.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
     var redactedCount = 0;
     var api = window.CA_DASH_API;
@@ -699,6 +718,14 @@ window.CA_DASH_ASSETS = (function () {
   }
 
   var PINNED = ["btc", "eth"];
+  // The columns with the score and verdict moved to right after the price.
+  function scoresFirst(cols) {
+    var ours = cols.filter(function (c) { return c.key === "score" || c.key === "verdict"; });
+    return cols.reduce(function (out, c) {
+      if (ours.indexOf(c) !== -1) return out;
+      return out.concat(c, c.key === "price" ? ours : []);
+    }, []);
+  }
   // Our score out of its scale (the research API rates out of 10), always with
   // two decimals, as the reports write it: 6.30, not 6.3.
   function score(a) {
@@ -737,5 +764,5 @@ window.CA_DASH_ASSETS = (function () {
     return '<span class="dash-verdict dash-verdict--' + verdictFamily(v) + '" title="' + UI.esc(v) + '">' + UI.esc(v) + "</span>";
   }
 
-  return { mount: mount, verdictTag: verdictTag, score: score, reportHref: reportHref, reportLinks: reportLinks };
+  return { mount: mount, verdictTag: verdictTag, score: score, scoresFirst: scoresFirst, reportHref: reportHref, reportLinks: reportLinks };
 })();

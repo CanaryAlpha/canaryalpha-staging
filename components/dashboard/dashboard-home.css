@@ -59,12 +59,12 @@
   .dash--home .dash-table .dash-col--name { position: sticky; left: 0; z-index: 1; background: var(--ground); }
   .dash--home .dash-row:hover .dash-col--name { background: color-mix(in srgb, var(--ink) 4%, var(--ground)); }
 }
-@media (min-width: 1024px) and (max-width: 1365px) {
+@media (min-width: 768px) and (max-width: 1365px) {
   .dash--home { padding-left: 1.75rem; padding-right: 1.75rem; }
-  .dash--home .dash-table--pro .dash-spark { width: 72px; }
-  .dash--home .dash-table--pro .dash-row__link { gap: 0.5rem; }
-  .dash--home .dash-table--pro { font-size: 0.875rem; }
-  .dash--home .dash-table--pro th, .dash--home .dash-table--pro td { padding: 0 0.375rem; }
+  .dash--home .dash-table .dash-spark { width: 72px; }
+  .dash--home .dash-row__link { gap: 0.5rem; }
+  .dash--home .dash-table { font-size: 0.875rem; }
+  .dash--home .dash-table th, .dash--home .dash-table td { padding: 0 0.375rem; }
 }
 
 /* Phones: two short lines a token. Name and price, then our score and
