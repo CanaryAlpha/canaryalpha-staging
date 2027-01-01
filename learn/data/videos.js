@@ -30,7 +30,7 @@
 window.CA_LEARN_VIDEOS = [
   {
     id: "what-is-crypto",
-    title: "What is crypto, really?",
+    title: "What is crypto?",
     category: "getting-started",
     level: "Beginner",
     length: "4:30",
